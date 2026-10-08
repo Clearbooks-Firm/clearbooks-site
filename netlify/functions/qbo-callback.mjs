@@ -13,6 +13,9 @@ const back = (req, error) =>
     },
   });
 
+// Intuit's transaction id for a response. Their support team asks for it when troubleshooting.
+const tid = (r) => (r && r.headers && r.headers.get('intuit_tid')) || 'none';
+
 export default async (req) => {
   const c = cfg();
   const q = new URL(req.url).searchParams;
@@ -30,7 +33,7 @@ export default async (req) => {
       headers: { Authorization: basic, 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
       body: new URLSearchParams({ grant_type: 'authorization_code', code, redirect_uri: redirectUri(req) }).toString(),
     });
-    if (!r.ok) { console.error('token exchange failed', r.status); return back(req, 'failed'); }
+    if (!r.ok) { console.error('token exchange failed', r.status, 'intuit_tid:', tid(r)); return back(req, 'failed'); }
     tokens = await r.json();
   } catch (e) { console.error('token exchange error', e.message); return back(req, 'failed'); }
 
@@ -51,15 +54,16 @@ export default async (req) => {
     ]);
     // If Intuit rejects our column list, fall back to the report's standard columns.
     const repRes = firstRep.ok ? firstRep : await api(base);
-    if (!acctRes.ok || !repRes.ok) { console.error('QuickBooks read failed', acctRes.status, repRes.status); throw new Error('read'); }
+    if (!acctRes.ok || !repRes.ok) { console.error('QuickBooks read failed', 'accounts:', acctRes.status, 'intuit_tid:', tid(acctRes), '| report:', repRes.status, 'intuit_tid:', tid(repRes)); throw new Error('read'); }
     const accounts = ((await acctRes.json()).QueryResponse || {}).Account || [];
     const report = await repRes.json();
     const company = infoRes.ok ? (((await infoRes.json()).CompanyInfo || {}).CompanyName || '') : '';
     const t = toTransactions(report, accounts);
-    console.log('QuickBooks report columns:', t.ix.list.map((x) => x.key || x.title).join(', '), '| rows kept:', t.tx.length);
+    console.log('QuickBooks report columns:', t.ix.list.map((x) => x.key || x.title).join(', '), '| rows kept:', t.tx.length, '| intuit_tid:', tid(repRes));
     result = { company, period: p, tx: t.tx, has: t.has };
     if (c.debug) result.debug = { columns: t.ix.list, accounts: accounts.length };
   } catch (e) {
+    if (e.message !== 'read') console.error('QuickBooks read error', e.message);
     result = null;
   }
 

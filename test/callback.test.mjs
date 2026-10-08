@@ -66,3 +66,17 @@ test('token exchange failure sends the visitor back with an error', async () => 
   const r = await callback(req('code=C&realmId=123&state=abc'));
   assert.match(r.headers.get('location'), /qbo_error=failed/);
 });
+
+test('a failed QuickBooks read is logged with Intuit\'s transaction id and reported to the visitor', async () => {
+  const logged = []; const orig = console.error; console.error = (...a) => logged.push(a.join(' '));
+  globalThis.fetch = async (url) => {
+    url = String(url);
+    if (url.includes('/tokens/bearer')) return json({ access_token: 'AT', refresh_token: 'RT' });
+    if (url.includes('/tokens/revoke')) return json({});
+    return new Response('{}', { status: 400, headers: { intuit_tid: 'tid-123' } });
+  };
+  const r = await callback(req('code=C&realmId=123&state=abc'));
+  console.error = orig;
+  assert.match(r.headers.get('location'), /qbo_error=failed/);
+  assert.ok(logged.some((l) => l.includes('tid-123')), 'intuit_tid should be in the log');
+});
