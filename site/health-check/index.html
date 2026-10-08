@@ -207,6 +207,7 @@
           <option value="Professional services" data-i="t5"></option>
           <option value="Other" data-i="t6"></option>
         </select></div>
+      <p class="note" id="lead-note" hidden></p>
       <p class="err" id="lead-err" hidden></p>
       <button class="btn btn-primary" type="submit" data-i="leadBtn"></button>
       <p class="small soft" data-i="consent"></p>
@@ -346,7 +347,7 @@ consent:"By continuing you agree that ClearBooks Firm may contact you about your
 upTitle:"Add your transactions",upBody:"Export your transactions from QuickBooks or your bank as a CSV file, covering the last 6 to 12 months.",
 repTitle:"Health check for {b}",restart:"Start over",
 qboBtn:"Connect QuickBooks",qboNote:"You sign in on Intuit's own page and approve access. We read the last 12 months of transactions once to build your report, then disconnect. Nothing is changed in your books and nothing is stored.",orUpload:"or upload a file instead",
-qboDenied:"The QuickBooks connection was cancelled. You can try again or upload a file.",qboFailed:"We could not read your QuickBooks data. Try again, or upload a file instead.",qboEmpty:"We connected, but found no bank or credit card transactions in the last 12 months.",qboSetup:"The QuickBooks connection is not set up yet.",
+qboDenied:"The QuickBooks connection was cancelled. You can try again or upload a file.",qboFailed:"We could not read your QuickBooks data. Try again, or upload a file instead.",qboEmpty:"We connected, but found no bank or credit card transactions in the last 12 months.",qboSetup:"The QuickBooks connection is not set up yet.",qboState:"We could not verify the connection. Click Connect QuickBooks again and stay in the same browser tab.",qboReady:"Your QuickBooks data is ready. Tell us where to send the report.",
 foot:"ClearBooks Firm. This check is a first look based on the file you upload. It is not tax or accounting advice."});
 Object.assign(T.es,{st1:"Sus datos",st2:"Sus libros",st3:"Su reporte",
 lede:"Suba una exportación de transacciones y reciba una calificación, los problemas encontrados y lo que hay que corregir. Es gratis y toma unos dos minutos.",
@@ -357,11 +358,13 @@ consent:"Al continuar, acepta que ClearBooks Firm le contacte sobre su reporte. 
 upTitle:"Agregue sus transacciones",upBody:"Exporte sus transacciones de QuickBooks o de su banco como archivo CSV, de los últimos 6 a 12 meses.",
 repTitle:"Revisión de libros de {b}",restart:"Empezar de nuevo",
 qboBtn:"Conectar QuickBooks",qboNote:"Usted inicia sesión en la página de Intuit y aprueba el acceso. Leemos una sola vez los últimos 12 meses de transacciones para crear su reporte y luego nos desconectamos. No se cambia nada en sus libros y no se guarda nada.",orUpload:"o suba un archivo",
-qboDenied:"Se canceló la conexión con QuickBooks. Puede intentar de nuevo o subir un archivo.",qboFailed:"No pudimos leer sus datos de QuickBooks. Intente de nuevo o suba un archivo.",qboEmpty:"Nos conectamos, pero no encontramos transacciones de banco o tarjeta en los últimos 12 meses.",qboSetup:"La conexión con QuickBooks aún no está configurada.",
+qboDenied:"Se canceló la conexión con QuickBooks. Puede intentar de nuevo o subir un archivo.",qboFailed:"No pudimos leer sus datos de QuickBooks. Intente de nuevo o suba un archivo.",qboEmpty:"Nos conectamos, pero no encontramos transacciones de banco o tarjeta en los últimos 12 meses.",qboSetup:"La conexión con QuickBooks aún no está configurada.",qboState:"No pudimos verificar la conexión. Haga clic en Conectar QuickBooks otra vez y permanezca en la misma pestaña.",qboReady:"Sus datos de QuickBooks están listos. Díganos a dónde enviar el reporte.",
 foot:"ClearBooks Firm. Esta revisión es un primer vistazo basado en el archivo que usted sube. No es asesoría contable ni de impuestos."});
 
 /* sessionStorage that never throws (private windows can block it) */
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){}return null}
+/* localStorage is shared between tabs, so the visitor's details survive a trip to Intuit even if it opens in a new tab */
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
 var P=new URLSearchParams(location.search);
 var lang=((P.get('lang')||ss('hc_lang')||navigator.language||'en').slice(0,2).toLowerCase()==='es')?'es':'en';
 var view='v-home',lead=null,src='upload',qboCompany='',tx=null,cols=null,hasRec=true,isSample=false,deepSent=false;
@@ -517,7 +520,8 @@ $('lead-form').addEventListener('submit',function(e){e.preventDefault();
   var name=$('f-name').value.trim(),email=$('f-email').value.trim();
   if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){showErr('lead-err',t('errLead'));return}
   showErr('lead-err');lead={name:name,email:email,phone:$('f-phone').value.trim(),biz:$('f-biz').value.trim(),type:$('f-type').value};
-  ss('hc_lead',JSON.stringify(lead));sendLead('signup');show('v-upload')});
+  ss('hc_lead',JSON.stringify(lead));ls('hc_lead',JSON.stringify(lead));sendLead('signup');
+  if(pending){var r=pending;pending=null;$('lead-note').hidden=true;openQbo(r)}else show('v-upload')});
 $('up-back').onclick=function(){show('v-home')};
 $('pick').onclick=function(){$('file').click()};
 $('use-sample').onclick=function(){tx=sampleTx();cols={u:true,n:true,r:true,d:true,p:true};isSample=true;qboCompany='';showErr('up-err');renderReport();show('v-report')};
@@ -534,19 +538,27 @@ drop.addEventListener('drop',function(e){readFile(e.dataTransfer.files[0])});
 var QBO=P.get('qbo')==='1'||ss('hc_qbo')==='1';
 if(QBO){ss('hc_qbo','1');$('qbo-box').hidden=false}
 $('qbo-connect').onclick=function(){location.href='/api/qbo/start'};
-try{var saved=JSON.parse(ss('hc_lead')||'null');if(saved&&saved.name&&saved.email)lead=saved}catch(e){}
+try{var saved=JSON.parse(ls('hc_lead')||ss('hc_lead')||'null');
+  if(saved&&saved.name&&saved.email){lead=saved;$('f-name').value=saved.name;$('f-email').value=saved.email;$('f-phone').value=saved.phone||'';$('f-biz').value=saved.biz||'';$('f-type').value=saved.type||''}}catch(e){}
+
+var pending=null;
+function openQbo(r){
+  tx=r.tx.map(function(x){x.d=pd(String(x.d));return x}).filter(function(x){return x.d});
+  cols=r.has;isSample=false;deepSent=false;src='quickbooks';qboCompany=r.company||'';
+  if(r.debug)console.log('QuickBooks debug',r.debug);
+  renderReport();show('v-report')}
 
 applyLang();
 (function(){var err=P.get('qbo_error'),raw=ss('hc_qbo_result');
   if(err||location.hash==='#report')history.replaceState(null,'',location.pathname+(QBO?'?qbo=1':''));
-  if(lead&&raw){ss('hc_qbo_result',null);
+  if(raw){ss('hc_qbo_result',null);
     try{var r=JSON.parse(raw);
-      tx=r.tx.map(function(x){x.d=pd(x.d);return x}).filter(function(x){return x.d});
-      cols=r.has;isSample=false;deepSent=false;src='quickbooks';qboCompany=r.company||'';
-      if(r.debug)console.log('QuickBooks debug',r.debug);
-      if(tx.length){renderReport();show('v-report');return}
-      err='empty'}catch(e){err='failed'}}
-  if(lead&&err){show('v-upload');showErr('up-err',t({denied:'qboDenied',empty:'qboEmpty',setup:'qboSetup'}[err]||'qboFailed'));return}
+      if(r.tx&&r.tx.length){if(lead){openQbo(r);return}
+        /* Data arrived but we don't know who this is yet: ask, then show the report */
+        pending=r;show('v-home');$('lead-note').textContent=t('qboReady');$('lead-note').hidden=false;return}
+      err='empty'}catch(e){console.error(e);err='failed'}}
+  if(err){var msg=t({denied:'qboDenied',empty:'qboEmpty',setup:'qboSetup',state:'qboState'}[err]||'qboFailed');
+    if(lead){show('v-upload');showErr('up-err',msg)}else{show('v-home');showErr('lead-err',msg)}return}
   show('v-home')})();
 </script>
 </body>
