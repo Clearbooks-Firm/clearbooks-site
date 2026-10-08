@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClearBooks Firm — Bookkeeping & Account Cleanup That Actually Reconciles</title>
+<meta name="description" content="ClearBooks Firm cleans up messy, backlogged books and consolidates scattered accounts and credit cards — so your numbers finally make sense. Free book review.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EEF1EA;
+    --paper-alt: #E3E9DE;
+    --card: #FBFCF9;
+    --ink: #16241F;
+    --ink-soft: #4A5750;
+    --ink-faint: #7C8880;
+    --gold: #B9862B;
+    --gold-dark: #8F6A22;
+    --emerald: #2F5D50;
+    --emerald-soft: #E4EEE9;
+    --brick: #A3452F;
+    --brick-soft: #F4E4DF;
+    --line: rgba(22,36,31,0.14);
+    --line-soft: rgba(22,36,31,0.08);
+    --radius: 4px;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'IBM Plex Mono', 'Courier New', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  .wrap{ max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; color: var(--ink); letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.3rem, 4.6vw, 3.6rem); }
+  h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+  h3 { font-size: 1.25rem; }
+
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .eyebrow::before{
+    content: "";
+    width: 22px; height: 1px;
+    background: var(--emerald);
+  }
+
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 14px 24px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .btn-primary{
+    background: var(--emerald);
+    color: #F6FAF7;
+  }
+  .btn-primary:hover{ background: #26493F; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(47,93,80,0.25); }
+  .btn-ghost{
+    background: transparent;
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  .btn-ghost:hover{ border-color: var(--ink); }
+  .btn-small{ padding: 9px 16px; font-size: 0.82rem; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(238,241,234,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav-inner{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 28px; max-width: 1120px; margin: 0 auto;
+  }
+  .logo{
+    display: flex; align-items: center;
+    text-decoration: none;
+  }
+  .logo img{
+    height: 30px;
+    width: auto;
+    display: block;
+  }
+  .nav-links{ display: flex; gap: 28px; align-items: center; }
+  .nav-links a:not(.btn){ text-decoration: none; font-size: 0.92rem; color: var(--ink-soft); }
+  .nav-links a:not(.btn):hover{ color: var(--ink); }
+  .nav-cta{ display: none; }
+  @media(min-width: 720px){ .nav-cta{ display: inline-flex; } }
+  .nav-menu-items{ display: none; }
+  @media(min-width: 860px){ .nav-menu-items{ display: flex; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 72px 0 88px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  @media(min-width: 940px){
+    .hero{ grid-template-columns: 1.05fr 0.95fr; padding: 96px 0 110px; }
+  }
+  .hero-kicker{ font-size: 1.02rem; color: var(--ink-soft); margin-bottom: 18px; max-width: 40ch; }
+  .hero h1{ margin-bottom: 20px; }
+  .hero-sub{ font-size: 1.08rem; color: var(--ink-soft); max-width: 46ch; margin-bottom: 32px; }
+  .hero-ctas{ display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .hero-note{ font-family: var(--mono); font-size: 0.76rem; color: var(--ink-faint); margin-top: 18px; }
+
+  /* ---------- LEDGER SIGNATURE ---------- */
+  .ledger-card{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 26px 26px 22px;
+    box-shadow: 0 20px 50px -20px rgba(22,36,31,0.25);
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .ledger-head{
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 12px; margin-bottom: 14px;
+  }
+  .ledger-head span:first-child{ font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+  .ledger-status{
+    font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
+    padding: 3px 9px; border-radius: 20px;
+    background: var(--brick-soft); color: var(--brick);
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+  .ledger-status.ok{ background: var(--emerald-soft); color: var(--emerald); }
+
+  .ledger-row{
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 0.93rem;
+  }
+  .ledger-row:last-of-type{ border-bottom: none; }
+  .ledger-label{ color: var(--ink-soft); }
+  .ledger-value{ font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 500; transition: color 0.4s ease; }
+  .ledger-value.mismatch{ color: var(--brick); }
+  .ledger-value.match{ color: var(--emerald); }
+
+  .ledger-diff{
+    margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ledger-diff-label{ font-family: var(--mono); font-size: 0.78rem; color: var(--ink-faint); }
+  .ledger-diff-value{ font-family: var(--mono); font-size: 1.05rem; font-weight: 600; transition: color 0.4s ease; }
+
+  /* ---------- SECTION BASICS ---------- */
+  section{ padding: 76px 0; }
+  .section-head{ max-width: 640px; margin-bottom: 44px; }
+  .section-head p{ color: var(--ink-soft); font-size: 1.02rem; margin-top: 14px; }
+
+  .section-alt{ background: var(--paper-alt); }
+  .section-dark{ background: var(--ink); color: #EDF2EC; }
+  .section-dark h2, .section-dark h3{ color: #F7FAF6; }
+  .section-dark .section-head p{ color: #B9C4BC; }
+
+  /* ---------- PROBLEM ---------- */
+  .symptom-grid{ display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media(min-width: 760px){ .symptom-grid{ grid-template-columns: repeat(3, 1fr); } }
+  .symptom-card{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--brick);
+    border-radius: var(--radius);
+    padding: 22px 22px 20px;
+  }
+  .symptom-card .glyph{ font-family: var(--mono); color: var(--brick); font-size: 0.85rem; margin-bottom: 10px; display: block; }
+  .symptom-card p{ color: var(--ink-soft); font-size: 0.94rem; }
+  .symptom-card strong{ color: var(--ink); display: block; margin-bottom: 6px; font-size: 1rem; }
+
+  /* ---------- FIXES LIST ---------- */
+  .fix-list{ display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .fix-item{
+    display: grid; grid-template-columns: 32px 1fr; gap: 18px;
+    padding: 22px 0; border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .fix-check{
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--emerald-soft); color: var(--emerald);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700; flex-shrink: 0;
+  }
+  .fix-item h3{ font-size: 1.05rem; margin-bottom: 4px; font-family: var(--sans); font-weight: 600; }
+  .fix-item p{ color: var(--ink-soft); font-size: 0.94rem; max-width: 62ch; }
+
+  /* ---------- PROCESS ---------- */
+  .process-grid{ display: grid; gap: 0; grid-template-columns: 1fr; border-top: 1px solid var(--line-soft); }
+  @media(min-width: 760px){ .process-grid{ grid-template-columns: repeat(3, 1fr); border-top: none; } }
+  .process-step{
+    padding: 28px 26px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  @media(min-width: 760px){
+    .process-step{ border-bottom: none; border-right: 1px solid var(--line-soft); }
+    .process-step:last-child{ border-right: none; }
+  }
+  .process-num{ font-family: var(--mono); font-size: 0.8rem; color: var(--gold-dark); margin-bottom: 14px; }
+  .process-step h3{ margin-bottom: 8px; }
+  .process-step p{ color: var(--ink-soft); font-size: 0.94rem; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display: grid; gap: 40px; grid-template-columns: 1fr; align-items: start;
+  }
+  @media(min-width: 860px){ .about-grid{ grid-template-columns: 0.8fr 1.2fr; } }
+  .about-photo{
+    aspect-ratio: 1/1;
+    max-width: 320px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 20px 44px -22px rgba(22,36,31,0.35);
+  }
+  .about-photo img{
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+  }
+  .about-copy p{ color: var(--ink-soft); margin-bottom: 16px; font-size: 1rem; }
+  .about-copy p:last-child{ margin-bottom: 0; }
+  .credential-row{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .credential-pill{
+    font-family: var(--mono); font-size: 0.75rem; color: var(--ink-soft);
+    border: 1px solid var(--line); border-radius: 20px; padding: 6px 13px;
+  }
+
+  .client-row{ display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: center; }
+  .client-logo-link{ display: inline-flex; align-items: center; opacity: 0.85; transition: opacity 0.15s ease; }
+  .client-logo-link:hover{ opacity: 1; }
+  .client-logo-link img{ height: 46px; width: auto; display: block; }
+
+  /* ---------- TESTIMONIAL ---------- */
+  .testimonial-card{
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .testimonial-stars{
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+  }
+  .testimonial-quote{
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    line-height: 1.45;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .testimonial-quote::before{ content: "\201C"; }
+  .testimonial-quote::after{ content: "\201D"; }
+  .testimonial-attribution{
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .testimonial-attribution strong{ color: var(--ink); font-weight: 600; }
+
+  /* ---------- CALCULATOR ---------- */
+  .calc-card{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 36px;
+    box-shadow: 0 20px 50px -28px rgba(22,36,31,0.25);
+  }
+  @media(max-width: 760px){ .calc-card{ padding: 24px; } }
+  .calc-grid{ display: grid; gap: 32px; grid-template-columns: 1fr; }
+  @media(min-width: 860px){ .calc-grid{ grid-template-columns: 1.1fr 0.9fr; } }
+
+  .calc-field{ margin-bottom: 26px; }
+  .calc-field:last-child{ margin-bottom: 0; }
+  .calc-label{
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-bottom: 10px;
+  }
+  .calc-label span:last-child{ font-family: var(--mono); color: var(--emerald); font-weight: 500; }
+
+  .calc-slider{
+    width: 100%; -webkit-appearance: none; appearance: none;
+    height: 4px; border-radius: 2px; background: var(--line);
+    outline: none; cursor: pointer;
+  }
+  .calc-slider::-webkit-slider-thumb{
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--emerald); cursor: pointer;
+    border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--emerald);
+  }
+  .calc-slider::-moz-range-thumb{
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--emerald); cursor: pointer; border: 3px solid var(--card);
+    box-shadow: 0 0 0 1px var(--emerald);
+  }
+
+  .calc-stepper{ display: flex; align-items: center; gap: 14px; }
+  .calc-stepper button{
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--paper);
+    font-family: var(--sans); font-size: 1.1rem; font-weight: 600; color: var(--ink);
+    cursor: pointer; line-height: 1; display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s ease;
+  }
+  .calc-stepper button:hover{ background: var(--emerald-soft); }
+  .calc-stepper span{ font-family: var(--mono); font-size: 1rem; min-width: 22px; text-align: center; }
+
+  .calc-checks{ display: flex; flex-wrap: wrap; gap: 10px; }
+  .calc-check{
+    font-family: var(--sans); font-size: 0.86rem;
+    border: 1px solid var(--line); border-radius: 20px;
+    padding: 8px 16px; cursor: pointer; user-select: none;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    color: var(--ink-soft);
+  }
+  .calc-check.active{ background: var(--emerald); border-color: var(--emerald); color: #F6FAF7; }
+
+  .calc-result{
+    background: var(--ink); color: #EDF2EC;
+    border-radius: 8px; padding: 32px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .calc-result-label{ font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: #8FBBA9; margin-bottom: 10px; }
+  .calc-result-value{ font-family: var(--serif); font-weight: 600; font-size: 2.6rem; color: #F7FAF6; line-height: 1; margin-bottom: 6px; }
+  .calc-result-sub{ font-size: 0.86rem; color: #B9C4BC; margin-bottom: 24px; }
+  .calc-breakdown{ font-family: var(--mono); font-size: 0.78rem; color: #C7D1CB; display: flex; flex-direction: column; gap: 6px; margin-bottom: 26px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 18px; }
+  .calc-breakdown div{ display: flex; justify-content: space-between; }
+  .calc-note{ font-family: var(--mono); font-size: 0.72rem; color: #8FA39A; margin-top: 18px; }
+  .faq-item{ border-bottom: 1px solid var(--line); }
+  .faq-item summary{
+    cursor: pointer; list-style: none; padding: 22px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--serif); font-weight: 600; font-size: 1.05rem;
+  }
+  .faq-item summary::-webkit-details-marker{ display: none; }
+  .faq-item summary::after{
+    content: "+"; font-family: var(--sans); font-size: 1.3rem; color: var(--ink-faint);
+    transition: transform 0.2s ease; flex-shrink: 0; margin-left: 20px;
+  }
+  .faq-item[open] summary::after{ transform: rotate(45deg); }
+  .faq-item p{ color: var(--ink-soft); padding-bottom: 22px; max-width: 62ch; font-size: 0.96rem; }
+
+  /* ---------- FINAL CTA ---------- */
+  .cta-banner{
+    text-align: center;
+    padding: 88px 0;
+  }
+  .cta-banner h2{ max-width: 20ch; margin: 0 auto 18px; }
+  .cta-banner p{ color: #B9C4BC; max-width: 46ch; margin: 0 auto 32px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding: 40px 0; border-top: 1px solid var(--line); }
+  .footer-inner{
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+  }
+  .footer-links{ display: flex; gap: 20px; flex-wrap: wrap; }
+  .footer-links a{ text-decoration: none; font-size: 0.86rem; color: var(--ink-soft); }
+  .footer-links a:hover{ color: var(--ink); }
+  .footer-note{ font-family: var(--mono); font-size: 0.76rem; color: var(--ink-faint); }
+
+  /* Koalendar floating widget spacing (confirmed via inspector: #koa-popover-widget-0) */
+  #koa-popover-widget-0,
+  [data-koa-embed] {
+    left: 20px !important;
+  }
+  @media (max-width: 480px) {
+    #koa-popover-widget-0,
+    [data-koa-embed] {
+      left: 16px !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="logo"><img src="logo.png" alt="ClearBooks Firm"></a>
+    <div class="nav-menu-items nav-links">
+      <a href="#problem">The Problem</a>
+      <a href="#fixes">What We Fix</a>
+      <a href="#calculator">Pricing</a>
+      <a href="#process">How It Works</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="/health-check/">Free Health Check</a>
+    </div>
+    <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary btn-small nav-cta" target="_blank" rel="noopener">Get Free Review</a>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div>
+      <div class="eyebrow">Bookkeeping & Cleanup</div>
+      <p class="hero-kicker">If your accounts don't match your books, your books are wrong — and so are the decisions you're making from them.</p>
+      <h1>Fix your books so your numbers actually make sense</h1>
+      <p class="hero-sub">We clean up messy, backlogged books and consolidate scattered credit cards and accounts — so you can finally trust what you're looking at.</p>
+      <div class="hero-ctas">
+        <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" target="_blank" rel="noopener">Get a Free Book Review →</a>
+        <a href="#fixes" class="btn btn-ghost">See what gets fixed</a>
+      </div>
+      <p class="hero-note">30-minute call · No pressure · Free</p>
+      <p class="hero-note">Not ready for a call? <a href="/health-check/">Run a free Books Health Check on your own file →</a></p>
+    </div>
+
+    <div>
+      <div class="ledger-card">
+        <div class="ledger-head">
+          <span>Reconciliation — March</span>
+          <span class="ledger-status" id="ledgerStatus">Mismatch</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-label">Credit card charges</span>
+          <span class="ledger-value" id="val1">$12,406.18</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-label">Recorded in books</span>
+          <span class="ledger-value" id="val2">$11,987.42</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-label">Uncategorized transactions</span>
+          <span class="ledger-value" id="val3">— missing</span>
+        </div>
+        <div class="ledger-diff">
+          <span class="ledger-diff-label">Difference</span>
+          <span class="ledger-diff-value" id="valDiff">$418.76</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What's likely happening right now</div>
+        <h2>Most books look fine — until you actually check them</h2>
+        <p>Business owners rarely notice until it's already cost them money in bad decisions, tax season panic, or a CPA who has to guess.</p>
+      </div>
+      <div class="symptom-grid">
+        <div class="symptom-card">
+          <span class="glyph">01 · Accounts</span>
+          <strong>Credit cards and accounts don't add up</strong>
+          <p>Multiple cards, multiple accounts, personal and business mixed — none of it reconciles to what's actually recorded.</p>
+        </div>
+        <div class="symptom-card">
+          <span class="glyph">02 · Backlog</span>
+          <strong>The books are months (or years) behind</strong>
+          <p>Transactions pile up uncategorized until nobody — including you — knows what the numbers actually mean anymore.</p>
+        </div>
+        <div class="symptom-card">
+          <span class="glyph">03 · Reports</span>
+          <strong>Your reports don't reflect real profit</strong>
+          <p>So every decision — hiring, spending, growth — is being made on numbers that aren't actually true.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIXES -->
+  <section id="fixes">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What Gets Fixed</div>
+        <h2>We clean up the exact issues making your numbers unreliable</h2>
+        <p>We don't just "do bookkeeping." We go after the specific parts of your books that are usually wrong.</p>
+      </div>
+      <div class="fix-list">
+        <div class="fix-item">
+          <div class="fix-check">✓</div>
+          <div><h3>Credit cards and accounts consolidated and reconciled</h3><p>Every card and account traced and matched to what's actually recorded, so there's no gap left unexplained.</p></div>
+        </div>
+        <div class="fix-item">
+          <div class="fix-check">✓</div>
+          <div><h3>Backlogged books brought current</h3><p>Months or years of catch-up work, cleaned up and closed out properly.</p></div>
+        </div>
+        <div class="fix-item">
+          <div class="fix-check">✓</div>
+          <div><h3>Uncategorized and duplicate transactions cleaned up</h3><p>The backlog that's been piling up in your books, finally sorted and closed out.</p></div>
+        </div>
+        <div class="fix-item">
+          <div class="fix-check">✓</div>
+          <div><h3>Recent months fully reconciled</h3><p>Every account and card brought back into agreement with your books, start to finish.</p></div>
+        </div>
+        <div class="fix-item">
+          <div class="fix-check">✓</div>
+          <div><h3>Clear financial reports you can actually trust</h3><p>Statements that reflect real profit — the kind you can hand to a CPA without a caveat.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">How It Works</div>
+        <h2>Three steps from "I don't trust these numbers" to reconciled</h2>
+      </div>
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="process-num">01</div>
+          <h3>Book a free review</h3>
+          <p>A 30-minute call to look at your books and point out exactly where things are breaking down. No pressure, no pitch deck.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-num">02</div>
+          <h3>Get a clear diagnosis</h3>
+          <p>You'll know precisely what's wrong — which payouts don't match, what's miscategorized, and what it's costing you.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-num">03</div>
+          <h3>We fix it, together</h3>
+          <p>If it's a fit, we get to work reconciling your books and setting up reporting you can actually rely on going forward.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-photo"><img src="cristina.jpg" alt="Cristina, founder of ClearBooks Firm"></div>
+      <div class="about-copy">
+        <div class="eyebrow">Why ClearBooks</div>
+        <h2 style="margin-bottom:20px;">You don't need more bookkeeping — you need numbers you can trust</h2>
+        <p>Cristina works with growing businesses juggling multiple accounts, cards, and revenue streams — from e-commerce sellers reconciling Shopify and Stripe payouts, to service and project-based businesses untangling scattered credit cards and backlogged records.</p>
+        <p>She holds an accounting degree from Universidad Simón Bolívar in Caracas, Venezuela, and began her career at Ernst & Young before specializing in small business bookkeeping.</p>
+        <p>Most books "look fine" on the surface but break down the moment accounts, cards, and reports are actually checked against each other. That's where mistakes hide, and where money quietly gets lost.</p>
+        <p>ClearBooks focuses specifically on fixing what's wrong — so your numbers are accurate, your reports make sense, and your CPA isn't left guessing.</p>
+        <div class="credential-row">
+          <span class="credential-pill">Accounting Degree — Universidad Simón Bolívar</span>
+          <span class="credential-pill">Former Ernst & Young</span>
+          <span class="credential-pill">QuickBooks Certified</span>
+          <span class="credential-pill">QuickBooks ProAdvisor</span>
+          <span class="credential-pill">Certified in Payroll</span>
+          <span class="credential-pill">Multi-account & credit card reconciliation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUSTED BY -->
+  <section class="section-alt" style="padding: 56px 0;">
+    <div class="wrap">
+      <div class="eyebrow" style="margin-bottom: 26px; justify-content: center;">Trusted by</div>
+      <div class="client-row">
+        <a href="https://creekeng.com/" target="_blank" rel="noopener" class="client-logo-link">
+          <img src="client-creek.png" alt="Creek Engineering">
+        </a>
+        <a href="https://www.instagram.com/dreamshyre/?hl=en" target="_blank" rel="noopener" class="client-logo-link">
+          <img src="client-dreamshyre.png" alt="Dreamshyre">
+        </a>
+        <a href="https://jsnautorepair.com/port-charlotte/" target="_blank" rel="noopener" class="client-logo-link">
+          <img src="client-jsn.png" alt="JSN Auto Repair">
+        </a>
+        <a href="https://fcwaysoccer.com/" target="_blank" rel="noopener" class="client-logo-link">
+          <img src="client-fcway.png" alt="FC Way Soccer">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COST CALCULATOR -->
+  <section id="calculator">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Estimate Your Cost</div>
+        <h2>See what monthly bookkeeping would actually cost</h2>
+        <p>Most bookkeeping sites make you ask for a quote before you know anything. Move the sliders — get a real estimate in seconds.</p>
+      </div>
+
+      <div class="calc-card">
+        <div class="calc-grid">
+          <div>
+            <div class="calc-field">
+              <div class="calc-label"><span>Monthly transactions</span><span id="txnDisplay">150</span></div>
+              <input type="range" min="20" max="1000" step="10" value="150" class="calc-slider" id="txnSlider">
+            </div>
+
+            <div class="calc-field">
+              <div class="calc-label"><span>Bank accounts</span></div>
+              <div class="calc-stepper">
+                <button type="button" id="acctMinus">−</button>
+                <span id="acctDisplay">1</span>
+                <button type="button" id="acctPlus">+</button>
+              </div>
+            </div>
+
+            <div class="calc-field">
+              <div class="calc-label"><span>Sales platforms (if any)</span></div>
+              <div class="calc-checks" id="platformChecks">
+                <div class="calc-check active" data-platform="None">None</div>
+                <div class="calc-check" data-platform="Shopify">Shopify</div>
+                <div class="calc-check" data-platform="Stripe">Stripe</div>
+                <div class="calc-check" data-platform="PayPal">PayPal</div>
+                <div class="calc-check" data-platform="Amazon">Amazon</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div class="calc-result-label">Estimated monthly cost</div>
+            <div class="calc-result-value" id="calcTotal">$200</div>
+            <div class="calc-result-sub">Billed monthly · Reconciliation + reporting included</div>
+            <div class="calc-breakdown" id="calcBreakdown"></div>
+            <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" target="_blank" rel="noopener">Confirm on a Free Call →</a>
+            <div class="calc-note">Estimate only — your exact price is confirmed during your free book review, based on your actual books.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section>
+    <div class="wrap testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-quote">Cristina is great to work with! She is prompt, professional, and a skilled and knowledgeable bookkeeper</p>
+      <p class="testimonial-attribution"><strong>Creek Engineering, Inc.</strong> · Bookkeeping client</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section-alt">
+    <div class="wrap" style="max-width: 760px;">
+      <div class="section-head">
+        <div class="eyebrow">Questions</div>
+        <h2>Before you book</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Do I need to switch bookkeeping software?</summary>
+          <p>No. We work inside what you already use — QuickBooks Online or Xero — and connect it properly to your bank, credit cards, and any sales platforms like Shopify, Stripe, PayPal, or Amazon.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How long does a cleanup take?</summary>
+          <p>Most recent-month cleanups take one to three weeks depending on how far behind things are. You'll get a clear timeline after the free review, not a guess.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you work alongside my CPA or accountant?</summary>
+          <p>Yes — that's a big part of the point. Clean, reconciled books mean your CPA is working from real numbers at tax time instead of estimating.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does the free book review actually involve?</summary>
+          <p>A 30-minute call where we look at your platform payouts, bank statements, and current books together, and show you specifically what's off.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What if my books are a mess going back a year or more?</summary>
+          <p>That's common, and fixable. We'll scope a catch-up cleanup separately from ongoing monthly reconciliation, so it's clear what you're paying for and when.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="section-dark cta-banner">
+    <div class="wrap">
+      <div class="eyebrow" style="justify-content:center; color:#8FBBA9;">Stop guessing</div>
+      <h2>Know exactly what your numbers are telling you</h2>
+      <p>If your books are off, your decisions are too. We'll show you exactly what's wrong and how to fix it — no pressure, just clarity.</p>
+      <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" target="_blank" rel="noopener">Get My Free Review →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span class="footer-note">ClearBooks — E-commerce bookkeeping</span>
+    <div class="footer-links">
+      <a href="/health-check/">Free Health Check</a>
+      <a href="https://share.google/PZhjuLeYz3wAGmtRP" target="_blank" rel="noopener">Google Business</a>
+      <a href="https://www.facebook.com/Clearbooksfirm/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/clearbooksfirm/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/company/clearbooksfirm" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Ledger reconciliation micro-animation: cycles between mismatched and reconciled states.
+  (function(){
+    var status = document.getElementById('ledgerStatus');
+    var v1 = document.getElementById('val1');
+    var v2 = document.getElementById('val2');
+    var v3 = document.getElementById('val3');
+    var diff = document.getElementById('valDiff');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    var matched = false;
+    function toggle(){
+      matched = !matched;
+      if (matched){
+        status.textContent = 'Reconciled';
+        status.classList.add('ok');
+        v1.textContent = '$11,987.42';
+        v1.classList.remove('mismatch'); v1.classList.add('match');
+        v2.textContent = '$11,987.42';
+        v2.classList.add('match');
+        v3.textContent = '$418.76';
+        v3.classList.add('match');
+        diff.textContent = '$0.00';
+        diff.style.color = 'var(--emerald)';
+      } else {
+        status.textContent = 'Mismatch';
+        status.classList.remove('ok');
+        v1.textContent = '$12,406.18';
+        v1.classList.remove('match'); v1.classList.add('mismatch');
+        v2.textContent = '$11,987.42';
+        v2.classList.remove('match');
+        v3.textContent = '— missing';
+        v3.classList.remove('match');
+        diff.textContent = '$418.76';
+        diff.style.color = 'var(--brick)';
+      }
+    }
+    setInterval(toggle, 3200);
+  })();
+</script>
+<script>
+  // Cost estimate calculator
+  (function(){
+    var PRICE_PER_TXN = 4;
+    var MINIMUM = 200;
+    var PRICE_PER_EXTRA_ACCOUNT = 40;
+    var PRICE_PER_EXTRA_PLATFORM = 15;
+
+    var txnSlider = document.getElementById('txnSlider');
+    var txnDisplay = document.getElementById('txnDisplay');
+    var acctDisplay = document.getElementById('acctDisplay');
+    var acctMinus = document.getElementById('acctMinus');
+    var acctPlus = document.getElementById('acctPlus');
+    var platformChecks = document.querySelectorAll('.calc-check');
+    var calcTotal = document.getElementById('calcTotal');
+    var calcBreakdown = document.getElementById('calcBreakdown');
+
+    var state = { txns: 150, accounts: 1, platforms: ['None'] };
+
+    function fmt(n){ return '$' + n.toLocaleString('en-US'); }
+
+    function realPlatformCount(){
+      return state.platforms.filter(function(p){ return p !== 'None'; }).length;
+    }
+
+    function recalc(){
+      var base = Math.max(MINIMUM, state.txns * PRICE_PER_TXN);
+      var extraAccounts = Math.max(0, state.accounts - 1) * PRICE_PER_EXTRA_ACCOUNT;
+      var extraPlatforms = Math.max(0, realPlatformCount() - 1) * PRICE_PER_EXTRA_PLATFORM;
+      var total = base + extraAccounts + extraPlatforms;
+
+      calcTotal.textContent = fmt(total) + '/mo';
+
+      var rows = [];
+      rows.push('<div><span>' + state.txns + ' transactions × $' + PRICE_PER_TXN + '</span><span>' + fmt(Math.max(MINIMUM, state.txns*PRICE_PER_TXN)) + '</span></div>');
+      if (extraAccounts > 0){
+        rows.push('<div><span>+' + (state.accounts-1) + ' extra account(s)</span><span>' + fmt(extraAccounts) + '</span></div>');
+      }
+      if (extraPlatforms > 0){
+        rows.push('<div><span>+' + (realPlatformCount()-1) + ' extra platform(s)</span><span>' + fmt(extraPlatforms) + '</span></div>');
+      }
+      calcBreakdown.innerHTML = rows.join('');
+    }
+
+    txnSlider.addEventListener('input', function(){
+      state.txns = parseInt(txnSlider.value, 10);
+      txnDisplay.textContent = state.txns;
+      recalc();
+    });
+
+    acctMinus.addEventListener('click', function(){
+      state.accounts = Math.max(1, state.accounts - 1);
+      acctDisplay.textContent = state.accounts;
+      recalc();
+    });
+    acctPlus.addEventListener('click', function(){
+      state.accounts = Math.min(9, state.accounts + 1);
+      acctDisplay.textContent = state.accounts;
+      recalc();
+    });
+
+    platformChecks.forEach(function(chip){
+      chip.addEventListener('click', function(){
+        var platform = chip.getAttribute('data-platform');
+
+        if (platform === 'None'){
+          state.platforms = ['None'];
+          platformChecks.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-platform') === 'None'); });
+          recalc();
+          return;
+        }
+
+        // Selecting a real platform always clears "None"
+        var noneIdx = state.platforms.indexOf('None');
+        if (noneIdx > -1) state.platforms.splice(noneIdx, 1);
+
+        var idx = state.platforms.indexOf(platform);
+        if (idx > -1){
+          state.platforms.splice(idx, 1);
+          chip.classList.remove('active');
+        } else {
+          state.platforms.push(platform);
+          chip.classList.add('active');
+        }
+
+        // If nothing real left selected, fall back to "None"
+        if (realPlatformCount() === 0){
+          state.platforms = ['None'];
+          platformChecks.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-platform') === 'None'); });
+        } else {
+          platformChecks.forEach(function(c){
+            if (c.getAttribute('data-platform') === 'None') c.classList.remove('active');
+          });
+        }
+
+        recalc();
+      });
+    });
+
+    recalc();
+  })();
+</script>
+<!-- Koalendar Popup Widget -->
+<script>window.Koalendar = window.Koalendar || function(){(Koalendar.props = Koalendar.props || []).push(arguments)};</script>
+<script async src="https://koalendar.com/assets/widget.js"></script>
+<script>
+  Koalendar('widget', {
+    "url": "https://koalendar.com/e/meet-with-cristina-duran",
+    "text": "Free Review",
+    "shape": "rounded-full",
+    "backgroundColor": "#2F5D50",
+    "textColor": "#F6FAF7",
+    "position": "bottom-left",
+    "icon": "calendar"
+  });
+</script>
+
+</body>
+</html>

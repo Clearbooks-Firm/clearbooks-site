@@ -1,0 +1,7 @@
+# The public website lives in site/. Server code for the QuickBooks connection lives in netlify/functions/.
+[build]
+  publish = "site"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
