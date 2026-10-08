@@ -123,16 +123,43 @@
   .nav-menu-items{ display: none; }
   @media(min-width: 860px){ .nav-menu-items{ display: flex; } }
 
+  /* Phone and tablet menu */
+  .nav-right{ display: flex; align-items: center; gap: 10px; }
+  .nav-toggle{
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; padding: 0;
+    background: transparent; border: 1px solid var(--line); border-radius: var(--radius);
+    color: var(--ink); cursor: pointer;
+  }
+  .nav-toggle svg{ width: 22px; height: 22px; }
+  .nav-toggle .icon-close{ display: none; }
+  .nav-toggle[aria-expanded="true"] .icon-open{ display: none; }
+  .nav-toggle[aria-expanded="true"] .icon-close{ display: block; }
+  .mobile-menu{
+    border-top: 1px solid var(--line-soft);
+    background: var(--paper);
+    padding: 8px 28px 20px;
+    display: flex; flex-direction: column;
+  }
+  .mobile-menu[hidden]{ display: none; }
+  .mobile-menu a:not(.btn){
+    padding: 14px 0; text-decoration: none; font-size: 1.02rem; color: var(--ink);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .mobile-menu a.highlight{ color: var(--emerald); font-weight: 600; }
+  .mobile-menu .btn{ margin-top: 16px; justify-content: center; }
+  @media(min-width: 860px){ .nav-toggle, .mobile-menu{ display: none !important; } }
+
   /* ---------- HERO ---------- */
   .hero{
-    padding: 72px 0 88px;
+    padding-top: 72px; padding-bottom: 88px;
     display: grid;
     grid-template-columns: 1fr;
     gap: 48px;
     align-items: center;
   }
   @media(min-width: 940px){
-    .hero{ grid-template-columns: 1.05fr 0.95fr; padding: 96px 0 110px; }
+    .hero{ grid-template-columns: 1.05fr 0.95fr; padding-top: 96px; padding-bottom: 110px; }
   }
   .hero-kicker{ font-size: 1.02rem; color: var(--ink-soft); margin-bottom: 18px; max-width: 40ch; }
   .hero h1{ margin-bottom: 20px; }
@@ -431,7 +458,23 @@
       <a href="#faq">FAQ</a>
       <a href="/health-check/">Free Health Check</a>
     </div>
-    <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary btn-small nav-cta" target="_blank" rel="noopener">Get Free Review</a>
+    <div class="nav-right">
+      <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary btn-small nav-cta" target="_blank" rel="noopener">Get Free Review</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="/health-check/" class="highlight">Free Health Check</a>
+    <a href="#problem">The Problem</a>
+    <a href="#fixes">What We Fix</a>
+    <a href="#calculator">Pricing</a>
+    <a href="#process">How It Works</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" target="_blank" rel="noopener">Get Free Review</a>
   </div>
 </nav>
 
@@ -729,6 +772,16 @@
   </div>
 </footer>
 
+<script>
+  // Phone menu: open, close, and close again after a link is tapped
+  (function(){
+    var btn = document.getElementById('navToggle'), menu = document.getElementById('mobileMenu');
+    function set(open){ menu.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    btn.addEventListener('click', function(){ set(menu.hidden); });
+    menu.addEventListener('click', function(e){ if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+  })();
+</script>
 <script>
   // Ledger reconciliation micro-animation: cycles between mismatched and reconciled states.
   (function(){
