@@ -299,7 +299,7 @@ sampleTag:"Example report · invented company",repTitle:"Deep check for {b}",sam
 reviewed:"Transactions",accounts:"Accounts",period:"Period",
 sumIssues:"We reviewed {n} transactions in {a} {aw}, from {from} to {to}. Your books scored {s} out of 100. The biggest issue is this: {top}. In total, {i} {iw} and {m} {mw}.",aw1:"account",awN:"accounts",iw1:"transaction needs fixing",iwN:"transactions need fixing",mw1:"account-month needs reconciling",mwN:"account-months need reconciling",uT1:"transaction without a category",dT1:"possible duplicate entry",pT1:"expense that looks personal",rT1:"account-month not reconciled",nT1:"transaction with no payee",
 sumClean:"We reviewed {n} transactions in {a} {aw}, from {from} to {to}, and found nothing that needs fixing. Your books scored {s} out of 100.",
-findTitle:"What we found",sevHigh:"High",sevMed:"Medium",sevLow:"Low",sevPass:"Passed",sevSkip:"Not checked",
+findTitle:"What we found",sevHigh:"High",sevMed:"Medium",sevLow:"Low",sevPass:"Passed",sevSkip:"Not checked",sevReview:"Review",wT:"Purchases worth a second look",wB:"Purchases at stores and services where business and personal spending often mix. They may all be legitimate, and they do not lower your score. Review them to confirm each one belongs in the business.",
 uT:"Transactions without a category",uB:"These never reach the right line of your profit and loss, so both your profit and your deductions are unreliable.",
 dT:"Possible duplicate entries",dB:"The same date, amount, and description recorded more than once. Duplicates overstate your expenses or your income.",
 pT:"Expenses that look personal",pB:"Personal spending inside business books causes problems at tax time. Each one needs a quick review.",
@@ -340,7 +340,7 @@ sampleTag:"Reporte de ejemplo · empresa inventada",repTitle:"Revisión profunda
 reviewed:"Transacciones",accounts:"Cuentas",period:"Periodo",
 sumIssues:"Revisamos {n} transacciones en {a} {aw}, de {from} a {to}. Sus libros obtuvieron {s} de 100. El problema principal es este: {top}. En total, {i} {iw} y {m} {mw}.",aw1:"cuenta",awN:"cuentas",iw1:"transacción necesita corrección",iwN:"transacciones necesitan corrección",mw1:"mes de cuenta necesita conciliación",mwN:"meses de cuenta necesitan conciliación",uT1:"transacción sin categoría",dT1:"posible registro duplicado",pT1:"gasto que parece personal",rT1:"mes de cuenta sin conciliar",nT1:"transacción sin beneficiario",
 sumClean:"Revisamos {n} transacciones en {a} {aw}, de {from} a {to}, y no encontramos nada que corregir. Sus libros obtuvieron {s} de 100.",
-findTitle:"Lo que encontramos",sevHigh:"Alta",sevMed:"Media",sevLow:"Baja",sevPass:"Aprobado",sevSkip:"No revisado",
+findTitle:"Lo que encontramos",sevHigh:"Alta",sevMed:"Media",sevLow:"Baja",sevPass:"Aprobado",sevSkip:"No revisado",sevReview:"Revisar",wT:"Compras que conviene revisar",wB:"Compras en tiendas y servicios donde suelen mezclarse gastos del negocio y personales. Puede que todas sean legítimas, y no bajan su calificación. Revíselas para confirmar que cada una pertenece al negocio.",
 uT:"Transacciones sin categoría",uB:"Nunca llegan a la línea correcta de su estado de resultados, así que ni su ganancia ni sus deducciones son confiables.",
 dT:"Posibles registros duplicados",dB:"La misma fecha, monto y descripción registrados más de una vez. Los duplicados inflan sus gastos o sus ingresos.",
 pT:"Gastos que parecen personales",pB:"Los gastos personales dentro de los libros del negocio causan problemas en la temporada de impuestos. Cada uno necesita una revisión rápida.",
@@ -478,17 +478,21 @@ function sampleTx(){var s=42;function r(){return(s=(s*1664525+1013904223)%429496
     for(i=0;i<12;i++){c=pick(C);out.push({d:day(),desc:'DEPOSIT '+c.toUpperCase(),payee:c,cat:'Landscaping Income',amt:Math.round((250+r()*2150)*100)/100,acct:A[0],rec:m<=4})}
     for(i=0;i<34;i++){v=pick(V);cc=v[4];out.push({d:day(),desc:v[0].toUpperCase()+' #'+(1000+Math.floor(r()*8999)),payee:r()<.07?'':v[0],cat:r()<.16?'':v[1],amt:-Math.round((v[2]+r()*(v[3]-v[2]))*100)/100,acct:A[cc],rec:cc?m<=2:m<=4})}
     for(i=0;i<3;i++){p=pick(P);out.push({d:day(),desc:p[0].toUpperCase(),payee:p[0],cat:r()<.5?'':'Office Supplies',amt:-p[1],acct:A[1],rec:m<=2})}}
+  [['AMAZON MKTPL',64.18,3,'Office Supplies'],['TARGET #1874',212.4,4,'Job Materials'],['COSTCO WHSE',318.77,5,'Job Materials'],['AMAZON MKTPL',27.99,6,'Office Supplies'],['WALMART SUPERCENTER',91.3,6,'Job Materials'],['AMAZON MKTPL',143.5,7,'Office Supplies'],['VENMO PAYMENT',250,7,'Subcontractors'],['TARGET #1874',58.02,8,'Office Supplies'],['PAYPAL *TOOLS',119,8,'Equipment Repair']].forEach(function(e,i){out.push({d:new Date(2026,e[2],3+i*2),desc:e[0],payee:e[0].split(' ')[0].charAt(0)+e[0].split(' ')[0].slice(1).toLowerCase(),cat:e[3],amt:-e[1],acct:A[1],rec:e[2]<=2})});
   var ex=out.filter(function(x){return x.amt<0&&x.amt>-900});for(var j=0;j<7;j++)out.push(Object.assign({},pick(ex)));
   return out}
 
 /* ---------- the checks: plain math, runs in the browser ---------- */
 /* Brand names that are usually personal, plus plain words banks and owners use for personal spending */
 var PR=/netflix|spotify|publix|disney|hulu|prime video|doordash|uber eats|planet fitness|starbucks|winn-dixie|playstation|sephora|\bpersonal\b|\bfamily\b|household|grocer|clothing|\bfamilia\b|supermercado/i;
+/* Stores where business and personal purchases often mix. These are listed for review and do not lower the score. Add or remove names here. */
+var LOOK=/\btarget\b|amazon|amzn|walmart|wal-mart|costco|sam'?s club|best buy|apple\.com|apple store|\bikea\b|home ?goods|t\.?j\.? ?maxx|marshalls|kohl'?s|macy'?s|\bcvs\b|walgreens|venmo|zelle|cash app|paypal|\batm\b|restaurant|pizza|mcdonald|chick-fil-a|chipotle|\buber\b|\blyft\b|airbnb/i;
 var MIN_PER_TXN=1.5, MIN_PER_OPEN_MONTH=45;   /* cleanup estimate sent to ClearBooks only. Adjust to your real pace. */
 function analyze(tx,has){var n=tx.length,hasRec=has.r;
   var uncat=!has.u?[]:tx.filter(function(x){return !x.cat.trim()||/uncategori|ask my accountant|sin categor/i.test(x.cat)});
   var seen={},dup=[];tx.forEach(function(x){var k=x.d.toDateString()+'|'+x.amt.toFixed(2)+'|'+x.desc.toLowerCase().trim();if(seen[k])dup.push(x);else seen[k]=1});
   var pers=tx.filter(function(x){return PR.test(x.desc+' '+x.payee)&&!/owner|personal|draw|contribution|distribution|retiro|aporte/i.test(x.cat)});
+  var look=tx.filter(function(x){return x.amt<0&&pers.indexOf(x)<0&&LOOK.test(x.desc+' '+x.payee)&&!/owner|personal|draw|contribution|distribution|retiro|aporte/i.test(x.cat)});
   var nopay=!has.n?[]:tx.filter(function(x){return !x.payee.trim()});
   var cells={};tx.forEach(function(x){var ym=x.d.getFullYear()+'-'+String(x.d.getMonth()+1).padStart(2,'0'),k=x.acct+'\u0001'+ym;if(!cells[k])cells[k]={acct:x.acct,ym:ym,open:false};if(!x.rec)cells[k].open=true});
   var cl=Object.keys(cells).map(function(k){return cells[k]});
@@ -499,20 +503,20 @@ function analyze(tx,has){var n=tx.length,hasRec=has.r;
   var set=[];uncat.concat(dup,pers,nopay).forEach(function(x){if(set.indexOf(x)<0)set.push(x)});
   var hours=Math.ceil((set.length*MIN_PER_TXN+open.length*MIN_PER_OPEN_MONTH)/60);
   var ds=tx.map(function(x){return x.d}).sort(function(a,b){return a-b});
-  return{n:n,u:uncat,d:dup,p:pers,nn:nopay,cl:cl,months:months,accts:accts,r:open,pen:pen,score:score,items:set.length,hours:hours,from:ds[0],to:ds[ds.length-1]}}
+  return{n:n,u:uncat,d:dup,p:pers,w:look,nn:nopay,cl:cl,months:months,accts:accts,r:open,pen:pen,score:score,items:set.length,hours:hours,from:ds[0],to:ds[ds.length-1]}}
 
 function renderReport(){var a=analyze(tx,cols),g=gradeOf(a.score);hasRec=cols.r;
   function sev(p){return p>=15?['bad','sevHigh']:p>=5?['warn','sevMed']:p>0?['warn','sevLow']:['good','sevPass']}
   function exTx(l){return l.slice(0,3).map(function(x){return '<span>'+esc(dshort(x.d))+' · '+esc(x.desc||x.payee)+' · '+esc(money(x.amt))+'</span>'}).join('')+(l.length>3?'<span>'+esc(t('more',{n:l.length-3}))+'</span>':'')}
   var openBy=a.accts.map(function(ac){var ms=a.r.filter(function(c){return c.acct===ac}).map(function(c){return c.ym}).sort();return ms.length?'<span>'+esc(ac)+': '+ms.map(mlabel).map(esc).join(', ')+'</span>':''}).join('');
-  var F=[{k:'u',list:a.u,ex:exTx(a.u),skip:!cols.u,col:'Category'},{k:'r',list:a.r,ex:openBy,skip:!cols.r,col:'Reconciled'},{k:'d',list:a.d,ex:exTx(a.d)},{k:'p',list:a.p,ex:exTx(a.p)},{k:'n',list:a.nn,ex:exTx(a.nn),skip:!cols.n,col:'Payee'}];
+  var F=[{k:'u',list:a.u,ex:exTx(a.u),skip:!cols.u,col:'Category'},{k:'r',list:a.r,ex:openBy,skip:!cols.r,col:'Reconciled'},{k:'d',list:a.d,ex:exTx(a.d)},{k:'p',list:a.p,ex:exTx(a.p)},{k:'w',list:a.w,ex:exTx(a.w),review:true},{k:'n',list:a.nn,ex:exTx(a.nn),skip:!cols.n,col:'Payee'}];
   var skipped=F.filter(function(f){return f.skip}).length;
-  var top=F.filter(function(f){return !f.skip&&f.list.length}).sort(function(x,y){return a.pen[y.k]-a.pen[x.k]})[0];
+  var top=F.filter(function(f){return !f.skip&&!f.review&&f.list.length}).sort(function(x,y){return a.pen[y.k]-a.pen[x.k]})[0];
   function fmt(d){return d.toLocaleDateString(loc(),{month:'short',year:'numeric'})}
   var sv={n:a.n,a:a.accts.length,from:fmt(a.from),to:fmt(a.to),s:a.score,i:a.items,m:a.r.length,aw:t(a.accts.length===1?'aw1':'awN'),iw:t(a.items===1?'iw1':'iwN'),mw:t(a.r.length===1?'mw1':'mwN'),top:top?(top.list.length+' '+(top.list.length===1?t(top.k+'T1'):t(top.k+'T').toLowerCase())):''};
   var summary=top?t('sumIssues',sv):t('sumClean',sv);
   var partial=skipped?'<p class="pill tone-warn" style="margin-top:12px;white-space:normal;border-radius:4px;padding:8px 12px;display:block;max-width:60ch">'+esc(t('partial',{k:skipped}))+'</p>':'';
-  var findings=F.map(function(f){var s=f.skip?['warn','sevSkip']:sev(a.pen[f.k]);
+  var findings=F.map(function(f){var s=f.skip?['warn','sevSkip']:f.review?(f.list.length?['warn','sevReview']:['good','sevPass']):sev(a.pen[f.k]);
     return '<div class="finding tone-'+s[0]+'"><div class="count">'+(f.skip?'–':f.list.length)+'</div><div><div class="hd"><h3>'+esc(t(f.k+'T'))+'</h3><span class="pill">'+esc(t(s[1]))+'</span></div><p>'+esc(f.skip?t('skipCol',{c:f.col}):t(f.k+'B'))+'</p>'+(!f.skip&&f.list.length?'<div class="ex">'+f.ex+'</div>':'')+'</div></div>'}).join('');
   var closeTbl=hasRec?'<div><h2>'+esc(t('closeTitle'))+'</h2><p class="soft" style="margin:8px 0 16px;max-width:62ch">'+esc(t('closeBody'))+'</p><div class="scroll"><table><thead><tr><th>'+esc(t('acct'))+'</th>'+a.months.map(function(m){return '<th style="text-align:center">'+esc(mlabel(m))+'</th>'}).join('')+'</tr></thead><tbody>'+a.accts.map(function(ac){return '<tr><td>'+esc(ac)+'</td>'+a.months.map(function(m){var c=a.cl.filter(function(c){return c.acct===ac&&c.ym===m})[0];return c?'<td class="c '+(c.open?'open':'ok')+'">'+esc(t(c.open?'open':'ok'))+'</td>':'<td class="c">–</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></div>':'';
   var biz=isSample?t('sampleBiz'):(qboCompany||lead.biz||lead.name);
@@ -526,7 +530,7 @@ function renderReport(){var a=analyze(tx,cols),g=gradeOf(a.score);hasRec=cols.r;
   $('rep-back').onclick=function(){show('v-home')};
   if(!isSample&&!deepSent){deepSent=true;
     sendLead('report',{score:String(a.score),grade:T.en[g[1]],cleanup_estimate_hours:String(a.hours),
-      summary:'Source: '+src+'. '+a.n+' transactions, '+a.accts.length+' accounts, '+fmt(a.from)+' to '+fmt(a.to)+'. Uncategorized: '+(cols.u?a.u.length:'not checked')+'. Open account-months: '+(cols.r?a.r.length:'not checked')+'. Duplicates: '+a.d.length+'. Personal-looking: '+a.p.length+'. No payee: '+(cols.n?a.nn.length:'not checked')+'.'})}
+      summary:'Source: '+src+'. '+a.n+' transactions, '+a.accts.length+' accounts, '+fmt(a.from)+' to '+fmt(a.to)+'. Uncategorized: '+(cols.u?a.u.length:'not checked')+'. Open account-months: '+(cols.r?a.r.length:'not checked')+'. Duplicates: '+a.d.length+'. Personal-looking: '+a.p.length+'. Worth a second look: '+a.w.length+'. No payee: '+(cols.n?a.nn.length:'not checked')+'.'})}
 }
 
 /* ---------- wiring ---------- */
