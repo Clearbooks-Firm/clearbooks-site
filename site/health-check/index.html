@@ -139,6 +139,19 @@
   footer{padding:28px 0 40px;border-top:1px solid var(--line)}
   footer p{font-family:var(--mono);font-size:.74rem;color:var(--ink-faint);max-width:70ch}
 
+  /* Saving the report as a PDF uses the browser's print dialog; this is how the page looks on paper */
+  .print-only{display:none}
+  @media print{
+    nav,.steps,footer,.btn,.btn-link,.no-print,#lead-note{display:none!important}
+    .print-only{display:block!important}
+    body{background:#fff}
+    main{padding:0}
+    .cta{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .cta h2{color:var(--ink)} .cta p,.cta .note{color:var(--ink-soft)}
+    .finding,.cta,table{break-inside:avoid}
+    .card{box-shadow:none}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
   @media(max-width:640px){
     .head{grid-template-columns:1fr}
     .finding{grid-template-columns:1fr;gap:6px}
@@ -345,7 +358,7 @@ leadTitle:"Where should we send your report?",fBiz:"Business name",fPhone:"Phone
 errLead:"Enter your name and a valid email to continue.",
 consent:"By continuing you agree that ClearBooks Firm may contact you about your report. We don't share your information.",
 upTitle:"Add your transactions",upBody:"Export your transactions from QuickBooks or your bank as a CSV file, covering the last 6 to 12 months.",
-repTitle:"Health check for {b}",restart:"Start over",
+repTitle:"Health check for {b}",restart:"Start over",dl:"Download summary (PDF)",dlNote:"In the window that opens, choose Save as PDF.",printHead:"Books Health Check · ClearBooks Firm · clearbooksfirm.com/health-check",
 lHelp:"Need help?",lPriv:"Privacy Policy",lTerms:"Terms of Use",qboBtn:"Connect QuickBooks",qboNote:"You sign in on Intuit's own page and approve access. We read the last 12 months of transactions once to build your report, then disconnect. Nothing is changed in your books and nothing is stored.",orUpload:"or upload a file instead",
 qboDenied:"The QuickBooks connection was cancelled. You can try again or upload a file.",qboFailed:"We could not read your QuickBooks data. Try again, or upload a file instead.",qboEmpty:"We connected, but found no bank or credit card transactions in the last 12 months.",qboSetup:"The QuickBooks connection is not set up yet.",qboState:"We could not verify the connection. Click Connect QuickBooks again and stay in the same browser tab.",qboReady:"Your QuickBooks data is ready. Tell us where to send the report.",
 foot:"ClearBooks Firm. This check is a first look based on the file you upload. It is not tax or accounting advice."});
@@ -356,7 +369,7 @@ leadTitle:"¿A dónde enviamos su reporte?",fBiz:"Nombre del negocio",fPhone:"Te
 errLead:"Escriba su nombre y un correo válido para continuar.",
 consent:"Al continuar, acepta que ClearBooks Firm le contacte sobre su reporte. No compartimos su información.",
 upTitle:"Agregue sus transacciones",upBody:"Exporte sus transacciones de QuickBooks o de su banco como archivo CSV, de los últimos 6 a 12 meses.",
-repTitle:"Revisión de libros de {b}",restart:"Empezar de nuevo",
+repTitle:"Revisión de libros de {b}",restart:"Empezar de nuevo",dl:"Descargar resumen (PDF)",dlNote:"En la ventana que se abre, elija Guardar como PDF.",printHead:"Revisión de libros · ClearBooks Firm · clearbooksfirm.com/health-check",
 lHelp:"¿Necesita ayuda?",lPriv:"Política de privacidad (en inglés)",lTerms:"Términos de uso (en inglés)",qboBtn:"Conectar QuickBooks",qboNote:"Usted inicia sesión en la página de Intuit y aprueba el acceso. Leemos una sola vez los últimos 12 meses de transacciones para crear su reporte y luego nos desconectamos. No se cambia nada en sus libros y no se guarda nada.",orUpload:"o suba un archivo",
 qboDenied:"Se canceló la conexión con QuickBooks. Puede intentar de nuevo o subir un archivo.",qboFailed:"No pudimos leer sus datos de QuickBooks. Intente de nuevo o suba un archivo.",qboEmpty:"Nos conectamos, pero no encontramos transacciones de banco o tarjeta en los últimos 12 meses.",qboSetup:"La conexión con QuickBooks aún no está configurada.",qboState:"No pudimos verificar la conexión. Haga clic en Conectar QuickBooks otra vez y permanezca en la misma pestaña.",qboReady:"Sus datos de QuickBooks están listos. Díganos a dónde enviar el reporte.",
 foot:"ClearBooks Firm. Esta revisión es un primer vistazo basado en el archivo que usted sube. No es asesoría contable ni de impuestos."});
@@ -377,7 +390,7 @@ function dshort(d){return d.toLocaleDateString(loc(),{month:'short',day:'numeric
 function mlabel(ym){var p=ym.split('-');return new Date(+p[0],p[1]-1,1).toLocaleDateString(loc(),{month:'short'})+' '+p[0].slice(2)}
 function gradeOf(s){return s>=85?['good','gGood']:s>=65?['warn','gWarn']:['bad','gBad']}
 function ring(score,tone){var c=2*Math.PI*52;return '<div class="ring tone-'+tone+'"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="val" cx="60" cy="60" r="52" stroke-dasharray="'+(c*score/100).toFixed(1)+' '+c.toFixed(1)+'"/></svg><div class="num"><b>'+score+'</b><span class="small soft">'+esc(t('scoreOf'))+'</span></div></div>'}
-function ctaBlock(){return '<div class="cta"><h2>'+esc(t('ctaTitle'))+'</h2><p>'+esc(t('ctaBody'))+'</p><a class="btn btn-primary" href="'+BOOK+'" target="_blank" rel="noopener">'+esc(t('ctaBtn'))+'</a><span class="note">'+esc(t('ctaNote'))+'</span></div>'}
+function ctaBlock(){return '<div class="cta"><h2>'+esc(t('ctaTitle'))+'</h2><p>'+esc(t('ctaBody'))+'</p><a class="btn btn-primary" href="'+BOOK+'" target="_blank" rel="noopener">'+esc(t('ctaBtn'))+'</a><span class="note">'+esc(t('ctaNote'))+'</span><span class="print-only">'+esc(BOOK)+'</span></div>'}
 
 var ORDER=['v-home','v-upload','v-report'];
 function show(v){view=v;ORDER.forEach(function(id){$(id).hidden=id!==v});
@@ -503,11 +516,13 @@ function renderReport(){var a=analyze(tx,cols),g=gradeOf(a.score);hasRec=cols.r;
     return '<div class="finding tone-'+s[0]+'"><div class="count">'+(f.skip?'–':f.list.length)+'</div><div><div class="hd"><h3>'+esc(t(f.k+'T'))+'</h3><span class="pill">'+esc(t(s[1]))+'</span></div><p>'+esc(f.skip?t('skipCol',{c:f.col}):t(f.k+'B'))+'</p>'+(!f.skip&&f.list.length?'<div class="ex">'+f.ex+'</div>':'')+'</div></div>'}).join('');
   var closeTbl=hasRec?'<div><h2>'+esc(t('closeTitle'))+'</h2><p class="soft" style="margin:8px 0 16px;max-width:62ch">'+esc(t('closeBody'))+'</p><div class="scroll"><table><thead><tr><th>'+esc(t('acct'))+'</th>'+a.months.map(function(m){return '<th style="text-align:center">'+esc(mlabel(m))+'</th>'}).join('')+'</tr></thead><tbody>'+a.accts.map(function(ac){return '<tr><td>'+esc(ac)+'</td>'+a.months.map(function(m){var c=a.cl.filter(function(c){return c.acct===ac&&c.ym===m})[0];return c?'<td class="c '+(c.open?'open':'ok')+'">'+esc(t(c.open?'open':'ok'))+'</td>':'<td class="c">–</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></div>':'';
   var biz=isSample?t('sampleBiz'):(qboCompany||lead.biz||lead.name);
-  $('v-report').innerHTML='<div class="head">'+ring(a.score,g[0])+'<div><div class="row"><span class="pill tone-'+g[0]+'">'+esc(t(g[1]))+'</span>'+(isSample?'<span class="pill tone-warn">'+esc(t('sampleTag'))+'</span>':'')+'</div><h2 style="margin-top:10px">'+esc(t('repTitle',{b:biz}))+'</h2><p class="soft" style="margin-top:10px;max-width:60ch">'+esc(summary)+'</p>'+partial+
+  $('v-report').innerHTML='<p class="print-only note">'+esc(t('printHead'))+' · '+esc(new Date().toLocaleDateString(loc(),{year:'numeric',month:'long',day:'numeric'}))+'</p><div class="head">'+ring(a.score,g[0])+'<div><div class="row"><span class="pill tone-'+g[0]+'">'+esc(t(g[1]))+'</span>'+(isSample?'<span class="pill tone-warn">'+esc(t('sampleTag'))+'</span>':'')+'</div><h2 style="margin-top:10px">'+esc(t('repTitle',{b:biz}))+'</h2><p class="soft" style="margin-top:10px;max-width:60ch">'+esc(summary)+'</p>'+partial+
     '<div class="facts"><div><span>'+esc(t('reviewed'))+'</span><b>'+a.n+'</b></div><div><span>'+esc(t('accounts'))+'</span><b>'+a.accts.length+'</b></div><div><span>'+esc(t('period'))+'</span><b>'+esc(sv.from)+' – '+esc(sv.to)+'</b></div></div></div></div>'+
     '<div><h2 style="margin-bottom:14px">'+esc(t('findTitle'))+'</h2><div class="findings">'+findings+'</div></div>'+closeTbl+ctaBlock()+
+    '<div class="no-print"><button class="btn btn-ghost" type="button" id="dl">'+esc(t('dl'))+'</button><p class="small soft" style="margin-top:8px">'+esc(t('dlNote'))+'</p></div>'+
     '<div class="row"><button class="btn-link" type="button" id="again">'+esc(t('again'))+'</button><button class="btn-link" type="button" id="rep-back">'+esc(t('restart'))+'</button></div>';
   $('again').onclick=function(){show('v-upload')};
+  $('dl').onclick=function(){window.print()};
   $('rep-back').onclick=function(){show('v-home')};
   if(!isSample&&!deepSent){deepSent=true;
     sendLead('report',{score:String(a.score),grade:T.en[g[1]],cleanup_estimate_hours:String(a.hours),
