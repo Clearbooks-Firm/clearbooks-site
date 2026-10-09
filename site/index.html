@@ -210,6 +210,22 @@
   .ledger-diff-label{ font-family: var(--mono); font-size: 0.78rem; color: var(--ink-faint); }
   .ledger-diff-value{ font-family: var(--mono); font-size: 1.05rem; font-weight: 600; transition: color 0.4s ease; }
 
+  /* ---------- HEALTH CHECK PREVIEW ---------- */
+  .hc-band{ background: var(--card); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+  .hc-grid{ display: grid; gap: 40px; grid-template-columns: 1fr; align-items: center; }
+  .hc-grid > *{ min-width: 0; }
+  @media(min-width: 880px){ .hc-grid{ grid-template-columns: 1.1fr 0.9fr; gap: 56px; } }
+  .hc-lede{ color: var(--ink-soft); font-size: 1.04rem; max-width: 50ch; margin: 16px 0 26px; }
+  .hc-card{ background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 22px 24px 10px; max-width: 440px; width: 100%; margin: 0 auto; }
+  .hc-card-head{ display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed var(--line); padding-bottom: 12px; margin-bottom: 4px; }
+  .hc-card-head span:first-child{ font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+  .hc-score{ font-family: var(--serif); font-weight: 600; font-size: 2rem; color: var(--brick); line-height: 1; }
+  .hc-score small{ font-family: var(--mono); font-size: 0.8rem; color: var(--ink-faint); font-weight: 400; }
+  .hc-row{ display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line-soft); font-size: 0.94rem; color: var(--ink-soft); }
+  .hc-row:last-child{ border-bottom: none; }
+  .hc-row b{ font-family: var(--mono); font-weight: 500; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  .hc-row b.bad{ color: var(--brick); } .hc-row b.warn{ color: var(--gold-dark); }
+
   /* ---------- SECTION BASICS ---------- */
   section{ padding: 76px 0; }
   .section-head{ max-width: 640px; margin-bottom: 44px; }
@@ -456,10 +472,10 @@
       <a href="#process">How It Works</a>
       <a href="#about">About</a>
       <a href="#faq">FAQ</a>
-      <a href="/health-check/">Free Health Check</a>
+      <a href="https://koalendar.com/e/meet-with-cristina-duran" target="_blank" rel="noopener">Book a call</a>
     </div>
     <div class="nav-right">
-      <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary btn-small nav-cta" target="_blank" rel="noopener">Get Free Review</a>
+      <a href="/health-check/" class="btn btn-primary btn-small nav-cta">Free Health Check</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -467,14 +483,14 @@
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu" hidden>
-    <a href="/health-check/" class="highlight">Free Health Check</a>
+    <a href="/health-check/" class="btn btn-primary" style="margin:8px 0 6px">Free Health Check →</a>
     <a href="#problem">The Problem</a>
     <a href="#fixes">What We Fix</a>
     <a href="#calculator">Pricing</a>
     <a href="#process">How It Works</a>
     <a href="#about">About</a>
     <a href="#faq">FAQ</a>
-    <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" target="_blank" rel="noopener">Get Free Review</a>
+    <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-ghost" target="_blank" rel="noopener">Book a free call</a>
   </div>
 </nav>
 
@@ -488,11 +504,10 @@
       <h1>Fix your books so your numbers actually make sense</h1>
       <p class="hero-sub">We clean up messy, backlogged books and consolidate scattered credit cards and accounts — so you can finally trust what you're looking at.</p>
       <div class="hero-ctas">
-        <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" target="_blank" rel="noopener">Get a Free Book Review →</a>
-        <a href="#fixes" class="btn btn-ghost">See what gets fixed</a>
+        <a href="/health-check/" class="btn btn-primary">Check your books free →</a>
+        <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-ghost" target="_blank" rel="noopener">Book a free call</a>
       </div>
-      <p class="hero-note">30-minute call · No pressure · Free</p>
-      <p class="hero-note">Not ready for a call? <a href="/health-check/">Run a free Books Health Check on your own file →</a></p>
+      <p class="hero-note">Free Books Health Check · About two minutes · Your file stays on your computer</p>
     </div>
 
     <div>
@@ -517,6 +532,27 @@
           <span class="ledger-diff-label">Difference</span>
           <span class="ledger-diff-value" id="valDiff">$418.76</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEALTH CHECK PREVIEW -->
+  <section id="health-check" class="hc-band">
+    <div class="wrap hc-grid">
+      <div>
+        <div class="eyebrow">Free Books Health Check</div>
+        <h2>See what's hiding in your books before you talk to anyone</h2>
+        <p class="hc-lede">Upload a transaction export and get a score out of 100, plus a list of exactly what needs attention. No call required, and your file never leaves your computer.</p>
+        <a href="/health-check/" class="btn btn-primary">Run my free health check →</a>
+        <p class="hero-note">Then review the results with Cristina on a free call, if you want to.</p>
+      </div>
+      <div class="hc-card" aria-label="Example health check report">
+        <div class="hc-card-head"><span>Example report</span><span class="hc-score">38<small>/100</small></span></div>
+        <div class="hc-row"><b class="bad">10</b><span>Account-months not reconciled</span></div>
+        <div class="hc-row"><b class="warn">38</b><span>Transactions without a category</span></div>
+        <div class="hc-row"><b class="bad">25</b><span>Expenses that look personal</span></div>
+        <div class="hc-row"><b class="warn">7</b><span>Possible duplicate entries</span></div>
+        <div class="hc-row"><b class="warn">9</b><span>Purchases worth a second look</span></div>
       </div>
     </div>
   </section>
@@ -751,7 +787,7 @@
       <div class="eyebrow" style="justify-content:center; color:#8FBBA9;">Stop guessing</div>
       <h2>Know exactly what your numbers are telling you</h2>
       <p>If your books are off, your decisions are too. We'll show you exactly what's wrong and how to fix it — no pressure, just clarity.</p>
-      <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" target="_blank" rel="noopener">Get My Free Review →</a>
+      <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" target="_blank" rel="noopener">Book a free call →</a>
     </div>
   </section>
 
@@ -931,7 +967,7 @@
 <script>
   Koalendar('widget', {
     "url": "https://koalendar.com/e/meet-with-cristina-duran",
-    "text": "Free Review",
+    "text": "Book a call",
     "shape": "rounded-full",
     "backgroundColor": "#2F5D50",
     "textColor": "#F6FAF7",
