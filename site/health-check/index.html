@@ -168,6 +168,15 @@
     .btn-small{width:auto}
   }
 </style>
+<!-- Meta Pixel: page views, plus one "Lead" signal when a Health Check is finished. Automatic button and form tracking is turned off, and no form answers, scores or financial data are sent. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1336311145128041');
+fbq('init','1336311145128041');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1336311145128041&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -476,6 +485,8 @@ function sendLead(stage,extra){
   try{fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()}).catch(function(e){console.warn('Lead not saved',e)})}catch(e){console.warn('Lead not saved',e)}
 }
 function showErr(id,msg){var e=$(id);e.textContent=msg||'';e.hidden=!msg}
+/* Tells Meta a Health Check was finished. Sends only the event name, never answers, scores or financial data. */
+function trackLead(){try{if(window.fbq)fbq('track','Lead')}catch(e){}}
 
 /* ---------- reading a CSV ---------- */
 function parseCSV(text){var rows=[],row=[],cur='',q=false;
@@ -592,7 +603,7 @@ function renderDeep(){var a=analyze(tx,cols),g=gradeOf(a.score);hasRec=cols.r;
   $('again').onclick=function(){show('v-upload')};
   $('dl').onclick=function(){window.print()};
   $('rep-back').onclick=function(){show('v-home')};
-  if(!isSample&&!deepSent){deepSent=true;
+  if(!isSample&&!deepSent){deepSent=true;trackLead();
     sendLead('report',{score:String(a.score),grade:T.en[g[1]],cleanup_estimate_hours:String(a.hours),
       summary:'Source: '+src+'. '+a.n+' transactions, '+a.accts.length+' accounts, '+fmt(a.from)+' to '+fmt(a.to)+'. Uncategorized: '+(cols.u?a.u.length:'not checked')+'. Open account-months: '+(cols.r?a.r.length:'not checked')+'. Duplicates: '+a.d.length+'. Personal-looking: '+a.p.length+'. Worth a second look: '+a.w.length+'. No payee: '+(cols.n?a.nn.length:'not checked')+'.'})}
 }
@@ -662,7 +673,7 @@ function renderQuizReport(){var a=analyzeQuiz(),g=gradeOf(a.score),rk=recFor(a.s
   $('go-deep').onclick=function(){show('v-upload')};
   $('dl').onclick=function(){window.print()};
   $('rep-back').onclick=function(){show('v-home')};
-  if(!quizSent){quizSent=true;
+  if(!quizSent){quizSent=true;trackLead();
     sendLead('quiz',{score:String(a.score),grade:T.en[g[1]],
       summary:'Quick check. Recommendation: '+T.en['rec'+rk]+'. Owner paperwork: about '+a.hours+' hrs/month. Top risks: '+(top.length?top.map(function(x){return x.q.iT[0]}).join('; '):'none')+'. Answers: '+Q.map(function(q){return q.id+'='+q.o[ans[q.id]][1]}).join('; ')+'.'})}
 }
