@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Books Health Check | ClearBooks Firm</title>
-<meta name="description" content="Upload a transaction export and find out how clean your books are: a score, the issues found, and what needs fixing. Free, in English or Spanish.">
+<meta name="description" content="Answer 9 quick questions, or connect QuickBooks, and find out how clean your books are: a score, your top risks, and the right next step. Free, in English or Spanish.">
 <meta property="og:title" content="How clean are your books? Free Books Health Check">
-<meta property="og:description" content="Upload a transaction export and get a score, the issues we found, and what needs fixing. From ClearBooks Firm.">
+<meta property="og:description" content="A 2-minute check that scores your books and shows your top risks. Free, from ClearBooks Firm.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,6 +86,14 @@
   .opt{width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;font:500 1rem var(--sans);color:var(--ink);cursor:pointer}
   .opt:hover{border-color:var(--emerald)}
   .opt.sel{background:var(--emerald);border-color:var(--emerald);color:#F6FAF7}
+  .choices{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+  .choices>*{min-width:0}
+  @media(min-width:820px){.choices{grid-template-columns:1fr 1fr}}
+  .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dark)}
+  .qtext{font-family:var(--serif);font-size:clamp(1.3rem,3.5vw,1.7rem);font-weight:600;line-height:1.22;text-wrap:balance}
+  .plan{border-color:var(--emerald)}
+  .plan ul{padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink-soft)}
+  .hours{background:var(--gold-soft);color:var(--ink);border-radius:var(--radius);padding:12px 14px;font-size:.92rem}
 
   /* form */
   .field{display:flex;flex-direction:column;gap:6px}
@@ -218,6 +226,9 @@
           <option value="Restaurant / food" data-i="t3"></option>
           <option value="Retail / e-commerce" data-i="t4"></option>
           <option value="Professional services" data-i="t5"></option>
+          <option value="Auto repair / service" data-i="t7"></option>
+          <option value="Medical / dental practice" data-i="t8"></option>
+          <option value="Church / nonprofit" data-i="t9"></option>
           <option value="Other" data-i="t6"></option>
         </select></div>
       <p class="note" id="lead-note" hidden></p>
@@ -233,7 +244,16 @@
       <h2 data-i="upTitle"></h2>
       <p class="lede" style="margin-top:12px" data-i="upBody"></p>
     </div>
+    <div class="choices">
     <div class="card">
+      <span class="tag" data-i="quickTag"></span>
+      <h3 data-i="quickTitle"></h3>
+      <p class="soft" data-i="quickBody"></p>
+      <button class="btn btn-primary" type="button" id="quiz-start" data-i="quickBtn"></button>
+    </div>
+    <div class="card">
+      <span class="tag" data-i="deepTag"></span>
+      <h3 data-i="deepTitle2"></h3>
       <div id="qbo-box" hidden style="display:flex;flex-direction:column;gap:12px">
         <button class="btn btn-primary" type="button" id="qbo-connect" data-i="qboBtn"></button>
         <p class="small soft" data-i="qboNote"></p>
@@ -250,11 +270,23 @@
       <p class="err" id="up-err" hidden></p>
       <p class="small soft" data-i="privacy"></p>
     </div>
+    </div>
     <div>
       <h3 data-i="howTitle" style="margin-bottom:8px"></h3>
       <p class="soft" data-i="howBody" style="max-width:62ch"></p>
     </div>
     <div><button class="btn-link" type="button" id="up-back" data-i="back"></button></div>
+  </section>
+
+  <!-- STEP 2b: QUICK CHECK (9 questions, one at a time) -->
+  <section class="view" id="v-quiz" hidden>
+    <div class="card" style="max-width:660px;width:100%">
+      <span class="note" id="q-count"></span>
+      <div class="progress"><i id="q-bar"></i></div>
+      <p class="qtext" id="q-text"></p>
+      <div class="opts" id="q-opts"></div>
+      <div><button class="btn-link" type="button" id="q-back" data-i="back"></button></div>
+    </div>
   </section>
 
   <!-- STEP 3: REPORT -->
@@ -361,7 +393,22 @@ upTitle:"Add your transactions",upBody:"Connect QuickBooks Online, or upload a t
 repTitle:"Health check for {b}",restart:"Start over",dl:"Download summary (PDF)",dlNote:"In the window that opens, choose Save as PDF.",printHead:"Books Health Check · ClearBooks Firm · clearbooksfirm.com/health-check",
 lHelp:"Need help?",lPriv:"Privacy Policy",lTerms:"Terms of Use",qboBtn:"Connect QuickBooks",qboNote:"For businesses already using QuickBooks Online. You sign in on Intuit's own page and approve access. We read the last 12 months of transactions once to build your report, then disconnect. Nothing is changed in your books and nothing is stored.",orUpload:"Don't use QuickBooks Online? Upload a file instead.",
 qboDenied:"The QuickBooks connection was cancelled. You can try again or upload a file.",qboFailed:"We could not read your QuickBooks data. Try again, or upload a file instead.",qboEmpty:"We connected, but found no bank or credit card transactions in the last 12 months.",qboSetup:"The QuickBooks connection is not set up yet.",qboState:"We could not verify the connection. Click Connect QuickBooks again and stay in the same browser tab.",qboReady:"Your QuickBooks data is ready. Tell us where to send the report.",
-foot:"ClearBooks Firm. This check is a first look based on the file you upload. It is not tax or accounting advice."});
+foot:"ClearBooks Firm. This check is a first look based on your answers or your file. It is not tax or accounting advice.",
+lede:"Answer 9 quick questions, or connect QuickBooks for exact numbers. You get a score, your top risks, and the right next step for your business. Free, in English or Spanish.",
+c1:"Accounts that haven't been matched to the bank",c2:"Personal and business money mixed together",c3:"Whether you can see your real profit and cash",c4:"Payroll and tax-season risks",c5:"How many hours the paperwork costs you",
+leadBtn:"Continue",
+t5:"Professional services (engineering, legal, consulting)",t7:"Auto repair or service",t8:"Medical or dental practice",t9:"Church or nonprofit",
+upTitle:"How would you like to check your books?",upBody:"Take the 2-minute quick check, or connect QuickBooks or upload a file for exact numbers.",
+quickTag:"Quick check · 2 minutes",quickTitle:"Answer 9 questions",quickBody:"No files and no logins. You get a score, your top risks, and our recommendation right away.",quickBtn:"Start the quick check →",
+deepTag:"Deep check · exact numbers",deepTitle2:"Check your real transactions",
+deepBody:"Connect QuickBooks or upload a transaction export, and we'll count the uncategorized, duplicate, personal-looking, and unreconciled items in your actual books.",
+hoursLbl:"Your paperwork",perMonth:"hrs / month",qLbl:"Questions",
+recTitle:"Our recommendation",
+recA:"Cleanup first, then monthly bookkeeping",recAB:"Your books need to be brought current before you can trust them. We clean them up, then keep them clean every month so this doesn't happen again.",
+recB:"Monthly bookkeeping and payroll",recBB:"Your foundation is there, but things are slipping. A monthly close keeps your numbers right and gives you hours back.",
+recC:"Monthly clarity review",recCB:"Your books are in good shape. A monthly review turns them into decisions: where your cash is going and how to grow.",
+monthlyTitle:"What working with ClearBooks looks like",m1:"Every account matched to the bank and closed each month",m2:"A plain-language report on your profit and cash",m3:"Payroll run on time, if you have employees",m4:"A real person who knows your business when you have questions",
+backHours:"Time you could get back: about {h} hours a month."});
 Object.assign(T.es,{st1:"Sus datos",st2:"Sus libros",st3:"Su reporte",
 lede:"Suba una exportación de transacciones y reciba una calificación, los problemas encontrados y lo que hay que corregir. Es gratis y toma unos dos minutos.",
 c1:"Transacciones que nunca se categorizaron",c2:"Registros duplicados",c3:"Gastos personales mezclados con el negocio",c4:"Meses que nunca se conciliaron con el estado de cuenta",c5:"Pagos sin beneficiario, lo que complica los formularios 1099",
@@ -372,7 +419,22 @@ upTitle:"Agregue sus transacciones",upBody:"Conecte QuickBooks Online, o suba un
 repTitle:"Revisión de libros de {b}",restart:"Empezar de nuevo",dl:"Descargar resumen (PDF)",dlNote:"En la ventana que se abre, elija Guardar como PDF.",printHead:"Revisión de libros · ClearBooks Firm · clearbooksfirm.com/health-check",
 lHelp:"¿Necesita ayuda?",lPriv:"Política de privacidad (en inglés)",lTerms:"Términos de uso (en inglés)",qboBtn:"Conectar QuickBooks",qboNote:"Para negocios que ya usan QuickBooks Online. Usted inicia sesión en la página de Intuit y aprueba el acceso. Leemos una sola vez los últimos 12 meses de transacciones para crear su reporte y luego nos desconectamos. No se cambia nada en sus libros y no se guarda nada.",orUpload:"¿No usa QuickBooks Online? Suba un archivo.",
 qboDenied:"Se canceló la conexión con QuickBooks. Puede intentar de nuevo o subir un archivo.",qboFailed:"No pudimos leer sus datos de QuickBooks. Intente de nuevo o suba un archivo.",qboEmpty:"Nos conectamos, pero no encontramos transacciones de banco o tarjeta en los últimos 12 meses.",qboSetup:"La conexión con QuickBooks aún no está configurada.",qboState:"No pudimos verificar la conexión. Haga clic en Conectar QuickBooks otra vez y permanezca en la misma pestaña.",qboReady:"Sus datos de QuickBooks están listos. Díganos a dónde enviar el reporte.",
-foot:"ClearBooks Firm. Esta revisión es un primer vistazo basado en el archivo que usted sube. No es asesoría contable ni de impuestos."});
+foot:"ClearBooks Firm. Esta revisión es un primer vistazo basado en sus respuestas o en su archivo. No es asesoría contable ni de impuestos.",
+lede:"Responda 9 preguntas rápidas, o conecte QuickBooks para números exactos. Recibe una calificación, sus riesgos principales y el siguiente paso correcto para su negocio. Gratis, en español o inglés.",
+c1:"Cuentas que no se han conciliado con el banco",c2:"Dinero personal y del negocio mezclado",c3:"Si puede ver su ganancia y su efectivo reales",c4:"Riesgos en la nómina y en la temporada de impuestos",c5:"Cuántas horas le cuesta el papeleo",
+leadBtn:"Continuar",
+t5:"Servicios profesionales (ingeniería, legal, consultoría)",t7:"Taller mecánico o servicio automotriz",t8:"Consultorio médico o dental",t9:"Iglesia u organización sin fines de lucro",
+upTitle:"¿Cómo quiere revisar sus libros?",upBody:"Haga la revisión rápida de 2 minutos, o conecte QuickBooks o suba un archivo para números exactos.",
+quickTag:"Revisión rápida · 2 minutos",quickTitle:"Responda 9 preguntas",quickBody:"Sin archivos y sin contraseñas. Recibe una calificación, sus riesgos principales y nuestra recomendación enseguida.",quickBtn:"Empezar la revisión rápida →",
+deepTag:"Revisión profunda · números exactos",deepTitle2:"Revise sus transacciones reales",
+deepBody:"Conecte QuickBooks o suba una exportación de transacciones, y contamos las partidas sin categoría, duplicadas, de apariencia personal y sin conciliar en sus libros reales.",
+hoursLbl:"Su papeleo",perMonth:"h / mes",qLbl:"Preguntas",
+recTitle:"Nuestra recomendación",
+recA:"Primero limpieza, luego contabilidad mensual",recAB:"Sus libros necesitan ponerse al día antes de poder confiar en ellos. Los limpiamos y luego los mantenemos limpios cada mes para que no vuelva a pasar.",
+recB:"Contabilidad y nómina mensual",recBB:"La base está, pero las cosas se están atrasando. Un cierre mensual mantiene sus números correctos y le devuelve horas.",
+recC:"Revisión mensual de claridad",recCB:"Sus libros están en buena forma. Una revisión mensual los convierte en decisiones: a dónde va su efectivo y cómo crecer.",
+monthlyTitle:"Cómo es trabajar con ClearBooks",m1:"Cada cuenta conciliada con el banco y cerrada cada mes",m2:"Un reporte sencillo de su ganancia y su efectivo",m3:"Nómina a tiempo, si tiene empleados",m4:"Una persona real que conoce su negocio cuando tenga preguntas",
+backHours:"Tiempo que podría recuperar: unas {h} horas al mes."});
 
 /* sessionStorage that never throws (private windows can block it) */
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){}return null}
@@ -392,9 +454,9 @@ function gradeOf(s){return s>=85?['good','gGood']:s>=65?['warn','gWarn']:['bad',
 function ring(score,tone){var c=2*Math.PI*52;return '<div class="ring tone-'+tone+'"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="val" cx="60" cy="60" r="52" stroke-dasharray="'+(c*score/100).toFixed(1)+' '+c.toFixed(1)+'"/></svg><div class="num"><b>'+score+'</b><span class="small soft">'+esc(t('scoreOf'))+'</span></div></div>'}
 function ctaBlock(){return '<div class="cta"><h2>'+esc(t('ctaTitle'))+'</h2><p>'+esc(t('ctaBody'))+'</p><a class="btn btn-primary" href="'+BOOK+'" target="_blank" rel="noopener">'+esc(t('ctaBtn'))+'</a><span class="note">'+esc(t('ctaNote'))+'</span><span class="print-only">'+esc(BOOK)+'</span></div>'}
 
-var ORDER=['v-home','v-upload','v-report'];
-function show(v){view=v;ORDER.forEach(function(id){$(id).hidden=id!==v});
-  document.querySelectorAll('#steps li').forEach(function(li){var s=ORDER.indexOf(li.getAttribute('data-s')),n=ORDER.indexOf(v);li.classList.toggle('done',s<n);if(s===n)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
+var VIEWS=['v-home','v-upload','v-quiz','v-report'],STEP={'v-home':0,'v-upload':1,'v-quiz':1,'v-report':2};
+function show(v){view=v;VIEWS.forEach(function(id){$(id).hidden=id!==v});
+  document.querySelectorAll('#steps li').forEach(function(li){var s=STEP[li.getAttribute('data-s')],n=STEP[v];li.classList.toggle('done',s<n);if(s===n)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
   window.scrollTo(0,0)}
 function applyLang(){
   document.documentElement.lang=lang;
@@ -402,6 +464,7 @@ function applyLang(){
   $('lang-en').setAttribute('aria-pressed',lang==='en');$('lang-es').setAttribute('aria-pressed',lang==='es');
   $('nav-book').href=BOOK;
   if(view==='v-report')renderReport();
+  if(view==='v-quiz')renderQ();
   showErr('up-err');showErr('lead-err');
 }
 
@@ -505,7 +568,8 @@ function analyze(tx,has){var n=tx.length,hasRec=has.r;
   var ds=tx.map(function(x){return x.d}).sort(function(a,b){return a-b});
   return{n:n,u:uncat,d:dup,p:pers,w:look,nn:nopay,cl:cl,months:months,accts:accts,r:open,pen:pen,score:score,items:set.length,hours:hours,from:ds[0],to:ds[ds.length-1]}}
 
-function renderReport(){var a=analyze(tx,cols),g=gradeOf(a.score);hasRec=cols.r;
+function renderReport(){if(mode==='quiz')renderQuizReport();else renderDeep()}
+function renderDeep(){var a=analyze(tx,cols),g=gradeOf(a.score);hasRec=cols.r;
   function sev(p){return p>=15?['bad','sevHigh']:p>=5?['warn','sevMed']:p>0?['warn','sevLow']:['good','sevPass']}
   function exTx(l){return l.slice(0,3).map(function(x){return '<span>'+esc(dshort(x.d))+' · '+esc(x.desc||x.payee)+' · '+esc(money(x.amt))+'</span>'}).join('')+(l.length>3?'<span>'+esc(t('more',{n:l.length-3}))+'</span>':'')}
   var openBy=a.accts.map(function(ac){var ms=a.r.filter(function(c){return c.acct===ac}).map(function(c){return c.ym}).sort();return ms.length?'<span>'+esc(ac)+': '+ms.map(mlabel).map(esc).join(', ')+'</span>':''}).join('');
@@ -522,7 +586,7 @@ function renderReport(){var a=analyze(tx,cols),g=gradeOf(a.score);hasRec=cols.r;
   var biz=isSample?t('sampleBiz'):(qboCompany||lead.biz||lead.name);
   $('v-report').innerHTML='<p class="print-only note">'+esc(t('printHead'))+' · '+esc(new Date().toLocaleDateString(loc(),{year:'numeric',month:'long',day:'numeric'}))+'</p><div class="head">'+ring(a.score,g[0])+'<div><div class="row"><span class="pill tone-'+g[0]+'">'+esc(t(g[1]))+'</span>'+(isSample?'<span class="pill tone-warn">'+esc(t('sampleTag'))+'</span>':'')+'</div><h2 style="margin-top:10px">'+esc(t('repTitle',{b:biz}))+'</h2><p class="soft" style="margin-top:10px;max-width:60ch">'+esc(summary)+'</p>'+partial+
     '<div class="facts"><div><span>'+esc(t('reviewed'))+'</span><b>'+a.n+'</b></div><div><span>'+esc(t('accounts'))+'</span><b>'+a.accts.length+'</b></div><div><span>'+esc(t('period'))+'</span><b>'+esc(sv.from)+' – '+esc(sv.to)+'</b></div></div></div></div>'+
-    '<div><h2 style="margin-bottom:14px">'+esc(t('findTitle'))+'</h2><div class="findings">'+findings+'</div></div>'+closeTbl+ctaBlock()+
+    '<div><h2 style="margin-bottom:14px">'+esc(t('findTitle'))+'</h2><div class="findings">'+findings+'</div></div>'+closeTbl+planBlock(recFor(a.score,a.cl.length&&cols.r&&a.r.length/a.cl.length>=.5),0)+ctaBlock()+
     '<div class="no-print"><button class="btn btn-ghost" type="button" id="dl">'+esc(t('dl'))+'</button><p class="small soft" style="margin-top:8px">'+esc(t('dlNote'))+'</p></div>'+
     '<div class="row"><button class="btn-link" type="button" id="again">'+esc(t('again'))+'</button><button class="btn-link" type="button" id="rep-back">'+esc(t('restart'))+'</button></div>';
   $('again').onclick=function(){show('v-upload')};
@@ -531,6 +595,76 @@ function renderReport(){var a=analyze(tx,cols),g=gradeOf(a.score);hasRec=cols.r;
   if(!isSample&&!deepSent){deepSent=true;
     sendLead('report',{score:String(a.score),grade:T.en[g[1]],cleanup_estimate_hours:String(a.hours),
       summary:'Source: '+src+'. '+a.n+' transactions, '+a.accts.length+' accounts, '+fmt(a.from)+' to '+fmt(a.to)+'. Uncategorized: '+(cols.u?a.u.length:'not checked')+'. Open account-months: '+(cols.r?a.r.length:'not checked')+'. Duplicates: '+a.d.length+'. Personal-looking: '+a.p.length+'. Worth a second look: '+a.w.length+'. No payee: '+(cols.n?a.nn.length:'not checked')+'.'})}
+}
+
+
+/* ---------- quick check: 9 questions, scored in the browser ---------- */
+/* Each option is [points taken off the score, English, Spanish]. Change the wording or points here. */
+var Q=[
+ {id:"rec",en:"When were your bank accounts last reconciled (matched to the bank statement)?",es:"¿Cuándo se conciliaron por última vez sus cuentas bancarias con el estado de cuenta?",
+  o:[[0,"This month","Este mes"],[8,"1 to 3 months ago","Hace 1 a 3 meses"],[18,"More than 3 months ago","Hace más de 3 meses"],[25,"Never, or not sure","Nunca, o no estoy seguro"]],
+  iT:["Accounts not reconciled recently","Cuentas sin conciliar recientemente"],iB:["Until accounts are matched to the bank, nobody has confirmed your numbers are right.","Hasta que las cuentas se comparan con el banco, nadie ha confirmado que sus números estén correctos."]},
+ {id:"mix",en:"Do personal and business spending ever share an account or card?",es:"¿Los gastos personales y del negocio comparten alguna cuenta o tarjeta?",
+  o:[[0,"Never","Nunca"],[8,"Sometimes","A veces"],[15,"Often","Con frecuencia"]],
+  iT:["Personal and business money mixed","Dinero personal y del negocio mezclado"],iB:["Mixed spending hides your real profit and causes problems at tax time.","Los gastos mezclados ocultan su ganancia real y causan problemas en la temporada de impuestos."]},
+ {id:"sys",en:"How are your books kept today?",es:"¿Cómo lleva sus libros hoy?",
+  o:[[0,"Accounting software, kept current","Software contable, al día"],[10,"Software, but behind","Software, pero atrasado"],[12,"A spreadsheet","Una hoja de cálculo"],[20,"Receipts in a box, or nothing","Recibos en una caja, o nada"]],
+  iT:["Books are behind or informal","Libros atrasados o informales"],iB:["Without current books, every decision is a guess and tax season becomes a scramble.","Sin libros al día, cada decisión es una adivinanza y la temporada de impuestos se vuelve una carrera."]},
+ {id:"pl",en:"Could you see last month's profit right now?",es:"¿Podría ver ahora mismo la ganancia del mes pasado?",
+  o:[[0,"Yes, in minutes","Sí, en minutos"],[6,"With some work","Con algo de trabajo"],[12,"No","No"]],
+  iT:["No clear view of profit","Sin una vista clara de la ganancia"],iB:["If you can't see last month's profit, you can't tell which work actually makes money.","Si no puede ver la ganancia del mes pasado, no sabe qué trabajo realmente deja dinero."]},
+ {id:"cash",en:"Do you know how much cash you'll have in 60 days?",es:"¿Sabe cuánto efectivo tendrá en 60 días?",
+  o:[[0,"Yes","Sí"],[4,"Roughly","Más o menos"],[8,"No","No"]],
+  iT:["No cash forecast","Sin pronóstico de efectivo"],iB:["Most cash crunches are visible weeks ahead, but only if someone is looking.","La mayoría de las crisis de efectivo se ven venir con semanas de anticipación, pero solo si alguien está mirando."]},
+ {id:"pay",en:"How is payroll handled?",es:"¿Cómo maneja la nómina?",
+  o:[[0,"No employees","Sin empleados"],[0,"Payroll service, always on time","Servicio de nómina, siempre a tiempo"],[6,"We do it ourselves by hand","La hacemos nosotros a mano"],[12,"Behind, or we've had penalties","Atrasada, o hemos tenido multas"]],
+  iT:["Payroll risk","Riesgo en la nómina"],iB:["Manual or late payroll is where penalties and unhappy employees come from.","La nómina manual o tardía es de donde salen las multas y los empleados descontentos."]},
+ {id:"tax",en:"How did your last tax season go?",es:"¿Cómo le fue en su última temporada de impuestos?",
+  o:[[0,"Smooth","Sin problemas"],[6,"Stressful, but fine","Estresante, pero bien"],[12,"We scrambled or filed an extension","Corrimos o pedimos una extensión"]],
+  iT:["Stressful tax season","Temporada de impuestos estresante"],iB:["A scramble at tax time usually means the books weren't kept current during the year.","Correr en la temporada de impuestos casi siempre significa que los libros no se llevaron al día durante el año."]},
+ {id:"irs",en:"Any IRS or state tax notices in the last year?",es:"¿Algún aviso del IRS o del estado en el último año?",
+  o:[[0,"No","No"],[10,"Yes","Sí"]],
+  iT:["Recent tax notice","Aviso de impuestos reciente"],iB:["Notices need accurate records to answer. Clean books are the first step to resolving them.","Los avisos necesitan registros exactos para responderse. Unos libros limpios son el primer paso para resolverlos."]},
+ {id:"hrs",en:"How many hours a month do you spend on bookkeeping and paperwork?",es:"¿Cuántas horas al mes dedica a la contabilidad y el papeleo?",
+  o:[[0,"Under 2","Menos de 2"],[3,"2 to 5","2 a 5"],[6,"6 to 10","6 a 10"],[10,"More than 10","Más de 10"]],
+  iT:["Paperwork is eating your time","El papeleo le está quitando tiempo"],iB:["Those are hours you could spend on customers, your team, or your family.","Son horas que podría dedicar a sus clientes, su equipo o su familia."]}
+];
+var HOURS=[1,4,8,12],mode='deep',qi=0,ans={},quizSent=false;
+function L(pair){return lang==='es'?pair[1]:pair[0]}
+function renderQ(){var q=Q[qi];
+  $('q-count').textContent=t('qOf',{n:qi+1,m:Q.length});$('q-bar').style.width=(qi/Q.length*100)+'%';
+  $('q-text').textContent=lang==='es'?q.es:q.en;
+  $('q-opts').innerHTML=q.o.map(function(o,j){return '<button type="button" class="opt'+(ans[q.id]===j?' sel':'')+'" data-j="'+j+'">'+esc(lang==='es'?o[2]:o[1])+'</button>'}).join('');
+  $('q-opts').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){ans[q.id]=+b.getAttribute('data-j');
+    if(qi<Q.length-1){qi++;renderQ()}else{mode='quiz';quizSent=false;renderReport();show('v-report')}}})}
+function analyzeQuiz(){var items=Q.map(function(q){return{q:q,pts:q.o[ans[q.id]][0]}}).filter(function(x){return x.pts>0}).sort(function(a,b){return b.pts-a.pts});
+  var score=Math.max(0,100-items.reduce(function(s,x){return s+x.pts},0));
+  return{items:items,score:score,behind:ans.rec>=2||ans.sys>=2,hours:HOURS[ans.hrs]}}
+function recFor(score,behind){return score<60||behind?'A':score<85?'B':'C'}
+function planBlock(rk,hoursBack){return '<div class="card plan"><span class="tag">'+esc(t('recTitle'))+'</span><h2>'+esc(t('rec'+rk))+'</h2><p class="soft">'+esc(t('rec'+rk+'B'))+'</p>'+
+  '<div><h3 style="margin-bottom:8px">'+esc(t('monthlyTitle'))+'</h3><ul><li>'+esc(t('m1'))+'</li><li>'+esc(t('m2'))+'</li><li>'+esc(t('m3'))+'</li><li>'+esc(t('m4'))+'</li></ul></div>'+
+  (hoursBack>=4?'<p class="hours">'+esc(t('backHours',{h:hoursBack}))+'</p>':'')+'</div>'}
+function renderQuizReport(){var a=analyzeQuiz(),g=gradeOf(a.score),rk=recFor(a.score,a.behind);
+  function sev(p){return p>=15?['bad','sevHigh']:p>=6?['warn','sevMed']:['warn','sevLow']}
+  var top=a.items.slice(0,3);
+  var risks=top.length?top.map(function(x){var s=sev(x.pts),o=x.q.o[ans[x.q.id]];
+    return '<div class="finding tone-'+s[0]+'"><div class="count">−'+x.pts+'</div><div><div class="hd"><h3>'+esc(L(x.q.iT))+'</h3><span class="pill">'+esc(t(s[1]))+'</span></div><p>'+esc(L(x.q.iB))+'</p><div class="ex"><span>'+esc(lang==='es'?x.q.es:x.q.en)+' → '+esc(lang==='es'?o[2]:o[1])+'</span></div></div></div>'}).join('')
+    :'<p class="soft" style="padding:18px 0">'+esc(t('noRisks'))+'</p>';
+  var res=t(a.score>=85?'resGood':a.score>=65?'resWarn':'resBad');
+  $('v-report').innerHTML='<p class="print-only note">'+esc(t('printHead'))+' · '+esc(new Date().toLocaleDateString(loc(),{year:'numeric',month:'long',day:'numeric'}))+'</p>'+
+    '<div class="head">'+ring(a.score,g[0])+'<div><div class="row"><span class="pill tone-'+g[0]+'">'+esc(t(g[1]))+'</span></div><h2 style="margin-top:10px">'+esc(t('resTitle',{name:lead.name.split(' ')[0]}))+'</h2><p class="soft" style="margin-top:10px;max-width:60ch">'+esc(res)+'</p>'+
+    '<div class="facts"><div><span>'+esc(t('qLbl'))+'</span><b>'+Q.length+'</b></div><div><span>'+esc(t('hoursLbl'))+'</span><b>~'+a.hours+' '+esc(t('perMonth'))+'</b></div></div></div></div>'+
+    '<div><h2 style="margin-bottom:14px">'+esc(t('risksTitle'))+'</h2><div class="findings">'+risks+'</div></div>'+
+    planBlock(rk,a.hours)+ctaBlock()+
+    '<div class="card no-print"><span class="tag">'+esc(t('deepEyebrow'))+'</span><h3>'+esc(t('deepTitle'))+'</h3><p class="soft">'+esc(t('deepBody'))+'</p><div><button class="btn btn-ghost" type="button" id="go-deep">'+esc(t('deepBtn'))+'</button></div></div>'+
+    '<div class="no-print"><button class="btn btn-ghost" type="button" id="dl">'+esc(t('dl'))+'</button><p class="small soft" style="margin-top:8px">'+esc(t('dlNote'))+'</p></div>'+
+    '<div class="row"><button class="btn-link" type="button" id="rep-back">'+esc(t('restart'))+'</button></div>';
+  $('go-deep').onclick=function(){show('v-upload')};
+  $('dl').onclick=function(){window.print()};
+  $('rep-back').onclick=function(){show('v-home')};
+  if(!quizSent){quizSent=true;
+    sendLead('quiz',{score:String(a.score),grade:T.en[g[1]],
+      summary:'Quick check. Recommendation: '+T.en['rec'+rk]+'. Owner paperwork: about '+a.hours+' hrs/month. Top risks: '+(top.length?top.map(function(x){return x.q.iT[0]}).join('; '):'none')+'. Answers: '+Q.map(function(q){return q.id+'='+q.o[ans[q.id]][1]}).join('; ')+'.'})}
 }
 
 /* ---------- wiring ---------- */
@@ -542,10 +676,12 @@ $('lead-form').addEventListener('submit',function(e){e.preventDefault();
   ss('hc_lead',JSON.stringify(lead));ls('hc_lead',JSON.stringify(lead));sendLead('signup');
   if(pending){var r=pending;pending=null;$('lead-note').hidden=true;openQbo(r)}else show('v-upload')});
 $('up-back').onclick=function(){show('v-home')};
+$('quiz-start').onclick=function(){qi=0;ans={};renderQ();show('v-quiz')};
+$('q-back').onclick=function(){if(qi>0){qi--;renderQ()}else show('v-upload')};
 $('pick').onclick=function(){$('file').click()};
-$('use-sample').onclick=function(){tx=sampleTx();cols={u:true,n:true,r:true,d:true,p:true};isSample=true;qboCompany='';showErr('up-err');renderReport();show('v-report')};
+$('use-sample').onclick=function(){mode='deep';tx=sampleTx();cols={u:true,n:true,r:true,d:true,p:true};isSample=true;qboCompany='';showErr('up-err');renderReport();show('v-report')};
 function readFile(f){if(!f)return;var fr=new FileReader();
-  fr.onload=function(){try{var r=rowsToTx(parseCSV(String(fr.result)));tx=r.tx;cols=r.has;isSample=false;src='upload';qboCompany='';deepSent=false;showErr('up-err');renderReport();show('v-report')}catch(err){showErr('up-err',t(err.k||'errRead',{c:err.c,f:err.f||'–'}))}};
+  fr.onload=function(){try{var r=rowsToTx(parseCSV(String(fr.result)));mode='deep';tx=r.tx;cols=r.has;isSample=false;src='upload';qboCompany='';deepSent=false;showErr('up-err');renderReport();show('v-report')}catch(err){showErr('up-err',t(err.k||'errRead',{c:err.c,f:err.f||'–'}))}};
   fr.onerror=function(){showErr('up-err',t('errRead'))};fr.readAsText(f)}
 $('file').onchange=function(e){readFile(e.target.files[0]);e.target.value=''};
 var drop=$('drop');
@@ -564,7 +700,7 @@ try{var saved=JSON.parse(ls('hc_lead')||ss('hc_lead')||'null');
 var pending=null;
 function openQbo(r){
   tx=r.tx.map(function(x){x.d=pd(String(x.d));return x}).filter(function(x){return x.d});
-  cols=r.has;isSample=false;deepSent=false;src='quickbooks';qboCompany=r.company||'';
+  mode='deep';cols=r.has;isSample=false;deepSent=false;src='quickbooks';qboCompany=r.company||'';
   if(r.debug)console.log('QuickBooks debug',r.debug);
   renderReport();show('v-report')}
 
