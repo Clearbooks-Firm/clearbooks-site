@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ClearBooks Firm — Bookkeeping & Account Cleanup That Actually Reconciles</title>
-<meta name="description" content="ClearBooks Firm cleans up messy, backlogged books and consolidates scattered accounts and credit cards — so your numbers finally make sense. Free book review.">
+<meta name="description" content="Monthly bookkeeping and account cleanup for growing small businesses. Accurate books, reconciled accounts, and clear financial reports. Start with a free Books Health Check.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -161,10 +161,26 @@
   @media(min-width: 940px){
     .hero{ grid-template-columns: 1.05fr 0.95fr; padding-top: 96px; padding-bottom: 110px; }
   }
-  .hero-kicker{ font-size: 1.02rem; color: var(--ink-soft); margin-bottom: 18px; max-width: 40ch; }
-  .hero h1{ margin-bottom: 20px; }
+  .hero h1{ margin-bottom: 20px; font-size: clamp(2.3rem, 4.2vw, 3.3rem); }
+  .hero h1 span{ display: block; }
   .hero-sub{ font-size: 1.08rem; color: var(--ink-soft); max-width: 46ch; margin-bottom: 32px; }
-  .hero-ctas{ display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .hero-ctas{ display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .hero-ctas .btn{ padding-left: 22px; padding-right: 22px; }
+  .hero-trust{
+    list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px;
+    font-family: var(--mono); font-size: 0.76rem; color: var(--ink-soft);
+  }
+  .hero-trust li::before{ content: "✓"; margin-right: 7px; color: var(--emerald); font-weight: 600; }
+  @media(max-width: 520px){
+    .hero{ padding-top: 48px; padding-bottom: 64px; gap: 40px; }
+    .hero-sub{ margin-bottom: 26px; }
+    .hero-ctas{ gap: 10px; }
+    .hero-ctas .btn{ width: 100%; justify-content: center; text-align: center; }
+  }
+  @media(max-width: 360px){
+    .hero h1{ font-size: 2.05rem; }
+    .hero-ctas .btn{ padding-left: 14px; padding-right: 14px; }
+  }
   .hero-note{ font-family: var(--mono); font-size: 0.76rem; color: var(--ink-faint); margin-top: 18px; }
 
   /* ---------- LEDGER SIGNATURE ---------- */
@@ -508,15 +524,18 @@ fbq('track','PageView');
   <!-- HERO -->
   <section class="hero wrap">
     <div>
-      <div class="eyebrow">Bookkeeping & Cleanup</div>
-      <p class="hero-kicker">If your accounts don't match your books, your books are wrong — and so are the decisions you're making from them.</p>
-      <h1>Fix your books so your numbers actually make sense</h1>
-      <p class="hero-sub">We clean up messy, backlogged books and consolidate scattered credit cards and accounts — so you can finally trust what you're looking at.</p>
+      <div class="eyebrow">Bookkeeping & Account Cleanup</div>
+      <h1><span>Clean Books.</span> <span>Clear Numbers.</span> <span>Confident Decisions.</span></h1>
+      <p class="hero-sub">Reliable monthly bookkeeping for growing small businesses. We clean up your accounts, keep your books accurate, and deliver financial reports that help you understand where your business stands.</p>
       <div class="hero-ctas">
-        <a href="/health-check/" class="btn btn-primary">Check your books free →</a>
-        <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-ghost" target="_blank" rel="noopener">Book a free call</a>
+        <a href="/health-check/" class="btn btn-primary">Get your free Books Health Check →</a>
+        <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-ghost" target="_blank" rel="noopener">Book a free consultation</a>
       </div>
-      <p class="hero-note">Free Books Health Check · About two minutes · Your file stays on your computer</p>
+      <ul class="hero-trust" aria-label="Credentials">
+        <li>QuickBooks Certified</li>
+        <li>Former Ernst & Young</li>
+        <li>Personalized support</li>
+      </ul>
     </div>
 
     <div>
