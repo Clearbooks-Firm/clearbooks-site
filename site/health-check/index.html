@@ -55,6 +55,8 @@
   .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
   .btn-ghost:hover{border-color:var(--ink)}
   .btn-small{padding:8px 14px;font-size:.82rem}
+#nav-book{white-space:nowrap}.nb-short{display:none}
+@media(max-width:420px){.nb-long{display:none}.nb-short{display:inline}}
   .btn-link{background:none;border:0;padding:8px 0;color:var(--ink-soft);text-decoration:underline;font:500 .9rem var(--sans);cursor:pointer}
   :focus-visible{outline:2px solid var(--emerald);outline-offset:2px}
 
@@ -194,7 +196,7 @@ fbq('track','PageView');
       <div class="lang" role="group" aria-label="Language">
         <button type="button" id="lang-en">EN</button><button type="button" id="lang-es">ES</button>
       </div>
-      <a class="btn btn-primary btn-small" id="nav-book" target="_blank" rel="noopener" data-i="navBook"></a>
+      <a class="btn btn-primary btn-small" id="nav-book" target="_blank" rel="noopener"><span class="nb-long" data-i="navBook"></span><span class="nb-short" data-i="navBookS"></span></a>
     </div>
   </div>
 </nav>
@@ -309,10 +311,10 @@ fbq('track','PageView');
 var BOOK='https://koalendar.com/e/meet-with-cristina-duran';
 
 var T={
-en:{navBook:"Book a call",eyebrow:"Free Books Health Check",h1:"How clean are your books?",
+en:{navBook:"Free consultation",navBookS:"Consultation",eyebrow:"Free Books Health Check",h1:"How clean are your books?",
 lede:"Answer 9 quick questions and get a score, your top risks, and what to fix first.",
 start:"Start the 60-second check →",startNote:"Free · No QuickBooks login needed · English or Spanish",
-b1:"A score out of 100 for the state of your books",b2:"The three issues most likely costing you money or sleep",b3:"A free 30-minute review with Cristina, a QuickBooks ProAdvisor, if you want one",
+b1:"A score out of 100 for the state of your books",b2:"The three issues most likely costing you money or sleep",b3:"A free 30-minute consultation with Cristina, a QuickBooks ProAdvisor, if you want one",
 qOf:"Question {n} of {m}",back:"← Back",
 leadTitle:"Where should we send your result?",leadBody:"Your score is ready. Tell us who you are and we'll show it right away.",
 fName:"Your name",fEmail:"Email",fPhone:"Phone (optional)",fBiz:"Business name (optional)",fType:"Type of business (optional)",
@@ -325,8 +327,8 @@ resGood:"Based on your answers, your books are in good shape. A quick review can
 resWarn:"Based on your answers, your books have a few gaps that are worth fixing before they grow.",
 resBad:"Based on your answers, your books need a cleanup before you can rely on the numbers.",
 risksTitle:"Your top risks",noRisks:"Your answers did not raise any risks.",
-ctaTitle:"Review this with Cristina",ctaBody:"A free 30-minute call to look at your books together and show you exactly what is off and what it would take to fix.",
-ctaBtn:"Book my free review →",ctaNote:"30-minute call · No pressure · Free",
+ctaTitle:"Review this with Cristina",ctaBody:"A free 30-minute consultation to look at your books together and show you exactly what is off and what it would take to fix.",
+ctaBtn:"Book a free consultation →",ctaNote:"30-minute consultation · No pressure · Free",
 deepEyebrow:"Deep check",deepTitle:"Want exact numbers instead of estimates?",
 deepBody:"Upload a transaction export and we'll count the uncategorized, duplicate, personal-looking, and unreconciled items in your actual books.",
 deepBtn:"Run the deep check",restart:"Start over",
@@ -350,10 +352,10 @@ nT:"Transactions with no payee",nB:"Without a payee you cannot see who you pay t
 more:"and {n} more",closeTitle:"Month-close status",closeBody:"Each cell is one month in one account. A month is closed once every transaction in it is reconciled.",ok:"closed",open:"open",acct:"Account",
 again:"Check another file",
 foot:"ClearBooks Firm. This check is a first look based on your answers or your file. It is not tax or accounting advice."},
-es:{navBook:"Agendar llamada",eyebrow:"Revisión de libros gratis",h1:"¿Qué tan limpios están sus libros?",
+es:{navBook:"Consulta gratis",navBookS:"Consulta",eyebrow:"Revisión de libros gratis",h1:"¿Qué tan limpios están sus libros?",
 lede:"Responda 9 preguntas rápidas y reciba una calificación, sus riesgos principales y qué arreglar primero.",
 start:"Empezar la revisión de 60 segundos →",startNote:"Gratis · Sin entrar a QuickBooks · En español o inglés",
-b1:"Una calificación de 0 a 100 del estado de sus libros",b2:"Los tres problemas que más probablemente le cuestan dinero o tranquilidad",b3:"Una revisión gratis de 30 minutos con Cristina, QuickBooks ProAdvisor, si la desea",
+b1:"Una calificación de 0 a 100 del estado de sus libros",b2:"Los tres problemas que más probablemente le cuestan dinero o tranquilidad",b3:"Una consulta gratuita de 30 minutos con Cristina, QuickBooks ProAdvisor, si la desea",
 qOf:"Pregunta {n} de {m}",back:"← Atrás",
 leadTitle:"¿A dónde enviamos su resultado?",leadBody:"Su calificación está lista. Díganos quién es y se la mostramos enseguida.",
 fName:"Su nombre",fEmail:"Correo electrónico",fPhone:"Teléfono (opcional)",fBiz:"Nombre del negocio (opcional)",fType:"Tipo de negocio (opcional)",
@@ -366,8 +368,8 @@ resGood:"Según sus respuestas, sus libros están en buen estado. Una revisión 
 resWarn:"Según sus respuestas, sus libros tienen algunos vacíos que conviene arreglar antes de que crezcan.",
 resBad:"Según sus respuestas, sus libros necesitan una limpieza antes de que pueda confiar en los números.",
 risksTitle:"Sus riesgos principales",noRisks:"Sus respuestas no mostraron ningún riesgo.",
-ctaTitle:"Revíselo con Cristina",ctaBody:"Una llamada gratis de 30 minutos para ver sus libros juntos y mostrarle exactamente qué está mal y qué tomaría arreglarlo.",
-ctaBtn:"Agendar mi revisión gratis →",ctaNote:"Llamada de 30 minutos · Sin presión · Gratis",
+ctaTitle:"Revíselo con Cristina",ctaBody:"Una consulta gratuita de 30 minutos para ver sus libros juntos y mostrarle exactamente qué está mal y qué tomaría arreglarlo.",
+ctaBtn:"Agende una consulta gratuita →",ctaNote:"Consulta de 30 minutos · Sin presión · Gratis",
 deepEyebrow:"Revisión profunda",deepTitle:"¿Quiere números exactos en lugar de estimados?",
 deepBody:"Suba una exportación de transacciones y contamos las partidas sin categoría, duplicadas, de apariencia personal y sin conciliar en sus libros reales.",
 deepBtn:"Hacer la revisión profunda",restart:"Empezar de nuevo",
