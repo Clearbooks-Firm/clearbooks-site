@@ -94,6 +94,16 @@
   }
   .btn-ghost:hover{ border-color: var(--ink); }
   .btn-small{ padding: 9px 16px; font-size: 0.82rem; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible{ outline: 2px solid var(--emerald); outline-offset: 2px; }
+  .section-dark :focus-visible{ outline-color: #8FBBA9; }
+  .section-cta{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 32px; }
+  .section-cta p{ font-size: 0.9rem; color: var(--ink-soft); }
+  @media(max-width: 520px){
+    .section-cta .btn, .calc-result .btn{ width: 100%; justify-content: center; text-align: center; }
+    .calc-card .calc-result{ padding-left: 22px; padding-right: 22px; }
+    .calc-result .btn{ padding-left: 14px; padding-right: 14px; }
+    .calc-arrow{ display: none; }
+  }
 
   /* ---------- NAV ---------- */
   nav{
@@ -122,6 +132,14 @@
   @media(min-width: 720px){ .nav-cta{ display: inline-flex; } }
   .nav-menu-items{ display: none; }
   @media(min-width: 860px){ .nav-menu-items{ display: flex; } }
+  .nav-links a, .nav-cta{ white-space: nowrap; }
+  .nav-cta-short{ display: none; }
+  @media(min-width: 860px) and (max-width: 1099px){
+    .nav-links{ gap: 16px; }
+    .nav-links a:not(.btn){ font-size: 0.86rem; }
+    .nav-cta-long{ display: none; }
+    .nav-cta-short{ display: inline; }
+  }
 
   /* Phone and tablet menu */
   .nav-right{ display: flex; align-items: center; gap: 10px; }
@@ -548,10 +566,10 @@ fbq('track','PageView');
       <a href="#process">How It Works</a>
       <a href="#about">About</a>
       <a href="#faq">FAQ</a>
-      <a href="https://koalendar.com/e/meet-with-cristina-duran" target="_blank" rel="noopener">Book a call</a>
+      <a href="/health-check/">Free Health Check</a>
     </div>
     <div class="nav-right">
-      <a href="/health-check/" class="btn btn-primary btn-small nav-cta">Free Health Check</a>
+      <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary btn-small nav-cta" target="_blank" rel="noopener"><span class="nav-cta-long">Book a free consultation</span><span class="nav-cta-short">Free consultation</span></a>
       <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -559,14 +577,14 @@ fbq('track','PageView');
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu" hidden>
-    <a href="/health-check/" class="btn btn-primary" style="margin:8px 0 6px">Free Health Check →</a>
+    <a href="/health-check/" class="btn btn-primary" style="margin:8px 0 6px">Check my books for free →</a>
     <a href="#problem">The Problem</a>
     <a href="#fixes">What We Fix</a>
     <a href="#calculator">Pricing</a>
     <a href="#process">How It Works</a>
     <a href="#about">About</a>
     <a href="#faq">FAQ</a>
-    <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-ghost" target="_blank" rel="noopener">Book a free call</a>
+    <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-ghost" target="_blank" rel="noopener">Book a free consultation</a>
   </div>
 </nav>
 
@@ -579,7 +597,7 @@ fbq('track','PageView');
       <h1><span>Clean Books.</span> <span>Clear Numbers.</span> <span>Confident Decisions.</span></h1>
       <p class="hero-sub">Reliable monthly bookkeeping for growing small businesses. We clean up your accounts, keep your books accurate, and deliver financial reports that help you understand where your business stands.</p>
       <div class="hero-ctas">
-        <a href="/health-check/" class="btn btn-primary">Get your free Books Health Check →</a>
+        <a href="/health-check/" class="btn btn-primary">Check my books for free →</a>
         <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-ghost" target="_blank" rel="noopener">Book a free consultation</a>
       </div>
     </div>
@@ -641,8 +659,8 @@ fbq('track','PageView');
         <div class="eyebrow">Free Books Health Check</div>
         <h2>See what's hiding in your books before you talk to anyone</h2>
         <p class="hc-lede">Upload a transaction export and get a score out of 100, plus a list of exactly what needs attention. No call required, and your file never leaves your computer.</p>
-        <a href="/health-check/" class="btn btn-primary">Run my free health check →</a>
-        <p class="hero-note">Then review the results with Cristina on a free call, if you want to.</p>
+        <a href="/health-check/" class="btn btn-primary">Check my books for free →</a>
+        <p class="hero-note">Then review your results with Cristina in a free consultation, if you'd like.</p>
       </div>
       <div class="hc-card" aria-label="Example health check report">
         <div class="hc-card-head"><span>Example report</span><span class="hc-score">38<small>/100</small></span></div>
@@ -752,6 +770,10 @@ fbq('track','PageView');
           <div><h3>Clear financial reports you can actually trust</h3><p>Statements that reflect real profit — the kind you can hand to a CPA without a caveat.</p></div>
         </div>
       </div>
+      <div class="section-cta">
+        <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" target="_blank" rel="noopener">Get a cleanup quote →</a>
+        <p>We scope your cleanup on a free 30-minute consultation.</p>
+      </div>
     </div>
   </section>
 
@@ -766,12 +788,12 @@ fbq('track','PageView');
         <div class="process-step">
           <div class="process-num">01</div>
           <h3>Run the free health check</h3>
-          <p>Upload a transaction export and see in two minutes where your books are breaking down. Prefer to talk first? <a href="https://koalendar.com/e/meet-with-cristina-duran" target="_blank" rel="noopener">Book a free 30-minute call</a> instead.</p>
+          <p>Upload a transaction export and see in two minutes where your books are breaking down. Prefer to talk first? <a href="https://koalendar.com/e/meet-with-cristina-duran" target="_blank" rel="noopener">Book a free consultation</a> instead.</p>
         </div>
         <div class="process-step">
           <div class="process-num">02</div>
           <h3>Get a clear diagnosis</h3>
-          <p>On a free call, Cristina walks through your results and shows you precisely what's wrong — what doesn't match, what's miscategorized, and what it's costing you.</p>
+          <p>In a free consultation, Cristina walks through your results and shows you precisely what's wrong — what doesn't match, what's miscategorized, and what it's costing you.</p>
         </div>
         <div class="process-step">
           <div class="process-num">03</div>
@@ -871,8 +893,8 @@ fbq('track','PageView');
             <div class="calc-result-value" id="calcTotal">$200</div>
             <div class="calc-result-sub">Billed monthly · Reconciliation + reporting included</div>
             <div class="calc-breakdown" id="calcBreakdown"></div>
-            <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" target="_blank" rel="noopener">Confirm on a Free Call →</a>
-            <div class="calc-note">Estimate only — your exact price is confirmed during your free book review, based on your actual books.</div>
+            <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" target="_blank" rel="noopener">Get my personalized quote<span class="calc-arrow" aria-hidden="true"> →</span></a>
+            <div class="calc-note">Estimate only — your exact price is confirmed in a free consultation, based on your actual books.</div>
           </div>
         </div>
       </div>
@@ -902,14 +924,14 @@ fbq('track','PageView');
         </details>
         <details class="faq-item">
           <summary>How long does a cleanup take?</summary>
-          <p>Most recent-month cleanups take one to three weeks depending on how far behind things are. You'll get a clear timeline after the free review, not a guess.</p>
+          <p>Most recent-month cleanups take one to three weeks depending on how far behind things are. You'll get a clear timeline after the free consultation, not a guess.</p>
         </details>
         <details class="faq-item">
           <summary>Do you work alongside my CPA or accountant?</summary>
           <p>Yes — that's a big part of the point. Clean, reconciled books mean your CPA is working from real numbers at tax time instead of estimating.</p>
         </details>
         <details class="faq-item">
-          <summary>What does the free book review actually involve?</summary>
+          <summary>What happens in the free consultation?</summary>
           <p>A 30-minute call where we look at your platform payouts, bank statements, and current books together, and show you specifically what's off.</p>
         </details>
         <details class="faq-item">
@@ -926,7 +948,7 @@ fbq('track','PageView');
       <div class="eyebrow" style="justify-content:center; color:#8FBBA9;">Stop guessing</div>
       <h2>Know exactly what your numbers are telling you</h2>
       <p>If your books are off, your decisions are too. We'll show you exactly what's wrong and how to fix it — no pressure, just clarity.</p>
-      <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" target="_blank" rel="noopener">Book a free call →</a>
+      <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" target="_blank" rel="noopener">Book a free consultation →</a>
     </div>
   </section>
 
@@ -936,6 +958,7 @@ fbq('track','PageView');
   <div class="wrap footer-inner">
     <span class="footer-note">ClearBooks — E-commerce bookkeeping</span>
     <div class="footer-links">
+      <a href="https://koalendar.com/e/meet-with-cristina-duran" target="_blank" rel="noopener">Book a free consultation</a>
       <a href="/health-check/">Free Health Check</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
@@ -1106,7 +1129,7 @@ fbq('track','PageView');
 <script>
   Koalendar('widget', {
     "url": "https://koalendar.com/e/meet-with-cristina-duran",
-    "text": "Book a call",
+    "text": "Free consultation",
     "shape": "rounded-full",
     "backgroundColor": "#2F5D50",
     "textColor": "#F6FAF7",
