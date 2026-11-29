@@ -532,12 +532,13 @@
   /* Koalendar floating widget spacing (confirmed via inspector: #koa-popover-widget-0) */
   #koa-popover-widget-0,
   [data-koa-embed] {
-    left: 20px !important;
+    right: 20px !important;
+    left: auto !important;
   }
   @media (max-width: 480px) {
     #koa-popover-widget-0,
     [data-koa-embed] {
-      left: 16px !important;
+      right: 16px !important;
     }
   }
   @media (prefers-reduced-motion: reduce){
@@ -1133,7 +1134,7 @@ fbq('track','PageView');
     "shape": "rounded-full",
     "backgroundColor": "#2F5D50",
     "textColor": "#F6FAF7",
-    "position": "bottom-left",
+    "position": "bottom-right",
     "icon": "calendar"
   });
 </script>
