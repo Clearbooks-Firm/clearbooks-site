@@ -242,6 +242,34 @@
   .hc-row b{ font-family: var(--mono); font-weight: 500; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
   .hc-row b.bad{ color: var(--brick); } .hc-row b.warn{ color: var(--gold-dark); }
 
+  /* ---------- MONTHLY BOOKKEEPING ---------- */
+  .mb-grid{ display: grid; gap: 40px; grid-template-columns: 1fr; align-items: start; }
+  .mb-grid > *{ min-width: 0; }
+  @media(min-width: 900px){ .mb-grid{ grid-template-columns: 1.1fr 0.9fr; gap: 64px; } }
+  .mb-lede{ color: var(--ink-soft); font-size: 1.04rem; max-width: 52ch; margin: 16px 0 24px; }
+  .mb-outcomes{ list-style: none; display: grid; gap: 10px 24px; grid-template-columns: 1fr; margin-bottom: 30px; }
+  @media(min-width: 560px){ .mb-outcomes{ grid-template-columns: 1fr 1fr; } }
+  .mb-outcomes li{ position: relative; padding-left: 18px; font-size: 0.95rem; color: var(--ink); line-height: 1.45; }
+  .mb-outcomes li::before{ content: ""; position: absolute; left: 0; top: 0.5em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+  .mb-ctas{ display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .mb-note{ font-family: var(--mono); font-size: 0.76rem; color: var(--ink-soft); margin-top: 16px; max-width: 52ch; }
+  .mb-card{ background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 24px 26px 12px; box-shadow: 0 20px 50px -24px rgba(22,36,31,0.22); max-width: 440px; width: 100%; margin: 0 auto; }
+  .mb-card-head{ display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed var(--line); padding-bottom: 12px; margin-bottom: 4px; }
+  .mb-card-head span:first-child{ font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+  .mb-pill{ font-family: var(--mono); font-size: 0.72rem; font-weight: 500; padding: 3px 9px; border-radius: 20px; background: var(--emerald-soft); color: var(--emerald); }
+  .mb-includes{ list-style: none; }
+  .mb-includes li{ display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line-soft); font-size: 0.94rem; color: var(--ink); }
+  .mb-includes li:last-child{ border-bottom: none; }
+  .mb-includes li::before{ content: "✓"; color: var(--emerald); font-weight: 600; }
+  .mb-bridge{ margin-top: 44px; padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-alt); font-size: 0.96rem; color: var(--ink-soft); }
+  .mb-bridge strong{ color: var(--ink); font-weight: 600; }
+  .mb-bridge a{ color: var(--emerald); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .mb-bridge a:hover{ text-decoration: underline; }
+  @media(max-width: 520px){
+    .mb-ctas .btn{ width: 100%; justify-content: center; text-align: center; }
+    .mb-card{ padding: 20px 18px 8px; }
+  }
+
   /* ---------- SECTION BASICS ---------- */
   section{ padding: 76px 0; }
   .section-head{ max-width: 640px; margin-bottom: 44px; }
@@ -585,6 +613,45 @@ fbq('track','PageView');
     </div>
   </section>
 
+  <!-- MONTHLY BOOKKEEPING -->
+  <section id="monthly-bookkeeping">
+    <div class="wrap">
+      <div class="mb-grid">
+        <div>
+          <div class="eyebrow">Monthly Bookkeeping</div>
+          <h2>Your books, handled. Your business, moving forward.</h2>
+          <p class="mb-lede">Focus on running your business while we keep your financial records organized, accurate, and up to date every month, so you have the clarity to make informed decisions all year.</p>
+          <ul class="mb-outcomes" aria-label="What you get">
+            <li>Know where your business stands, every month</li>
+            <li>Spend less time on transactions and spreadsheets</li>
+            <li>Make decisions on numbers you can trust</li>
+            <li>Stay organized throughout the year</li>
+            <li>Go into tax season prepared, not scrambling</li>
+            <li>Professional support as your business grows</li>
+          </ul>
+          <div class="mb-ctas">
+            <a href="#calculator" class="btn btn-primary">Estimate my monthly cost →</a>
+            <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-ghost" target="_blank" rel="noopener">Book a free consultation</a>
+          </div>
+          <p class="mb-note">Personalized pricing based on your transaction volume, accounts, and sales platforms.</p>
+        </div>
+        <div class="mb-card">
+          <div class="mb-card-head"><span>Included every month</span><span class="mb-pill">Monthly</span></div>
+          <ul class="mb-includes">
+            <li>Transaction categorization and review</li>
+            <li>Bank and credit card reconciliations</li>
+            <li>Monthly profit and loss report</li>
+            <li>Balance sheet report</li>
+            <li>Organized, up-to-date financial records</li>
+            <li>Ongoing support from a bookkeeper who knows your business</li>
+            <li>Year-end coordination with your CPA or tax professional</li>
+          </ul>
+        </div>
+      </div>
+      <p class="mb-bridge"><strong>Already organized?</strong> Start monthly bookkeeping right away. <strong>Books behind or messy?</strong> We can bring them current first with a separate cleanup. <a href="#fixes">See cleanup &amp; catch-up →</a></p>
+    </div>
+  </section>
+
   <!-- PROBLEM -->
   <section id="problem" class="section-alt">
     <div class="wrap">
@@ -617,9 +684,9 @@ fbq('track','PageView');
   <section id="fixes">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow">What Gets Fixed</div>
+        <div class="eyebrow">Cleanup &amp; Catch-Up</div>
         <h2>We clean up the exact issues making your numbers unreliable</h2>
-        <p>We don't just "do bookkeeping." We go after the specific parts of your books that are usually wrong.</p>
+        <p>A one-time project, scoped separately from monthly bookkeeping, for books that are behind or don't add up. Once you're current, monthly bookkeeping keeps you there.</p>
       </div>
       <div class="fix-list">
         <div class="fix-item">
@@ -666,8 +733,8 @@ fbq('track','PageView');
         </div>
         <div class="process-step">
           <div class="process-num">03</div>
-          <h3>We fix it, together</h3>
-          <p>If it's a fit, we get to work reconciling your books and setting up reporting you can actually rely on going forward.</p>
+          <h3>We get your books right, and keep them right</h3>
+          <p>If it's a fit, we start your monthly bookkeeping, with a catch-up cleanup first only if your books need one.</p>
         </div>
       </div>
     </div>
