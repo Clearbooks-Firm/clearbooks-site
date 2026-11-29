@@ -152,27 +152,22 @@
 
   /* ---------- HERO ---------- */
   .hero{
-    padding-top: 72px; padding-bottom: 88px;
+    padding-top: 72px; padding-bottom: 56px;
     display: grid;
     grid-template-columns: 1fr;
     gap: 48px;
     align-items: center;
   }
   @media(min-width: 940px){
-    .hero{ grid-template-columns: 1.05fr 0.95fr; padding-top: 96px; padding-bottom: 110px; }
+    .hero{ grid-template-columns: 1.05fr 0.95fr; padding-top: 96px; padding-bottom: 72px; }
   }
   .hero h1{ margin-bottom: 20px; font-size: clamp(2.3rem, 4.2vw, 3.3rem); }
   .hero h1 span{ display: block; }
   .hero-sub{ font-size: 1.08rem; color: var(--ink-soft); max-width: 46ch; margin-bottom: 32px; }
   .hero-ctas{ display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .hero-ctas .btn{ padding-left: 22px; padding-right: 22px; }
-  .hero-trust{
-    list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px;
-    font-family: var(--mono); font-size: 0.76rem; color: var(--ink-soft);
-  }
-  .hero-trust li::before{ content: "✓"; margin-right: 7px; color: var(--emerald); font-weight: 600; }
   @media(max-width: 520px){
-    .hero{ padding-top: 48px; padding-bottom: 64px; gap: 40px; }
+    .hero{ padding-top: 48px; padding-bottom: 40px; gap: 40px; }
     .hero-sub{ margin-bottom: 26px; }
     .hero-ctas{ gap: 10px; }
     .hero-ctas .btn{ width: 100%; justify-content: center; text-align: center; }
@@ -182,6 +177,34 @@
     .hero-ctas .btn{ padding-left: 14px; padding-right: 14px; }
   }
   .hero-note{ font-family: var(--mono); font-size: 0.76rem; color: var(--ink-faint); margin-top: 18px; }
+
+  /* ---------- CREDIBILITY BAR ---------- */
+  .cred-bar{ padding: 0 0 52px; }
+  .cred-list{
+    list-style: none; display: grid; grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .cred-list li{ display: flex; gap: 12px; align-items: flex-start; padding: 18px 0; min-width: 0; }
+  .cred-list li:nth-child(odd){ padding-right: 16px; border-right: 1px solid var(--line-soft); }
+  .cred-list li:nth-child(even){ padding-left: 16px; }
+  .cred-list li:nth-child(-n+2){ border-bottom: 1px solid var(--line-soft); }
+  .cred-list svg{ width: 22px; height: 22px; flex: none; margin-top: 1px; color: var(--emerald); }
+  .cred-list strong{ display: block; font-size: 0.92rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .cred-list span{ display: block; font-size: 0.8rem; color: var(--ink-soft); line-height: 1.4; margin-top: 3px; }
+  @media(min-width: 900px){
+    .cred-list{ grid-template-columns: repeat(4, 1fr); }
+    .cred-list li, .cred-list li:nth-child(odd), .cred-list li:nth-child(even){ padding: 22px 20px; border: none; }
+    .cred-list li:first-child{ padding-left: 0; }
+    .cred-list li:last-child{ padding-right: 0; }
+    .cred-list li + li{ border-left: 1px solid var(--line-soft); }
+  }
+  @media(max-width: 600px){
+    .cred-bar{ padding-bottom: 36px; }
+    .cred-list li{ flex-direction: column; gap: 6px; padding-top: 14px; padding-bottom: 14px; }
+    .cred-list svg{ width: 20px; height: 20px; }
+    .cred-list strong{ font-size: 0.86rem; }
+    .cred-list span{ font-size: 0.76rem; margin-top: 2px; }
+  }
 
   /* ---------- LEDGER SIGNATURE ---------- */
   .ledger-card{
@@ -559,11 +582,6 @@ fbq('track','PageView');
         <a href="/health-check/" class="btn btn-primary">Get your free Books Health Check →</a>
         <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-ghost" target="_blank" rel="noopener">Book a free consultation</a>
       </div>
-      <ul class="hero-trust" aria-label="Credentials">
-        <li>QuickBooks Certified</li>
-        <li>Former Ernst & Young</li>
-        <li>Personalized support</li>
-      </ul>
     </div>
 
     <div>
@@ -589,6 +607,30 @@ fbq('track','PageView');
           <span class="ledger-diff-value" id="valDiff">$418.76</span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- CREDIBILITY BAR -->
+  <section class="cred-bar" aria-label="Qualifications">
+    <div class="wrap">
+      <ul class="cred-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.6 4.5 2.6-1.1-7.6"/></svg>
+          <div><strong>QuickBooks ProAdvisor, Gold</strong><span>Certified QuickBooks Online ProAdvisor</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 13h18"/></svg>
+          <div><strong>Former Ernst &amp; Young</strong><span>Big Four accounting experience</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.8c0 1.4 2.5 3.2 5.5 3.2s5.5-1.8 5.5-3.2V11"/></svg>
+          <div><strong>Venezuelan CPA</strong><span>Accounting degree, Universidad Simón Bolívar</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h10a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H8.5L5 15.5V13H4a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1z"/><path d="M18 8.5h2a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-1v2.5L15.5 17H11a1 1 0 0 1-1-1v-.5"/></svg>
+          <div><strong>Bilingual support</strong><span>English &amp; Español</span></div>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -746,18 +788,20 @@ fbq('track','PageView');
       <div class="about-photo"><img src="cristina.jpg" alt="Cristina, founder of ClearBooks Firm"></div>
       <div class="about-copy">
         <div class="eyebrow">Why ClearBooks</div>
-        <h2 style="margin-bottom:20px;">You don't need more bookkeeping — you need numbers you can trust</h2>
-        <p>Cristina works with growing businesses juggling multiple accounts, cards, and revenue streams — from e-commerce sellers reconciling Shopify and Stripe payouts, to service and project-based businesses untangling scattered credit cards and backlogged records.</p>
-        <p>She holds an accounting degree from Universidad Simón Bolívar in Caracas, Venezuela, and began her career at Ernst & Young before specializing in small business bookkeeping.</p>
-        <p>Most books "look fine" on the surface but break down the moment accounts, cards, and reports are actually checked against each other. That's where mistakes hide, and where money quietly gets lost.</p>
-        <p>ClearBooks focuses specifically on fixing what's wrong — so your numbers are accurate, your reports make sense, and your CPA isn't left guessing.</p>
+        <h2 style="margin-bottom:20px;">Professional accounting experience. Personal bookkeeping support.</h2>
+        <p>ClearBooks Firm combines professional accounting experience with personalized bookkeeping support, helping business owners keep accurate financial records and gain confidence in their numbers.</p>
+        <p>Founder Cristina qualified as a CPA in Venezuela, with an accounting degree from Universidad Simón Bolívar in Caracas. She began her career at Ernst &amp; Young in Venezuela before specializing in small business bookkeeping, and is a Certified QuickBooks Online ProAdvisor at the Gold level.</p>
+        <p>She works with growing businesses juggling multiple accounts, cards, and revenue streams — from e-commerce sellers reconciling Shopify and Stripe payouts, to service and project-based businesses with scattered credit cards and complex records.</p>
+        <p>Our approach is built on accuracy, organization, reliability, and clear communication, in English or Spanish.</p>
         <div class="credential-row">
+          <span class="credential-pill">Venezuelan CPA</span>
           <span class="credential-pill">Accounting Degree — Universidad Simón Bolívar</span>
-          <span class="credential-pill">Former Ernst & Young</span>
-          <span class="credential-pill">QuickBooks Certified</span>
-          <span class="credential-pill">QuickBooks ProAdvisor</span>
-          <span class="credential-pill">Certified in Payroll</span>
-          <span class="credential-pill">Multi-account & credit card reconciliation</span>
+          <span class="credential-pill">Former Ernst &amp; Young (Venezuela)</span>
+          <span class="credential-pill">Certified QuickBooks Online ProAdvisor — Gold</span>
+          <span class="credential-pill">QuickBooks Bookkeeping Certification</span>
+          <span class="credential-pill">Payroll experience</span>
+          <span class="credential-pill">Multi-account &amp; credit card reconciliation</span>
+          <span class="credential-pill">English &amp; Español</span>
         </div>
       </div>
     </div>
