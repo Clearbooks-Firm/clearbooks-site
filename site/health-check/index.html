@@ -95,6 +95,9 @@
   .qtext{font-family:var(--serif);font-size:clamp(1.3rem,3.5vw,1.7rem);font-weight:600;line-height:1.22;text-wrap:balance}
   .plan{border-color:var(--emerald)}
   .plan ul{padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink-soft)}
+  .plan-link{color:var(--emerald);font-weight:600;text-decoration:none}
+  .plan-link:hover{text-decoration:underline}
+  .plan-adv{font-size:.9rem;border-top:1px solid var(--line);padding-top:12px}
   .hours{background:var(--gold-soft);color:var(--ink);border-radius:var(--radius);padding:12px 14px;font-size:.92rem}
 
   /* form */
@@ -409,10 +412,10 @@ deepTag:"Deep check · exact numbers",deepTitle2:"Check your real transactions",
 deepBody:"Connect QuickBooks or upload a transaction export, and we'll count the uncategorized, duplicate, personal-looking, and unreconciled items in your actual books.",
 hoursLbl:"Your paperwork",perMonth:"hrs / month",qLbl:"Questions",
 recTitle:"Our recommendation",
-recA:"Cleanup first, then monthly bookkeeping",recAB:"Your books need to be brought current before you can trust them. We clean them up, then keep them clean every month so this doesn't happen again.",
-recB:"Monthly bookkeeping and payroll",recBB:"Your foundation is there, but things are slipping. A monthly close keeps your numbers right and gives you hours back.",
-recC:"Monthly clarity review",recCB:"Your books are in good shape. A monthly review turns them into decisions: where your cash is going and how to grow.",
-monthlyTitle:"What working with ClearBooks looks like",m1:"Every account matched to the bank and closed each month",m2:"A plain-language report on your profit and cash",m3:"Payroll run on time, if you have employees",m4:"A real person who knows your business when you have questions",
+recA:"Cleanup & Catch-Up, then Monthly Bookkeeping",recAB:"Your books need to be brought current before you can trust them. A one-time cleanup brings them up to date, and monthly bookkeeping keeps them that way.",
+recB:"Monthly Bookkeeping",recBB:"Your foundation is there, but things are slipping. Monthly bookkeeping keeps your accounts reconciled and your reports current, and gives you hours back.",
+recC:"Monthly Bookkeeping",recCB:"Your books are in good shape. Monthly bookkeeping keeps them that way and gives you reliable monthly reports to make decisions with.",
+monthlyTitle:"What working with ClearBooks looks like",m1:"Every account matched to the bank and closed each month",m2:"Monthly profit and loss and balance sheet reports, in plain language",m3:"Year-end coordination with your CPA or tax professional",m4:"A real person who knows your business when you have questions",recMore:"Learn about this service →",advNote:"Employees on payroll, several accounts, or bills and invoices to manage? Advanced Bookkeeping Support adds payroll and accounts payable and receivable.",advLink:"See Advanced Bookkeeping Support →",
 backHours:"Time you could get back: about {h} hours a month."});
 Object.assign(T.es,{st1:"Sus datos",st2:"Sus libros",st3:"Su reporte",
 lede:"Suba una exportación de transacciones y reciba una calificación, los problemas encontrados y lo que hay que corregir. Es gratis y toma unos dos minutos.",
@@ -435,10 +438,10 @@ deepTag:"Revisión profunda · números exactos",deepTitle2:"Revise sus transacc
 deepBody:"Conecte QuickBooks o suba una exportación de transacciones, y contamos las partidas sin categoría, duplicadas, de apariencia personal y sin conciliar en sus libros reales.",
 hoursLbl:"Su papeleo",perMonth:"h / mes",qLbl:"Preguntas",
 recTitle:"Nuestra recomendación",
-recA:"Primero limpieza, luego contabilidad mensual",recAB:"Sus libros necesitan ponerse al día antes de poder confiar en ellos. Los limpiamos y luego los mantenemos limpios cada mes para que no vuelva a pasar.",
-recB:"Contabilidad y nómina mensual",recBB:"La base está, pero las cosas se están atrasando. Un cierre mensual mantiene sus números correctos y le devuelve horas.",
-recC:"Revisión mensual de claridad",recCB:"Sus libros están en buena forma. Una revisión mensual los convierte en decisiones: a dónde va su efectivo y cómo crecer.",
-monthlyTitle:"Cómo es trabajar con ClearBooks",m1:"Cada cuenta conciliada con el banco y cerrada cada mes",m2:"Un reporte sencillo de su ganancia y su efectivo",m3:"Nómina a tiempo, si tiene empleados",m4:"Una persona real que conoce su negocio cuando tenga preguntas",
+recA:"Limpieza y puesta al día, luego contabilidad mensual",recAB:"Sus libros necesitan ponerse al día antes de poder confiar en ellos. Una limpieza única los actualiza y la contabilidad mensual los mantiene así.",
+recB:"Contabilidad mensual",recBB:"La base está, pero las cosas se están atrasando. La contabilidad mensual mantiene sus cuentas conciliadas y sus reportes al día, y le devuelve horas.",
+recC:"Contabilidad mensual",recCB:"Sus libros están en buena forma. La contabilidad mensual los mantiene así y le da reportes mensuales confiables para tomar decisiones.",
+monthlyTitle:"Cómo es trabajar con ClearBooks",m1:"Cada cuenta conciliada con el banco y cerrada cada mes",m2:"Estado de resultados y balance general cada mes, en lenguaje sencillo",m3:"Coordinación de fin de año con su contador o preparador de impuestos",m4:"Una persona real que conoce su negocio cuando tenga preguntas",recMore:"Conozca este servicio (en inglés) →",advNote:"¿Tiene empleados en nómina, varias cuentas o facturas por pagar y cobrar? El soporte contable avanzado agrega nómina y cuentas por pagar y por cobrar.",advLink:"Ver soporte contable avanzado (en inglés) →",
 backHours:"Tiempo que podría recuperar: unas {h} horas al mes."});
 
 /* sessionStorage that never throws (private windows can block it) */
@@ -650,7 +653,9 @@ function analyzeQuiz(){var items=Q.map(function(q){return{q:q,pts:q.o[ans[q.id]]
 function recFor(score,behind){return score<60||behind?'A':score<85?'B':'C'}
 function planBlock(rk,hoursBack){return '<div class="card plan"><span class="tag">'+esc(t('recTitle'))+'</span><h2>'+esc(t('rec'+rk))+'</h2><p class="soft">'+esc(t('rec'+rk+'B'))+'</p>'+
   '<div><h3 style="margin-bottom:8px">'+esc(t('monthlyTitle'))+'</h3><ul><li>'+esc(t('m1'))+'</li><li>'+esc(t('m2'))+'</li><li>'+esc(t('m3'))+'</li><li>'+esc(t('m4'))+'</li></ul></div>'+
-  (hoursBack>=4?'<p class="hours">'+esc(t('backHours',{h:hoursBack}))+'</p>':'')+'</div>'}
+  (hoursBack>=4?'<p class="hours">'+esc(t('backHours',{h:hoursBack}))+'</p>':'')+
+  '<p><a class="plan-link" href="'+(rk==='A'?'/services/cleanup-catch-up/':'/services/monthly-bookkeeping/')+'">'+esc(t('recMore'))+'</a></p>'+
+  '<p class="soft plan-adv">'+esc(t('advNote'))+' <a class="plan-link" href="/services/advanced-bookkeeping/">'+esc(t('advLink'))+'</a></p>'+'</div>'}
 function renderQuizReport(){var a=analyzeQuiz(),g=gradeOf(a.score),rk=recFor(a.score,a.behind);
   function sev(p){return p>=15?['bad','sevHigh']:p>=6?['warn','sevMed']:['warn','sevLow']}
   var top=a.items.slice(0,3);
