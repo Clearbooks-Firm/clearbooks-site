@@ -439,13 +439,6 @@
   .calc-grid{ display: grid; gap: 32px; grid-template-columns: 1fr; }
   @media(min-width: 860px){ .calc-grid{ grid-template-columns: 1.1fr 0.9fr; } }
 
-  .calc-field{ margin-bottom: 26px; }
-  .calc-field:last-child{ margin-bottom: 0; }
-  .calc-label{
-    display: flex; justify-content: space-between; align-items: baseline;
-    font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-bottom: 10px;
-  }
-  .calc-label span:last-child{ font-family: var(--mono); color: var(--emerald); font-weight: 500; }
 
   .calc-slider{
     width: 100%; -webkit-appearance: none; appearance: none;
@@ -464,26 +457,7 @@
     box-shadow: 0 0 0 1px var(--emerald);
   }
 
-  .calc-stepper{ display: flex; align-items: center; gap: 14px; }
-  .calc-stepper button{
-    width: 34px; height: 34px; border-radius: 50%;
-    border: 1px solid var(--line); background: var(--paper);
-    font-family: var(--sans); font-size: 1.1rem; font-weight: 600; color: var(--ink);
-    cursor: pointer; line-height: 1; display: flex; align-items: center; justify-content: center;
-    transition: background 0.15s ease;
-  }
-  .calc-stepper button:hover{ background: var(--emerald-soft); }
-  .calc-stepper span{ font-family: var(--mono); font-size: 1rem; min-width: 22px; text-align: center; }
 
-  .calc-checks{ display: flex; flex-wrap: wrap; gap: 10px; }
-  .calc-check{
-    font-family: var(--sans); font-size: 0.86rem;
-    border: 1px solid var(--line); border-radius: 20px;
-    padding: 8px 16px; cursor: pointer; user-select: none;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    color: var(--ink-soft);
-  }
-  .calc-check.active{ background: var(--emerald); border-color: var(--emerald); color: #F6FAF7; }
 
   .calc-result{
     background: var(--ink); color: #EDF2EC;
@@ -493,9 +467,34 @@
   .calc-result-label{ font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: #8FBBA9; margin-bottom: 10px; }
   .calc-result-value{ font-family: var(--serif); font-weight: 600; font-size: 2.6rem; color: #F7FAF6; line-height: 1; margin-bottom: 6px; }
   .calc-result-sub{ font-size: 0.86rem; color: #B9C4BC; margin-bottom: 24px; }
-  .calc-breakdown{ font-family: var(--mono); font-size: 0.78rem; color: #C7D1CB; display: flex; flex-direction: column; gap: 6px; margin-bottom: 26px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 18px; }
-  .calc-breakdown div{ display: flex; justify-content: space-between; }
-  .calc-note{ font-family: var(--mono); font-size: 0.72rem; color: #8FA39A; margin-top: 18px; }
+  .calc-note{ font-family: var(--mono); font-size: 0.72rem; color: #A3B0A8; margin-top: 18px; }
+  .calc-q{ border: 0; padding: 0; margin: 0 0 22px; min-width: 0; }
+  .calc-q:last-child{ margin-bottom: 0; }
+  .calc-q legend{ padding: 0; margin-bottom: 10px; font-weight: 500; font-size: 0.95rem; color: var(--ink); }
+  .calc-q legend small{ font-weight: 400; color: var(--ink-soft); }
+  .calc-opt{ position: relative; display: inline-block; }
+  .calc-opt input{ position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .calc-opt span{ display: inline-block; font-size: 0.86rem; border: 1px solid var(--line); border-radius: 20px; padding: 8px 15px; cursor: pointer; color: var(--ink-soft); background: transparent; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+  .calc-opt span:hover{ border-color: var(--emerald); }
+  .calc-opt input:checked + span{ background: var(--emerald); border-color: var(--emerald); color: #F6FAF7; }
+  .calc-opt input:focus-visible + span{ outline: 2px solid var(--emerald); outline-offset: 2px; }
+  .calc-slider-wrap{ display: flex; align-items: center; gap: 14px; }
+  .calc-slider-wrap .calc-slider{ flex: 1; min-width: 0; width: auto; }
+  .calc-slider-val{ flex: none; font-family: var(--mono); color: var(--emerald); font-weight: 500; min-width: 5ch; text-align: right; font-size: 0.9rem; }
+  @media(min-width: 860px){ .calc-result{ position: sticky; top: 96px; align-self: start; } }
+  .calc-result{ min-width: 0; }
+  .calc-grid > *{ min-width: 0; }
+  .calc-result-value{ font-size: clamp(1.3rem, 5.4vw, 2.15rem); white-space: nowrap; }
+  @media(min-width: 860px){ .calc-result-value{ font-size: clamp(1.6rem, 2.4vw, 2.15rem); } }
+  @media(max-width: 360px){ .calc-result-value{ white-space: normal; } }
+  .calc-result-value.is-text{ font-size: 1.7rem; line-height: 1.2; white-space: normal; }
+  .calc-result-intro{ color: #C7D1CB; font-size: 0.95rem; margin-bottom: 22px; }
+  .calc-why{ list-style: none; margin: 4px 0 22px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); }
+  .calc-why li{ display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 0.88rem; color: #DCE4DF; padding: 3px 0; }
+  .calc-why li::before{ content: "✓"; color: #8FBBA9; font-weight: 600; }
+  .calc-extra{ font-size: 0.88rem; color: #DCE4DF; background: rgba(255,255,255,0.06); border-radius: 4px; padding: 10px 12px; margin-bottom: 18px; }
+  .calc-more{ display: inline-block; margin-top: 14px; color: #A9CDBE; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+  .calc-more:hover{ text-decoration: underline; }
   .faq-item{ border-bottom: 1px solid var(--line); }
   .faq-item summary{
     cursor: pointer; list-style: none; padding: 22px 0;
@@ -914,45 +913,66 @@
       <div class="section-head">
         <div class="eyebrow">Estimate Your Cost</div>
         <h2>See what monthly bookkeeping would actually cost</h2>
-        <p>Most bookkeeping sites make you ask for a quote before you know anything. Move the sliders — get a real estimate in seconds.</p>
+        <p>Answer a few quick questions to see which service fits your business. Straightforward books get an estimated monthly range right away; more complex operations get a personalized proposal.</p>
       </div>
 
       <div class="calc-card">
         <div class="calc-grid">
-          <div>
-            <div class="calc-field">
-              <div class="calc-label"><span>Monthly transactions</span><span id="txnDisplay">150</span></div>
-              <input type="range" min="20" max="1000" step="10" value="150" class="calc-slider" id="txnSlider">
-            </div>
-
-            <div class="calc-field">
-              <div class="calc-label"><span>Bank accounts</span></div>
-              <div class="calc-stepper">
-                <button type="button" id="acctMinus">−</button>
-                <span id="acctDisplay">1</span>
-                <button type="button" id="acctPlus">+</button>
+          <form id="calcForm" onsubmit="return false" aria-label="Bookkeeping fit questions">
+            <fieldset class="calc-q">
+              <legend>1. Monthly transactions</legend>
+              <div class="calc-slider-wrap">
+                <input type="range" min="20" max="1000" step="10" value="150" class="calc-slider" id="txnSlider" aria-describedby="txnDisplay">
+                <span class="calc-slider-val" id="txnDisplay">Move me</span>
               </div>
-            </div>
+            </fieldset>
+            <fieldset class="calc-q">
+              <legend>2. Bank and credit card accounts</legend>
+              <label class="calc-opt"><input type="radio" name="accounts" value="1-2"><span>1–2</span></label>
+              <label class="calc-opt"><input type="radio" name="accounts" value="3-5"><span>3–5</span></label>
+              <label class="calc-opt"><input type="radio" name="accounts" value="6+"><span>6+</span></label>
+            </fieldset>
+            <fieldset class="calc-q">
+              <legend>3. Employees on payroll</legend>
+              <label class="calc-opt"><input type="radio" name="payroll" value="none"><span>None</span></label>
+              <label class="calc-opt"><input type="radio" name="payroll" value="1-10"><span>1–10</span></label>
+              <label class="calc-opt"><input type="radio" name="payroll" value="11-25"><span>11–25</span></label>
+              <label class="calc-opt"><input type="radio" name="payroll" value="26+"><span>26+</span></label>
+            </fieldset>
+            <fieldset class="calc-q">
+              <legend>4. Also need <small>(choose any)</small></legend>
+              <label class="calc-opt"><input type="checkbox" name="needs" value="apar"><span>Bill pay &amp; invoicing (AP/AR)</span></label>
+              <label class="calc-opt"><input type="checkbox" name="needs" value="platforms"><span>Sales platforms (Shopify, Stripe…)</span></label>
+              <label class="calc-opt"><input type="checkbox" name="needs" value="entities"><span>More than one business entity</span></label>
+              <label class="calc-opt"><input type="checkbox" name="needs" value="projects"><span>Tracking income &amp; costs by project</span></label>
+              <label class="calc-opt"><input type="checkbox" name="needs" value="reports"><span>Custom reports</span></label>
+            </fieldset>
+            <fieldset class="calc-q">
+              <legend>5. Where your books stand</legend>
+              <label class="calc-opt"><input type="radio" name="books" value="current"><span>Up to date</span></label>
+              <label class="calc-opt"><input type="radio" name="books" value="few"><span>A few months behind</span></label>
+              <label class="calc-opt"><input type="radio" name="books" value="6plus"><span>6+ months behind</span></label>
+              <label class="calc-opt"><input type="radio" name="books" value="unsure"><span>Not sure</span></label>
+            </fieldset>
+            <fieldset class="calc-q">
+              <legend>6. Annual revenue <small>(optional)</small></legend>
+              <label class="calc-opt"><input type="radio" name="revenue" value="u250"><span>Under $250K</span></label>
+              <label class="calc-opt"><input type="radio" name="revenue" value="250-1m"><span>$250K–$1M</span></label>
+              <label class="calc-opt"><input type="radio" name="revenue" value="1-5m"><span>$1M–$5M</span></label>
+              <label class="calc-opt"><input type="radio" name="revenue" value="5m+"><span>$5M+</span></label>
+              <label class="calc-opt"><input type="radio" name="revenue" value="skip"><span>Prefer not to say</span></label>
+            </fieldset>
+          </form>
 
-            <div class="calc-field">
-              <div class="calc-label"><span>Sales platforms (if any)</span></div>
-              <div class="calc-checks" id="platformChecks">
-                <div class="calc-check active" data-platform="None">None</div>
-                <div class="calc-check" data-platform="Shopify">Shopify</div>
-                <div class="calc-check" data-platform="Stripe">Stripe</div>
-                <div class="calc-check" data-platform="PayPal">PayPal</div>
-                <div class="calc-check" data-platform="Amazon">Amazon</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="calc-result">
-            <div class="calc-result-label">Estimated monthly cost</div>
-            <div class="calc-result-value" id="calcTotal">$200</div>
-            <div class="calc-result-sub">Billed monthly · Reconciliation + reporting included</div>
-            <div class="calc-breakdown" id="calcBreakdown"></div>
-            <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" target="_blank" rel="noopener">Get my personalized quote<span class="calc-arrow" aria-hidden="true"> →</span></a>
-            <div class="calc-note">Estimate only — your exact price is confirmed in a free consultation, based on your actual books.</div>
+          <div class="calc-result" id="calcResult" aria-live="polite">
+            <div class="calc-result-label" id="calcLabel">Your best fit</div>
+            <div class="calc-result-value is-text" id="calcTotal">Answer questions 1–3</div>
+            <div class="calc-result-sub" id="calcSub">Move the transaction slider, then choose your accounts and payroll to see your result.</div>
+            <ul class="calc-why" id="calcWhy" hidden></ul>
+            <div class="calc-extra" id="calcCleanup" hidden></div>
+            <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" id="calcCta" target="_blank" rel="noopener">Book a free consultation</a>
+            <a href="#monthly-bookkeeping" class="calc-more" id="calcMore" hidden>See what's included →</a>
+            <div class="calc-note" id="calcNote">You can book a free consultation at any time. No questions required.</div>
           </div>
         </div>
       </div>
@@ -1130,105 +1150,112 @@
   })();
 </script>
 <script>
-  // Cost estimate calculator
+  // Bookkeeping fit calculator.
+  // Straightforward books: estimated monthly range from the unchanged pricing formula
+  // (low end = formula; high end = formula with the top of the account range, plus about 25%, rounded up to $50).
+  // Complex operations (payroll, AP/AR, 6+ accounts, 750+ transactions, multiple entities,
+  // project tracking, or $1M+ revenue): personalized proposal, no calculated price.
   (function(){
     var PRICE_PER_TXN = 4;
     var MINIMUM = 200;
     var PRICE_PER_EXTRA_ACCOUNT = 40;
     var PRICE_PER_EXTRA_PLATFORM = 15;
 
-    var txnSlider = document.getElementById('txnSlider');
+    function formula(txns, accounts, platforms){
+      var base = Math.max(MINIMUM, txns * PRICE_PER_TXN);
+      var extraAccounts = Math.max(0, accounts - 1) * PRICE_PER_EXTRA_ACCOUNT;
+      var extraPlatforms = Math.max(0, platforms - 1) * PRICE_PER_EXTRA_PLATFORM;
+      return base + extraAccounts + extraPlatforms;
+    }
+
+    var BOOK = 'https://koalendar.com/e/meet-with-cristina-duran';
+    var form = document.getElementById('calcForm');
+    var slider = document.getElementById('txnSlider');
     var txnDisplay = document.getElementById('txnDisplay');
-    var acctDisplay = document.getElementById('acctDisplay');
-    var acctMinus = document.getElementById('acctMinus');
-    var acctPlus = document.getElementById('acctPlus');
-    var platformChecks = document.querySelectorAll('.calc-check');
-    var calcTotal = document.getElementById('calcTotal');
-    var calcBreakdown = document.getElementById('calcBreakdown');
+    var el = {
+      label: document.getElementById('calcLabel'), total: document.getElementById('calcTotal'),
+      sub: document.getElementById('calcSub'), why: document.getElementById('calcWhy'),
+      cleanup: document.getElementById('calcCleanup'), cta: document.getElementById('calcCta'),
+      more: document.getElementById('calcMore'), note: document.getElementById('calcNote')
+    };
+    var touched = false;
 
-    var state = { txns: 150, accounts: 1, platforms: ['None'] };
-
+    function val(name){ var c = form.querySelector('input[name="' + name + '"]:checked'); return c ? c.value : null; }
+    function needs(){ return [].map.call(form.querySelectorAll('input[name="needs"]:checked'), function(c){ return c.value; }); }
     function fmt(n){ return '$' + n.toLocaleString('en-US'); }
 
-    function realPlatformCount(){
-      return state.platforms.filter(function(p){ return p !== 'None'; }).length;
+    function render(){
+      var txns = parseInt(slider.value, 10);
+      var accounts = val('accounts'), payroll = val('payroll'), books = val('books'), revenue = val('revenue');
+      var n = needs();
+
+      el.why.hidden = true; el.why.innerHTML = '';
+      if (books === 'few' || books === '6plus'){
+        el.cleanup.hidden = false;
+        el.cleanup.textContent = 'Plus a one-time cleanup quote to bring your books current first.';
+      } else if (books === 'unsure'){
+        el.cleanup.hidden = false;
+        el.cleanup.textContent = 'If your books turn out to be behind, we\'ll also quote a one-time cleanup.';
+      } else { el.cleanup.hidden = true; }
+
+      if (!touched || !accounts || !payroll){
+        el.label.textContent = 'Your best fit';
+        el.total.className = 'calc-result-value is-text';
+        el.total.textContent = 'Answer questions 1–3';
+        el.sub.textContent = 'Move the transaction slider, then choose your accounts and payroll to see your result.';
+        el.cta.firstChild.nodeValue = 'Book a free consultation';
+        el.more.hidden = true;
+        el.note.textContent = 'You can book a free consultation at any time. No questions required.';
+        return;
+      }
+
+      var reasons = [];
+      if (payroll !== 'none') reasons.push('Payroll for ' + payroll.replace('-', '–') + ' employees');
+      if (n.indexOf('apar') > -1) reasons.push('Bill pay and invoicing (AP/AR)');
+      if (accounts === '6+') reasons.push('6+ bank and credit card accounts');
+      if (txns >= 750) reasons.push(txns.toLocaleString('en-US') + ' monthly transactions');
+      if (n.indexOf('entities') > -1) reasons.push('More than one business entity');
+      if (n.indexOf('projects') > -1) reasons.push('Tracking income and costs by project');
+      if (revenue === '1-5m' || revenue === '5m+') reasons.push('Annual revenue of ' + (revenue === '1-5m' ? '$1M–$5M' : '$5M+'));
+
+      if (reasons.length){
+        if (n.indexOf('reports') > -1) reasons.push('Custom reports');
+        el.label.textContent = 'Advanced Bookkeeping Support';
+        el.total.className = 'calc-result-value is-text';
+        el.total.textContent = 'Personalized proposal';
+        el.sub.textContent = 'Priced by proposal, based on the scope of your business.';
+        el.why.innerHTML = reasons.map(function(r){ return '<li>' + r + '</li>'; }).join('');
+        el.why.hidden = false;
+        el.why.setAttribute('aria-label', 'Why a personalized proposal');
+        el.cta.firstChild.nodeValue = 'Book a free consultation';
+        el.more.href = '#advanced'; el.more.hidden = false;
+        el.note.textContent = 'Bring these answers to your free 30-minute consultation.';
+        return;
+      }
+
+      var platforms = n.indexOf('platforms') > -1 ? 1 : 0;
+      var aLow = accounts === '1-2' ? 1 : 3, aHigh = accounts === '1-2' ? 2 : 5;
+      var low = formula(txns, aLow, platforms);
+      var high = Math.ceil(formula(txns, aHigh, platforms) * 1.25 / 50) * 50;
+      el.label.textContent = 'Monthly Bookkeeping';
+      el.total.className = 'calc-result-value';
+      el.total.textContent = fmt(low) + '–' + fmt(high) + '/mo';
+      el.sub.textContent = 'Estimated range · Billed monthly · Reconciliation + reporting included';
+      el.cta.firstChild.nodeValue = 'Get my personalized quote';
+      el.more.href = '#monthly-bookkeeping'; el.more.hidden = false;
+      el.note.textContent = 'Estimate only — your exact price is confirmed in a free consultation, based on your actual books.';
     }
 
-    function recalc(){
-      var base = Math.max(MINIMUM, state.txns * PRICE_PER_TXN);
-      var extraAccounts = Math.max(0, state.accounts - 1) * PRICE_PER_EXTRA_ACCOUNT;
-      var extraPlatforms = Math.max(0, realPlatformCount() - 1) * PRICE_PER_EXTRA_PLATFORM;
-      var total = base + extraAccounts + extraPlatforms;
-
-      calcTotal.textContent = fmt(total) + '/mo';
-
-      var rows = [];
-      rows.push('<div><span>' + state.txns + ' transactions × $' + PRICE_PER_TXN + '</span><span>' + fmt(Math.max(MINIMUM, state.txns*PRICE_PER_TXN)) + '</span></div>');
-      if (extraAccounts > 0){
-        rows.push('<div><span>+' + (state.accounts-1) + ' extra account(s)</span><span>' + fmt(extraAccounts) + '</span></div>');
-      }
-      if (extraPlatforms > 0){
-        rows.push('<div><span>+' + (realPlatformCount()-1) + ' extra platform(s)</span><span>' + fmt(extraPlatforms) + '</span></div>');
-      }
-      calcBreakdown.innerHTML = rows.join('');
-    }
-
-    txnSlider.addEventListener('input', function(){
-      state.txns = parseInt(txnSlider.value, 10);
-      txnDisplay.textContent = state.txns;
-      recalc();
+    slider.addEventListener('input', function(){
+      touched = true;
+      var t = parseInt(slider.value, 10);
+      txnDisplay.textContent = (t >= 1000 ? '1,000+' : t.toLocaleString('en-US'));
+      slider.setAttribute('aria-valuetext', txnDisplay.textContent + ' transactions per month');
+      render();
     });
-
-    acctMinus.addEventListener('click', function(){
-      state.accounts = Math.max(1, state.accounts - 1);
-      acctDisplay.textContent = state.accounts;
-      recalc();
-    });
-    acctPlus.addEventListener('click', function(){
-      state.accounts = Math.min(9, state.accounts + 1);
-      acctDisplay.textContent = state.accounts;
-      recalc();
-    });
-
-    platformChecks.forEach(function(chip){
-      chip.addEventListener('click', function(){
-        var platform = chip.getAttribute('data-platform');
-
-        if (platform === 'None'){
-          state.platforms = ['None'];
-          platformChecks.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-platform') === 'None'); });
-          recalc();
-          return;
-        }
-
-        // Selecting a real platform always clears "None"
-        var noneIdx = state.platforms.indexOf('None');
-        if (noneIdx > -1) state.platforms.splice(noneIdx, 1);
-
-        var idx = state.platforms.indexOf(platform);
-        if (idx > -1){
-          state.platforms.splice(idx, 1);
-          chip.classList.remove('active');
-        } else {
-          state.platforms.push(platform);
-          chip.classList.add('active');
-        }
-
-        // If nothing real left selected, fall back to "None"
-        if (realPlatformCount() === 0){
-          state.platforms = ['None'];
-          platformChecks.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-platform') === 'None'); });
-        } else {
-          platformChecks.forEach(function(c){
-            if (c.getAttribute('data-platform') === 'None') c.classList.remove('active');
-          });
-        }
-
-        recalc();
-      });
-    });
-
-    recalc();
+    form.addEventListener('change', render);
+    slider.setAttribute('aria-valuetext', 'Not set');
+    render();
   })();
 </script>
 <!-- Koalendar Popup Widget -->
