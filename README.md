@@ -4,6 +4,26 @@
 - `netlify/functions/` is the server code for the QuickBooks connection.
 - `test/` holds automated checks. Run them with `node --test test/*.mjs`.
 
+## Site pages
+
+| Page | File |
+|---|---|
+| Home | `site/index.html` |
+| Monthly Bookkeeping | `site/services/monthly-bookkeeping/index.html` |
+| Cleanup & Catch-Up | `site/services/cleanup-catch-up/index.html` |
+| Advanced Bookkeeping Support | `site/services/advanced-bookkeeping/index.html` |
+| Who We Help | `site/who-we-help/index.html` |
+| Pricing (fit calculator) | `site/pricing/index.html` |
+| About | `site/about/index.html` |
+
+These pages share `site/assets/site.css` and `site/assets/site.js`. Each one carries its own copy of the
+header (`<nav>`) and `<footer>`: when you change one, make the same change on every page.
+`test/site-shell.test.mjs` fails if the copies differ, a link is broken, or a page loses its title,
+canonical link, or cookie consent. The Health Check, Privacy and Terms pages keep their own header and styles.
+
+Old homepage links such as `/#calculator` or `/#about` are forwarded to the new pages by `site/assets/site.js`.
+When you add or remove a page, also update `site/sitemap.xml`.
+
 ## QuickBooks connection
 
 The "Connect QuickBooks" button is a preview. It only appears when the page is opened as
