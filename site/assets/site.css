@@ -629,3 +629,21 @@
   @media(min-width: 860px) and (max-width: 1099px){ .nav-dd-btn{ font-size: 0.86rem; } }
   .mobile-menu .mm-label{ font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); padding: 14px 0 4px; }
   .mobile-menu a.mm-sub{ padding-left: 14px; }
+
+  /* ---------- SERVICE PAGE SECTIONS (Step 13) ---------- */
+  .how-grid{ display: grid; gap: 0; grid-template-columns: 1fr; border-top: 1px solid var(--line-soft); counter-reset: how; }
+  @media(min-width: 900px){ .how-grid{ grid-template-columns: repeat(4, 1fr); } }
+  .how-grid .process-step{ padding: 26px 22px 26px 0; }
+  @media(min-width: 900px){ .how-grid .process-step{ padding: 30px 22px; } .how-grid .process-step:first-child{ padding-left: 0; } }
+  .need-list{ list-style: none; display: grid; gap: 0; grid-template-columns: 1fr; border-top: 1px solid var(--line); max-width: 760px; }
+  .need-list li{ display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); font-size: 0.96rem; }
+  .need-list li::before{ content: "✓"; color: var(--emerald); font-weight: 700; }
+  .need-note{ margin-top: 14px; font-size: 0.9rem; color: var(--ink-soft); max-width: 62ch; }
+  .svc-faq{ max-width: 760px; }
+  .related-grid{ display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media(min-width: 760px){ .related-grid{ grid-template-columns: repeat(3, 1fr); } }
+  .related-grid a{ display: block; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; text-decoration: none; color: var(--ink); transition: border-color 0.15s ease; }
+  .related-grid a:hover{ border-color: var(--emerald); }
+  .related-grid strong{ display: block; font-size: 1rem; margin-bottom: 4px; }
+  .related-grid span{ display: block; font-size: 0.88rem; color: var(--ink-soft); }
+  .related-grid em{ display: inline-block; margin-top: 8px; font-style: normal; font-weight: 600; font-size: 0.88rem; color: var(--emerald); }
