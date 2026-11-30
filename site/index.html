@@ -539,14 +539,27 @@
   }
 
   /* ---------- FOOTER ---------- */
-  footer{ padding: 40px 0; border-top: 1px solid var(--line); }
-  .footer-inner{
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
-  }
-  .footer-links{ display: flex; gap: 20px; flex-wrap: wrap; }
-  .footer-links a{ text-decoration: none; font-size: 0.86rem; color: var(--ink-soft); }
-  .footer-links a:hover{ color: var(--ink); }
-  .footer-note{ font-family: var(--mono); font-size: 0.76rem; color: var(--ink-faint); }
+  footer{ padding: 56px 0 28px; border-top: 1px solid var(--line); }
+  .footer-grid{ display: grid; gap: 32px 28px; grid-template-columns: 1fr 1fr; }
+  @media(min-width: 900px){ .footer-grid{ grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px; } }
+  .footer-brand{ grid-column: 1 / -1; }
+  @media(min-width: 900px){ .footer-brand{ grid-column: auto; } }
+  .footer-brand img{ height: 28px; width: auto; margin-bottom: 14px; }
+  .footer-tagline{ font-family: var(--serif); font-weight: 600; font-size: 1.02rem; color: var(--ink); margin-bottom: 8px; }
+  .footer-desc{ font-size: 0.88rem; color: var(--ink-soft); max-width: 38ch; margin-bottom: 10px; }
+  .footer-meta{ font-family: var(--mono); font-size: 0.74rem; color: var(--ink-soft); }
+  .footer-col h2{ font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px; }
+  .footer-col ul{ list-style: none; }
+  .footer-col a{ display: inline-block; padding: 5px 0; text-decoration: none; font-size: 0.9rem; color: var(--ink-soft); }
+  .footer-col a:hover{ color: var(--ink); text-decoration: underline; }
+  .footer-col a.footer-book{ color: var(--emerald); font-weight: 600; }
+  .footer-social{ display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 4px; }
+  .footer-bottom{ display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line-soft); font-size: 0.8rem; color: var(--ink-soft); }
+  .footer-bottom a{ color: var(--ink-soft); text-decoration: none; }
+  .footer-bottom a:hover{ color: var(--ink); text-decoration: underline; }
+  .footer-legal{ display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .footer-tm{ flex-basis: 100%; font-size: 0.74rem; color: var(--ink-soft); }
+  @media(max-width: 520px){ .footer-col a{ padding: 8px 0; } }
 
   /* Koalendar floating widget spacing (confirmed via inspector: #koa-popover-widget-0) */
   #koa-popover-widget-0,
@@ -989,20 +1002,53 @@ fbq('track','PageView');
 </main>
 
 <footer>
-  <div class="wrap footer-inner">
-    <span class="footer-note">ClearBooks — E-commerce bookkeeping</span>
-    <div class="footer-links">
-      <a href="https://koalendar.com/e/meet-with-cristina-duran" target="_blank" rel="noopener">Book a free consultation</a>
-      <a href="/health-check/">Free Health Check</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/terms/">Terms</a>
-      <a href="https://share.google/PZhjuLeYz3wAGmtRP" target="_blank" rel="noopener">Google Business</a>
-      <a href="https://www.facebook.com/Clearbooksfirm/" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://www.instagram.com/clearbooksfirm/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.linkedin.com/company/clearbooksfirm" target="_blank" rel="noopener">LinkedIn</a>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="logo.png" alt="ClearBooks Firm">
+        <p class="footer-tagline">Clean Books. Clear Numbers. Confident Decisions.</p>
+        <p class="footer-desc">Professional bookkeeping and cleanup services for growing businesses. Accurate books, clear financial reporting, and personalized support.</p>
+        <p class="footer-meta">Based in Port Charlotte, Florida · English &amp; Español</p>
+      </div>
+      <div class="footer-col">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="#monthly-bookkeeping">Monthly bookkeeping</a></li>
+          <li><a href="#fixes">Cleanup &amp; catch-up</a></li>
+          <li><a href="#calculator">Pricing calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Quick links</h2>
+        <ul>
+          <li><a href="/health-check/">Free Books Health Check</a></li>
+          <li><a href="#process">How it works</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="https://koalendar.com/e/meet-with-cristina-duran" class="footer-book" target="_blank" rel="noopener">Book a free consultation</a></li>
+          <li><a href="mailto:alex@clearbooksfirm.com">alex@clearbooksfirm.com</a></li>
+        </ul>
+        <ul class="footer-social" aria-label="ClearBooks Firm on social media">
+          <li><a href="https://share.google/PZhjuLeYz3wAGmtRP" target="_blank" rel="noopener">Google</a></li>
+          <li><a href="https://www.facebook.com/Clearbooksfirm/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/clearbooksfirm/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/company/clearbooksfirm" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="js-year">2026</span> ClearBooks Firm LLC</span>
+      <span class="footer-legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a></span>
+      <span class="footer-tm">QuickBooks is a registered trademark of Intuit Inc. ClearBooks Firm LLC is an independent firm and is not owned or operated by Intuit.</span>
     </div>
   </div>
 </footer>
+<script>document.querySelectorAll('.js-year').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
 
 <script>
   // Phone menu: open, close, and close again after a link is tapped
