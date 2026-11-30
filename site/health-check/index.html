@@ -483,7 +483,8 @@ function loc(){return lang==='es'?'es-US':'en-US'}
 function money(n){return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n)}
 function dshort(d){return d.toLocaleDateString(loc(),{month:'short',day:'numeric'})}
 function mlabel(ym){var p=ym.split('-');return new Date(+p[0],p[1]-1,1).toLocaleDateString(loc(),{month:'short'})+' '+p[0].slice(2)}
-function gradeOf(s){return s>=85?['good','gGood']:s>=65?['warn','gWarn']:['bad','gBad']}
+/* Same cutoffs as recFor(): under 60 = needs cleanup, 60-84 = needs attention, 85+ = good shape */
+function gradeOf(s){return s>=85?['good','gGood']:s>=60?['warn','gWarn']:['bad','gBad']}
 function ring(score,tone){var c=2*Math.PI*52;return '<div class="ring tone-'+tone+'"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="val" cx="60" cy="60" r="52" stroke-dasharray="'+(c*score/100).toFixed(1)+' '+c.toFixed(1)+'"/></svg><div class="num"><b>'+score+'</b><span class="small soft">'+esc(t('scoreOf'))+'</span></div></div>'}
 function ctaBlock(){return '<div class="cta"><h2>'+esc(t('ctaTitle'))+'</h2><p>'+esc(t('ctaBody'))+'</p><a class="btn btn-primary" href="'+BOOK+'" target="_blank" rel="noopener">'+esc(t('ctaBtn'))+'</a><span class="note">'+esc(t('ctaNote'))+'</span><span class="print-only">'+esc(BOOK)+'</span></div>'}
 
@@ -650,7 +651,8 @@ function wireShare(){var f=$('share-form');if(!f)return;
     $('share-done').textContent=t('shareDone');$('share-done').hidden=false})}
 
 function renderReport(){if(mode==='quiz')renderQuizReport();else renderDeep()}
-function renderDeep(){var a=analyze(tx,cols),g=gradeOf(a.score);hasRec=cols.r;
+function renderDeep(){var a=analyze(tx,cols),g=gradeOf(a.score),rkD=recFor(a.score,a.cl.length&&cols.r&&a.r.length/a.cl.length>=.5);
+  if(rkD==='A')g=['bad','gBad']; /* label always matches the recommendation */hasRec=cols.r;
   function sev(p){return p>=15?['bad','sevHigh']:p>=5?['warn','sevMed']:p>0?['warn','sevLow']:['good','sevPass']}
   function exTx(l){return l.slice(0,3).map(function(x){return '<span>'+esc(dshort(x.d))+' · '+esc(x.desc||x.payee)+' · '+esc(money(x.amt))+'</span>'}).join('')+(l.length>3?'<span>'+esc(t('more',{n:l.length-3}))+'</span>':'')}
   var openBy=a.accts.map(function(ac){var ms=a.r.filter(function(c){return c.acct===ac}).map(function(c){return c.ym}).sort();return ms.length?'<span>'+esc(ac)+': '+ms.map(mlabel).map(esc).join(', ')+'</span>':''}).join('');
@@ -666,7 +668,7 @@ function renderDeep(){var a=analyze(tx,cols),g=gradeOf(a.score);hasRec=cols.r;
     return '<div class="finding tone-'+s[0]+'"><div class="count">'+(f.skip?'–':f.list.length)+'</div><div><div class="hd"><h3>'+esc(t(f.k+'T'))+'</h3><span class="pill">'+esc(t(s[1]))+'</span></div><p>'+esc(f.skip?t('skipCol',{c:f.col}):t(f.k+'B'))+'</p>'+(!f.skip&&f.list.length?'<div class="ex">'+f.ex+'</div>':'')+'</div></div>'}).join('');
   var closeTbl=hasRec?'<div><h2>'+esc(t('closeTitle'))+'</h2><p class="soft" style="margin:8px 0 16px;max-width:62ch">'+esc(t('closeBody'))+'</p><div class="scroll"><table><thead><tr><th>'+esc(t('acct'))+'</th>'+a.months.map(function(m){return '<th style="text-align:center">'+esc(mlabel(m))+'</th>'}).join('')+'</tr></thead><tbody>'+a.accts.map(function(ac){return '<tr><td>'+esc(ac)+'</td>'+a.months.map(function(m){var c=a.cl.filter(function(c){return c.acct===ac&&c.ym===m})[0];return c?'<td class="c '+(c.open?'open':'ok')+'">'+esc(t(c.open?'open':'ok'))+'</td>':'<td class="c">–</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></div>':'';
   var biz=isSample?t('sampleBiz'):(qboCompany||lead.biz||lead.name);
-  var scnD=scenarioFor(recFor(a.score,a.cl.length&&cols.r&&a.r.length/a.cl.length>=.5),limited);
+  var scnD=scenarioFor(rkD,limited);
   $('v-report').innerHTML='<p class="print-only note">'+esc(t('printHead'))+' · '+esc(new Date().toLocaleDateString(loc(),{year:'numeric',month:'long',day:'numeric'}))+'</p><div class="head">'+ring(a.score,limited?'warn':g[0])+'<div><div class="row"><span class="pill tone-'+(limited?'warn':g[0])+'">'+esc(t(limited?'limitedTag':g[1]))+'</span>'+(isSample?'<span class="pill tone-warn">'+esc(t('sampleTag'))+'</span>':'')+'</div><h2 style="margin-top:10px">'+esc(t('resH'))+'</h2><p class="note" style="margin-top:4px">'+esc(biz?t('deepSub',{b:biz}):t('deepSubAnon'))+'</p><p class="soft" style="margin-top:10px;max-width:60ch">'+esc(summary)+'</p>'+partial+'<p class="small soft score-how">'+esc(t('scoreHowDeep'))+'</p>'+
     '<div class="facts"><div><span>'+esc(t('reviewed'))+'</span><b>'+a.n+'</b></div><div><span>'+esc(t('accounts'))+'</span><b>'+a.accts.length+'</b></div><div><span>'+esc(t('period'))+'</span><b>'+esc(sv.from)+' – '+esc(sv.to)+'</b></div></div></div></div>'+
     '<div><h2 style="margin-bottom:14px">'+esc(t('findTitle'))+'</h2><div class="findings">'+findings+'</div></div>'+closeTbl+impBlock(F.filter(function(f){return !f.skip&&f.list.length}).map(function(f){return 'imp_'+f.k}))+recBlock(scnD,a.accts.length>=6?t('cplxDeep',{a:a.accts.length}):'',0)+consultBlock(scnD)+shareBlock('deep')+limitsBlock('deep')+
@@ -732,12 +734,13 @@ function planBlock(rk,hoursBack){return '<div class="card plan"><span class="tag
   '<p><a class="plan-link" href="'+(rk==='A'?'/services/cleanup-catch-up/':'/services/monthly-bookkeeping/')+'">'+esc(t('recMore'))+'</a></p>'+
   '<p class="soft plan-adv">'+esc(t('advNote'))+' <a class="plan-link" href="/services/advanced-bookkeeping/">'+esc(t('advLink'))+'</a></p>'+'</div>'}
 function renderQuizReport(){var a=analyzeQuiz(),g=gradeOf(a.score),rk=recFor(a.score,a.behind);
+  if(rk==='A')g=['bad','gBad']; /* label always matches the recommendation */
   function sev(p){return p>=15?['bad','sevHigh']:p>=6?['warn','sevMed']:['warn','sevLow']}
   var top=a.items.slice(0,3);
   var risks=top.length?top.map(function(x){var s=sev(x.pts),o=x.q.o[ans[x.q.id]];
     return '<div class="finding tone-'+s[0]+'"><div class="count">−'+x.pts+'</div><div><div class="hd"><h3>'+esc(L(x.q.iT))+'</h3><span class="pill">'+esc(t(s[1]))+'</span></div><p>'+esc(L(x.q.iB))+'</p><div class="ex"><span>'+esc(lang==='es'?x.q.es:x.q.en)+' → '+esc(lang==='es'?o[2]:o[1])+'</span></div></div></div>'}).join('')
     :'<p class="soft" style="padding:18px 0">'+esc(t('noRisks'))+'</p>';
-  var res=t(a.score>=85?'resGood':a.score>=65?'resWarn':'resBad');
+  var res=t({A:'resBad',B:'resWarn',C:'resGood'}[rk]);
   $('v-report').innerHTML='<p class="print-only note">'+esc(t('printHead'))+' · '+esc(new Date().toLocaleDateString(loc(),{year:'numeric',month:'long',day:'numeric'}))+'</p>'+
     '<div class="head">'+ring(a.score,g[0])+'<div><div class="row"><span class="pill tone-'+g[0]+'">'+esc(t(g[1]))+'</span></div><h2 style="margin-top:10px">'+esc(t('resH'))+'</h2><p class="note" style="margin-top:4px">'+esc(lead.name?t('quickSub',{name:lead.name.split(' ')[0]}):t('quickSubAnon'))+'</p><p class="soft" style="margin-top:10px;max-width:60ch">'+esc(res)+'</p><p class="small soft score-how">'+esc(t('scoreHowQuick'))+'</p>'+
     '<div class="facts"><div><span>'+esc(t('qLbl'))+'</span><b>'+Q.length+'</b></div><div><span>'+esc(t('hoursLbl'))+'</span><b>~'+a.hours+' '+esc(t('perMonth'))+'</b></div></div></div></div>'+
