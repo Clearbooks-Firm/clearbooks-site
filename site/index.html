@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Monthly Bookkeeping & Cleanup for Small Businesses | ClearBooks Firm</title>
-<meta name="description" content="Monthly bookkeeping and account cleanup for growing small businesses. Accurate books, reconciled accounts, and clear financial reports. Start with a free Books Health Check.">
+<title>Monthly Bookkeeping & Cleanup for Growing Businesses | ClearBooks Firm</title>
+<meta name="description" content="Monthly bookkeeping and account cleanup for established and growing businesses. Accurate books, reconciled accounts, and clear financial reports. Start with a free Books Health Check.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -283,11 +283,28 @@
   .hc-row b{ font-family: var(--mono); font-weight: 500; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
   .hc-row b.bad{ color: var(--brick); } .hc-row b.warn{ color: var(--gold-dark); }
 
+  /* ---------- WHO WE HELP ---------- */
+  .who-grid{ display: grid; gap: 36px; grid-template-columns: 1fr; align-items: start; }
+  .who-grid > *{ min-width: 0; }
+  @media(min-width: 900px){ .who-grid{ grid-template-columns: 1fr 1fr; gap: 56px; } }
+  .who-col h3{ font-family: var(--sans); font-size: 1rem; font-weight: 600; margin-bottom: 12px; }
+  .who-list{ list-style: none; border-top: 1px solid var(--line); }
+  .who-list li{ display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); font-size: 0.96rem; }
+  .who-list li::before{ content: "✓"; color: var(--emerald); font-weight: 700; }
+  .who-tiles{ list-style: none; display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media(min-width: 560px){ .who-tiles{ grid-template-columns: 1fr 1fr; } }
+  .who-tiles li{ background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+  .who-tiles strong{ display: block; font-size: 0.98rem; color: var(--ink); margin-bottom: 4px; }
+  .who-tiles span{ display: block; font-size: 0.86rem; color: var(--ink-soft); }
+  .who-note{ margin-top: 28px; font-size: 0.95rem; color: var(--ink-soft); }
+  .who-note a{ color: var(--emerald); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .who-note a:hover{ text-decoration: underline; }
+
   /* ---------- SERVICES ---------- */
   .svc-head{ max-width: 680px; margin-bottom: 40px; }
   .svc-head p{ color: var(--ink-soft); font-size: 1.04rem; margin-top: 14px; }
   .svc-grid{ display: grid; gap: 20px; grid-template-columns: 1fr; align-items: stretch; }
-  @media(min-width: 980px){ .svc-grid{ grid-template-columns: 1.12fr 1fr 1fr; gap: 22px; } }
+  @media(min-width: 980px){ .svc-grid{ grid-template-columns: 1fr 1fr 1fr; gap: 22px; } }
   .svc-card{ display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 26px 24px 24px; min-width: 0; scroll-margin-top: 90px; }
   .svc-card.is-core{ border: 2px solid var(--emerald); box-shadow: 0 20px 50px -24px rgba(22,36,31,0.28); }
   .svc-tag{ align-self: flex-start; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; padding: 3px 10px; border-radius: 20px; background: var(--paper-alt); color: var(--ink-soft); margin-bottom: 14px; }
@@ -619,7 +636,7 @@
     <div>
       <div class="eyebrow">Bookkeeping & Account Cleanup</div>
       <h1><span>Clean Books.</span> <span>Clear Numbers.</span> <span>Confident Decisions.</span></h1>
-      <p class="hero-sub">Reliable monthly bookkeeping for growing small businesses. We clean up your accounts, keep your books accurate, and deliver financial reports that help you understand where your business stands.</p>
+      <p class="hero-sub">Professional monthly bookkeeping for established and growing businesses, without hiring a full-time accounting team. We keep your books accurate, clean up what's behind, and deliver financial reports that show where your business stands.</p>
       <div class="hero-ctas">
         <a href="/health-check/" class="btn btn-primary">Check my books for free →</a>
         <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-ghost" target="_blank" rel="noopener">Book a free consultation</a>
@@ -697,6 +714,40 @@
     </div>
   </section>
 
+  <!-- WHO WE HELP -->
+  <section id="who-we-help" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Who we help</div>
+        <h2>Built for established and growing businesses.</h2>
+        <p>We work best with businesses that have outgrown do-it-yourself bookkeeping but don't need a full-time accounting team.</p>
+      </div>
+      <div class="who-grid">
+        <div class="who-col">
+          <h3>You're a strong fit if you have:</h3>
+          <ul class="who-list">
+            <li>Employees and payroll to run</li>
+            <li>Several bank and credit card accounts</li>
+            <li>Bills to pay and invoices to collect</li>
+            <li>More than one revenue stream or sales channel</li>
+            <li>Project-based or contract work</li>
+            <li>A CPA who needs clean books at year-end</li>
+          </ul>
+        </div>
+        <div class="who-col">
+          <h3>Industries we work with</h3>
+          <ul class="who-tiles">
+            <li><strong>Engineering &amp; professional services</strong><span>Firms with project billing, payroll, and multiple accounts</span></li>
+            <li><strong>Construction &amp; trades</strong><span>Contract work, subcontractor bills, and crews on payroll</span></li>
+            <li><strong>E-commerce &amp; retail</strong><span>Shopify, Stripe, PayPal, and Amazon payouts reconciled</span></li>
+            <li><strong>Local service businesses</strong><span>Auto, home services, and other owner-led businesses</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="who-note">Smaller or just getting started? You're welcome too. <a href="/health-check/">Check my books for free →</a></p>
+    </div>
+  </section>
+
   <!-- SERVICES -->
   <section id="services">
     <div class="wrap">
@@ -722,7 +773,7 @@
           <div class="svc-price">
             <span class="svc-price-label">Pricing</span>
             <p>Monthly fee based on your transaction volume, accounts, and sales platforms.</p>
-            <a href="#calculator" class="btn btn-primary">Estimate my monthly cost →</a>
+            <a href="#calculator" class="btn btn-primary">Find your fit →</a>
           </div>
         </article>
         <article class="svc-card" id="cleanup" aria-labelledby="svc-cleanup">
@@ -743,7 +794,7 @@
             <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-ghost" target="_blank" rel="noopener">Get a cleanup quote →</a>
           </div>
         </article>
-        <article class="svc-card" id="advanced" aria-labelledby="svc-advanced">
+        <article class="svc-card is-core" id="advanced" aria-labelledby="svc-advanced">
           <span class="svc-tag">Custom solution</span>
           <h3 id="svc-advanced">Advanced Bookkeeping Support</h3>
           <p class="svc-value">Bookkeeping that adapts to more complex operations and reporting needs.</p>
@@ -758,11 +809,83 @@
           <div class="svc-price">
             <span class="svc-price-label">Pricing</span>
             <p>Custom monthly or project pricing, based on scope.</p>
-            <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-ghost" target="_blank" rel="noopener">Book a free consultation</a>
+            <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" target="_blank" rel="noopener">Book a free consultation</a>
           </div>
         </article>
       </div>
       <p class="svc-bridge"><strong>Already organized?</strong> Start with monthly bookkeeping right away. A cleanup is only needed if your books are behind. <strong>Not sure what you need?</strong> <a href="/health-check/">Check my books for free →</a></p>
+    </div>
+  </section>
+
+  <!-- COST CALCULATOR -->
+  <section id="calculator">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Find your fit</div>
+        <h2>Find the right level of support</h2>
+        <p>Answer a few quick questions to see which service fits your business. Straightforward books get an estimated monthly range right away; more complex operations get a personalized proposal.</p>
+      </div>
+
+      <div class="calc-card">
+        <div class="calc-grid">
+          <form id="calcForm" onsubmit="return false" aria-label="Bookkeeping fit questions">
+            <fieldset class="calc-q">
+              <legend>1. Monthly transactions</legend>
+              <div class="calc-slider-wrap">
+                <input type="range" min="20" max="1000" step="10" value="150" class="calc-slider" id="txnSlider" aria-describedby="txnDisplay">
+                <span class="calc-slider-val" id="txnDisplay">Move me</span>
+              </div>
+            </fieldset>
+            <fieldset class="calc-q">
+              <legend>2. Bank and credit card accounts</legend>
+              <label class="calc-opt"><input type="radio" name="accounts" value="1-2"><span>1–2</span></label>
+              <label class="calc-opt"><input type="radio" name="accounts" value="3-5"><span>3–5</span></label>
+              <label class="calc-opt"><input type="radio" name="accounts" value="6+"><span>6+</span></label>
+            </fieldset>
+            <fieldset class="calc-q">
+              <legend>3. Employees on payroll</legend>
+              <label class="calc-opt"><input type="radio" name="payroll" value="none"><span>None</span></label>
+              <label class="calc-opt"><input type="radio" name="payroll" value="1-10"><span>1–10</span></label>
+              <label class="calc-opt"><input type="radio" name="payroll" value="11-25"><span>11–25</span></label>
+              <label class="calc-opt"><input type="radio" name="payroll" value="26+"><span>26+</span></label>
+            </fieldset>
+            <fieldset class="calc-q">
+              <legend>4. Also need <small>(choose any)</small></legend>
+              <label class="calc-opt"><input type="checkbox" name="needs" value="apar"><span>Bill pay &amp; invoicing (AP/AR)</span></label>
+              <label class="calc-opt"><input type="checkbox" name="needs" value="platforms"><span>Sales platforms (Shopify, Stripe…)</span></label>
+              <label class="calc-opt"><input type="checkbox" name="needs" value="entities"><span>More than one business entity</span></label>
+              <label class="calc-opt"><input type="checkbox" name="needs" value="projects"><span>Tracking income &amp; costs by project</span></label>
+              <label class="calc-opt"><input type="checkbox" name="needs" value="reports"><span>Custom reports</span></label>
+            </fieldset>
+            <fieldset class="calc-q">
+              <legend>5. Where your books stand</legend>
+              <label class="calc-opt"><input type="radio" name="books" value="current"><span>Up to date</span></label>
+              <label class="calc-opt"><input type="radio" name="books" value="few"><span>A few months behind</span></label>
+              <label class="calc-opt"><input type="radio" name="books" value="6plus"><span>6+ months behind</span></label>
+              <label class="calc-opt"><input type="radio" name="books" value="unsure"><span>Not sure</span></label>
+            </fieldset>
+            <fieldset class="calc-q">
+              <legend>6. Annual revenue <small>(optional)</small></legend>
+              <label class="calc-opt"><input type="radio" name="revenue" value="u250"><span>Under $250K</span></label>
+              <label class="calc-opt"><input type="radio" name="revenue" value="250-1m"><span>$250K–$1M</span></label>
+              <label class="calc-opt"><input type="radio" name="revenue" value="1-5m"><span>$1M–$5M</span></label>
+              <label class="calc-opt"><input type="radio" name="revenue" value="5m+"><span>$5M+</span></label>
+              <label class="calc-opt"><input type="radio" name="revenue" value="skip"><span>Prefer not to say</span></label>
+            </fieldset>
+          </form>
+
+          <div class="calc-result" id="calcResult" aria-live="polite">
+            <div class="calc-result-label" id="calcLabel">Your best fit</div>
+            <div class="calc-result-value is-text" id="calcTotal">Answer questions 1–3</div>
+            <div class="calc-result-sub" id="calcSub">Move the transaction slider, then choose your accounts and payroll to see your result.</div>
+            <ul class="calc-why" id="calcWhy" hidden></ul>
+            <div class="calc-extra" id="calcCleanup" hidden></div>
+            <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" id="calcCta" target="_blank" rel="noopener">Book a free consultation</a>
+            <a href="#monthly-bookkeeping" class="calc-more" id="calcMore" hidden>See what's included →</a>
+            <div class="calc-note" id="calcNote">You can book a free consultation at any time. No questions required.</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -903,78 +1026,6 @@
         <a href="https://www.chameleonwhiteboard.com/" target="_blank" rel="noopener" class="client-logo-link">
           <img src="client-chameleon.png" alt="Chameleon Whiteboard">
         </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- COST CALCULATOR -->
-  <section id="calculator">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">Estimate Your Cost</div>
-        <h2>See what monthly bookkeeping would actually cost</h2>
-        <p>Answer a few quick questions to see which service fits your business. Straightforward books get an estimated monthly range right away; more complex operations get a personalized proposal.</p>
-      </div>
-
-      <div class="calc-card">
-        <div class="calc-grid">
-          <form id="calcForm" onsubmit="return false" aria-label="Bookkeeping fit questions">
-            <fieldset class="calc-q">
-              <legend>1. Monthly transactions</legend>
-              <div class="calc-slider-wrap">
-                <input type="range" min="20" max="1000" step="10" value="150" class="calc-slider" id="txnSlider" aria-describedby="txnDisplay">
-                <span class="calc-slider-val" id="txnDisplay">Move me</span>
-              </div>
-            </fieldset>
-            <fieldset class="calc-q">
-              <legend>2. Bank and credit card accounts</legend>
-              <label class="calc-opt"><input type="radio" name="accounts" value="1-2"><span>1–2</span></label>
-              <label class="calc-opt"><input type="radio" name="accounts" value="3-5"><span>3–5</span></label>
-              <label class="calc-opt"><input type="radio" name="accounts" value="6+"><span>6+</span></label>
-            </fieldset>
-            <fieldset class="calc-q">
-              <legend>3. Employees on payroll</legend>
-              <label class="calc-opt"><input type="radio" name="payroll" value="none"><span>None</span></label>
-              <label class="calc-opt"><input type="radio" name="payroll" value="1-10"><span>1–10</span></label>
-              <label class="calc-opt"><input type="radio" name="payroll" value="11-25"><span>11–25</span></label>
-              <label class="calc-opt"><input type="radio" name="payroll" value="26+"><span>26+</span></label>
-            </fieldset>
-            <fieldset class="calc-q">
-              <legend>4. Also need <small>(choose any)</small></legend>
-              <label class="calc-opt"><input type="checkbox" name="needs" value="apar"><span>Bill pay &amp; invoicing (AP/AR)</span></label>
-              <label class="calc-opt"><input type="checkbox" name="needs" value="platforms"><span>Sales platforms (Shopify, Stripe…)</span></label>
-              <label class="calc-opt"><input type="checkbox" name="needs" value="entities"><span>More than one business entity</span></label>
-              <label class="calc-opt"><input type="checkbox" name="needs" value="projects"><span>Tracking income &amp; costs by project</span></label>
-              <label class="calc-opt"><input type="checkbox" name="needs" value="reports"><span>Custom reports</span></label>
-            </fieldset>
-            <fieldset class="calc-q">
-              <legend>5. Where your books stand</legend>
-              <label class="calc-opt"><input type="radio" name="books" value="current"><span>Up to date</span></label>
-              <label class="calc-opt"><input type="radio" name="books" value="few"><span>A few months behind</span></label>
-              <label class="calc-opt"><input type="radio" name="books" value="6plus"><span>6+ months behind</span></label>
-              <label class="calc-opt"><input type="radio" name="books" value="unsure"><span>Not sure</span></label>
-            </fieldset>
-            <fieldset class="calc-q">
-              <legend>6. Annual revenue <small>(optional)</small></legend>
-              <label class="calc-opt"><input type="radio" name="revenue" value="u250"><span>Under $250K</span></label>
-              <label class="calc-opt"><input type="radio" name="revenue" value="250-1m"><span>$250K–$1M</span></label>
-              <label class="calc-opt"><input type="radio" name="revenue" value="1-5m"><span>$1M–$5M</span></label>
-              <label class="calc-opt"><input type="radio" name="revenue" value="5m+"><span>$5M+</span></label>
-              <label class="calc-opt"><input type="radio" name="revenue" value="skip"><span>Prefer not to say</span></label>
-            </fieldset>
-          </form>
-
-          <div class="calc-result" id="calcResult" aria-live="polite">
-            <div class="calc-result-label" id="calcLabel">Your best fit</div>
-            <div class="calc-result-value is-text" id="calcTotal">Answer questions 1–3</div>
-            <div class="calc-result-sub" id="calcSub">Move the transaction slider, then choose your accounts and payroll to see your result.</div>
-            <ul class="calc-why" id="calcWhy" hidden></ul>
-            <div class="calc-extra" id="calcCleanup" hidden></div>
-            <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-primary" id="calcCta" target="_blank" rel="noopener">Book a free consultation</a>
-            <a href="#monthly-bookkeeping" class="calc-more" id="calcMore" hidden>See what's included →</a>
-            <div class="calc-note" id="calcNote">You can book a free consultation at any time. No questions required.</div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
