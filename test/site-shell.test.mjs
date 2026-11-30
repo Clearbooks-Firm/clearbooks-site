@@ -10,6 +10,10 @@ const PAGES = [
   'services/cleanup-catch-up/index.html',
   'services/advanced-bookkeeping/index.html',
   'who-we-help/index.html',
+  'industries/engineering/index.html',
+  'industries/construction/index.html',
+  'industries/professional-services/index.html',
+  'industries/ecommerce/index.html',
   'pricing/index.html',
   'about/index.html',
 ];
