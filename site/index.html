@@ -283,33 +283,32 @@
   .hc-row b{ font-family: var(--mono); font-weight: 500; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
   .hc-row b.bad{ color: var(--brick); } .hc-row b.warn{ color: var(--gold-dark); }
 
-  /* ---------- MONTHLY BOOKKEEPING ---------- */
-  .mb-grid{ display: grid; gap: 40px; grid-template-columns: 1fr; align-items: start; }
-  .mb-grid > *{ min-width: 0; }
-  @media(min-width: 900px){ .mb-grid{ grid-template-columns: 1.1fr 0.9fr; gap: 64px; } }
-  .mb-lede{ color: var(--ink-soft); font-size: 1.04rem; max-width: 52ch; margin: 16px 0 24px; }
-  .mb-outcomes{ list-style: none; display: grid; gap: 10px 24px; grid-template-columns: 1fr; margin-bottom: 30px; }
-  @media(min-width: 560px){ .mb-outcomes{ grid-template-columns: 1fr 1fr; } }
-  .mb-outcomes li{ position: relative; padding-left: 18px; font-size: 0.95rem; color: var(--ink); line-height: 1.45; }
-  .mb-outcomes li::before{ content: ""; position: absolute; left: 0; top: 0.5em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
-  .mb-ctas{ display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .mb-note{ font-family: var(--mono); font-size: 0.76rem; color: var(--ink-soft); margin-top: 16px; max-width: 52ch; }
-  .mb-card{ background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 24px 26px 12px; box-shadow: 0 20px 50px -24px rgba(22,36,31,0.22); max-width: 440px; width: 100%; margin: 0 auto; }
-  .mb-card-head{ display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed var(--line); padding-bottom: 12px; margin-bottom: 4px; }
-  .mb-card-head span:first-child{ font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
-  .mb-pill{ font-family: var(--mono); font-size: 0.72rem; font-weight: 500; padding: 3px 9px; border-radius: 20px; background: var(--emerald-soft); color: var(--emerald); }
-  .mb-includes{ list-style: none; }
-  .mb-includes li{ display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line-soft); font-size: 0.94rem; color: var(--ink); }
-  .mb-includes li:last-child{ border-bottom: none; }
-  .mb-includes li::before{ content: "✓"; color: var(--emerald); font-weight: 600; }
-  .mb-bridge{ margin-top: 44px; padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-alt); font-size: 0.96rem; color: var(--ink-soft); }
-  .mb-bridge strong{ color: var(--ink); font-weight: 600; }
-  .mb-bridge a{ color: var(--emerald); font-weight: 600; text-decoration: none; white-space: nowrap; }
-  .mb-bridge a:hover{ text-decoration: underline; }
-  @media(max-width: 520px){
-    .mb-ctas .btn{ width: 100%; justify-content: center; text-align: center; }
-    .mb-card{ padding: 20px 18px 8px; }
-  }
+  /* ---------- SERVICES ---------- */
+  .svc-head{ max-width: 680px; margin-bottom: 40px; }
+  .svc-head p{ color: var(--ink-soft); font-size: 1.04rem; margin-top: 14px; }
+  .svc-grid{ display: grid; gap: 20px; grid-template-columns: 1fr; align-items: stretch; }
+  @media(min-width: 980px){ .svc-grid{ grid-template-columns: 1.12fr 1fr 1fr; gap: 22px; } }
+  .svc-card{ display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 26px 24px 24px; min-width: 0; scroll-margin-top: 90px; }
+  .svc-card.is-core{ border: 2px solid var(--emerald); box-shadow: 0 20px 50px -24px rgba(22,36,31,0.28); }
+  .svc-tag{ align-self: flex-start; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; padding: 3px 10px; border-radius: 20px; background: var(--paper-alt); color: var(--ink-soft); margin-bottom: 14px; }
+  .svc-card.is-core .svc-tag{ background: var(--emerald-soft); color: var(--emerald); }
+  .svc-card h3{ font-size: 1.4rem; margin-bottom: 8px; }
+  .svc-value{ color: var(--ink); font-size: 0.98rem; margin-bottom: 12px; }
+  .svc-for{ color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 16px; }
+  .svc-for strong{ color: var(--ink); font-weight: 600; }
+  .svc-list{ list-style: none; border-top: 1px dashed var(--line); padding-top: 6px; margin-bottom: 18px; }
+  .svc-list li{ display: grid; grid-template-columns: 20px 1fr; gap: 8px; padding: 7px 0; font-size: 0.92rem; color: var(--ink); }
+  .svc-list li::before{ content: "✓"; color: var(--emerald); font-weight: 600; }
+  .svc-price{ margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line-soft); }
+  .svc-price-label{ font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+  .svc-price p{ font-size: 0.92rem; color: var(--ink); margin: 4px 0 16px; }
+  .svc-note{ font-size: 0.86rem; color: var(--ink-soft); margin: -6px 0 16px; }
+  .svc-card .btn{ width: 100%; justify-content: center; text-align: center; }
+  .svc-bridge{ margin-top: 28px; padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-alt); font-size: 0.96rem; color: var(--ink-soft); }
+  .svc-bridge strong{ color: var(--ink); font-weight: 600; }
+  .svc-bridge a{ color: var(--emerald); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .svc-bridge a:hover{ text-decoration: underline; }
+  @media(max-width: 520px){ .svc-card{ padding: 22px 18px 20px; } }
 
   /* ---------- SECTION BASICS ---------- */
   section{ padding: 76px 0; }
@@ -699,42 +698,72 @@
     </div>
   </section>
 
-  <!-- MONTHLY BOOKKEEPING -->
-  <section id="monthly-bookkeeping">
+  <!-- SERVICES -->
+  <section id="services">
     <div class="wrap">
-      <div class="mb-grid">
-        <div>
-          <div class="eyebrow">Monthly Bookkeeping</div>
-          <h2>Your books, handled. Your business, moving forward.</h2>
-          <p class="mb-lede">Focus on running your business while we keep your financial records organized, accurate, and up to date every month, so you have the clarity to make informed decisions all year.</p>
-          <ul class="mb-outcomes" aria-label="What you get">
-            <li>Know where your business stands, every month</li>
-            <li>Spend less time on transactions and spreadsheets</li>
-            <li>Make decisions on numbers you can trust</li>
-            <li>Stay organized throughout the year</li>
-            <li>Go into tax season prepared, not scrambling</li>
-            <li>Professional support as your business grows</li>
-          </ul>
-          <div class="mb-ctas">
-            <a href="#calculator" class="btn btn-primary">Estimate my monthly cost →</a>
-            <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-ghost" target="_blank" rel="noopener">Book a free consultation</a>
-          </div>
-          <p class="mb-note">Personalized pricing based on your transaction volume, accounts, and sales platforms.</p>
-        </div>
-        <div class="mb-card">
-          <div class="mb-card-head"><span>Included every month</span><span class="mb-pill">Monthly</span></div>
-          <ul class="mb-includes">
+      <div class="svc-head">
+        <div class="eyebrow">Our bookkeeping solutions</div>
+        <h2>The right bookkeeping support for your business.</h2>
+        <p>Whether you need reliable monthly support, help catching up on your records, or a custom solution for more complex operations, we'll match the service to your business.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc-card is-core" id="monthly-bookkeeping" aria-labelledby="svc-monthly">
+          <span class="svc-tag">Core service · Ongoing</span>
+          <h3 id="svc-monthly">Monthly Bookkeeping</h3>
+          <p class="svc-value">Accurate, up-to-date books every month, so you always know where your business stands.</p>
+          <p class="svc-for"><strong>For</strong> growing businesses that want to hand off their bookkeeping.</p>
+          <ul class="svc-list">
             <li>Transaction categorization and review</li>
             <li>Bank and credit card reconciliations</li>
-            <li>Monthly profit and loss report</li>
-            <li>Balance sheet report</li>
+            <li>Monthly profit and loss and balance sheet reports</li>
             <li>Organized, up-to-date financial records</li>
             <li>Ongoing support from a bookkeeper who knows your business</li>
             <li>Year-end coordination with your CPA or tax professional</li>
           </ul>
-        </div>
+          <div class="svc-price">
+            <span class="svc-price-label">Pricing</span>
+            <p>Monthly fee based on your transaction volume, accounts, and sales platforms.</p>
+            <a href="#calculator" class="btn btn-primary">Estimate my monthly cost →</a>
+          </div>
+        </article>
+        <article class="svc-card" id="cleanup" aria-labelledby="svc-cleanup">
+          <span class="svc-tag">One-time project</span>
+          <h3 id="svc-cleanup">Cleanup &amp; Catch-Up</h3>
+          <p class="svc-value">Bring overdue or inaccurate books up to date and build a reliable foundation.</p>
+          <p class="svc-for"><strong>For</strong> businesses that are months or years behind, heading into tax season, or have records that don't add up.</p>
+          <ul class="svc-list">
+            <li>Historical transaction review and catch-up</li>
+            <li>Outstanding bank and credit card reconciliations</li>
+            <li>Uncategorized and duplicate transactions corrected</li>
+            <li>Updated financial statements you can trust</li>
+          </ul>
+          <div class="svc-price">
+            <span class="svc-price-label">Pricing</span>
+            <p>Custom project quote, based on how far behind you are, how many accounts you have, and transaction volume.</p>
+            <p class="svc-note">Once you're current, you can continue with monthly bookkeeping.</p>
+            <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-ghost" target="_blank" rel="noopener">Get a cleanup quote →</a>
+          </div>
+        </article>
+        <article class="svc-card" id="advanced" aria-labelledby="svc-advanced">
+          <span class="svc-tag">Custom solution</span>
+          <h3 id="svc-advanced">Advanced Bookkeeping Support</h3>
+          <p class="svc-value">Bookkeeping that adapts to more complex operations and reporting needs.</p>
+          <p class="svc-for"><strong>For</strong> established businesses with employees, multiple accounts, or several sales platforms.</p>
+          <ul class="svc-list">
+            <li>Payroll processing for your employees</li>
+            <li>Accounts payable and receivable management</li>
+            <li>Reconciliation across multiple bank and credit card accounts</li>
+            <li>Shopify, Stripe, PayPal, and Amazon payout reconciliation</li>
+            <li>Books prepared for your tax preparer at year-end</li>
+          </ul>
+          <div class="svc-price">
+            <span class="svc-price-label">Pricing</span>
+            <p>Custom monthly or project pricing, based on scope.</p>
+            <a href="https://koalendar.com/e/meet-with-cristina-duran" class="btn btn-ghost" target="_blank" rel="noopener">Book a free consultation</a>
+          </div>
+        </article>
       </div>
-      <p class="mb-bridge"><strong>Already organized?</strong> Start monthly bookkeeping right away. <strong>Books behind or messy?</strong> We can bring them current first with a separate cleanup. <a href="#fixes">See cleanup &amp; catch-up →</a></p>
+      <p class="svc-bridge"><strong>Already organized?</strong> Start with monthly bookkeeping right away. A cleanup is only needed if your books are behind. <strong>Not sure what you need?</strong> <a href="/health-check/">Check my books for free →</a></p>
     </div>
   </section>
 
@@ -1008,7 +1037,8 @@
         <h2>Services</h2>
         <ul>
           <li><a href="#monthly-bookkeeping">Monthly bookkeeping</a></li>
-          <li><a href="#fixes">Cleanup &amp; catch-up</a></li>
+          <li><a href="#cleanup">Cleanup &amp; catch-up</a></li>
+          <li><a href="#advanced">Advanced support</a></li>
           <li><a href="#calculator">Pricing calculator</a></li>
         </ul>
       </div>
