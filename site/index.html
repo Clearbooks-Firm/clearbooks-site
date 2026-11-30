@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ClearBooks Firm — Bookkeeping & Account Cleanup That Actually Reconciles</title>
+<title>Monthly Bookkeeping & Cleanup for Small Businesses | ClearBooks Firm</title>
 <meta name="description" content="Monthly bookkeeping and account cleanup for growing small businesses. Accurate books, reconciled accounts, and clear financial reports. Start with a free Books Health Check.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -539,7 +539,7 @@
   }
 
   /* ---------- FOOTER ---------- */
-  footer{ padding: 56px 0 28px; border-top: 1px solid var(--line); }
+  footer{ padding: 56px 0 104px; border-top: 1px solid var(--line); } /* bottom space keeps the last row clear of the floating consultation widget */
   .footer-grid{ display: grid; gap: 32px 28px; grid-template-columns: 1fr 1fr; }
   @media(min-width: 900px){ .footer-grid{ grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px; } }
   .footer-brand{ grid-column: 1 / -1; }
@@ -577,15 +577,8 @@
     * { animation: none !important; transition: none !important; }
   }
 </style>
-<!-- Meta Pixel: page views, plus one "Lead" signal when a Health Check is finished. Automatic button and form tracking is turned off, and no form answers, scores or financial data are sent. -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('set','autoConfig',false,'1336311145128041');
-fbq('init','1336311145128041');
-fbq('track','PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1336311145128041&ev=PageView&noscript=1"></noscript>
-<!-- End Meta Pixel -->
+<!-- Meta Pixel loads only after the visitor allows it in the cookie banner (see /consent.js). -->
+<script src="/consent.js" defer></script>
 </head>
 <body>
 
@@ -1008,7 +1001,8 @@ fbq('track','PageView');
         <img src="logo.png" alt="ClearBooks Firm">
         <p class="footer-tagline">Clean Books. Clear Numbers. Confident Decisions.</p>
         <p class="footer-desc">Professional bookkeeping and cleanup services for growing businesses. Accurate books, clear financial reporting, and personalized support.</p>
-        <p class="footer-meta">Based in Port Charlotte, Florida · English &amp; Español</p>
+        <p class="footer-meta">Based in Port Charlotte, Florida · Serving clients in Florida and beyond</p>
+        <p class="footer-meta">English &amp; Español</p>
       </div>
       <div class="footer-col">
         <h2>Services</h2>
@@ -1031,6 +1025,7 @@ fbq('track','PageView');
         <h2>Contact</h2>
         <ul>
           <li><a href="https://koalendar.com/e/meet-with-cristina-duran" class="footer-book" target="_blank" rel="noopener">Book a free consultation</a></li>
+          <li><a href="tel:+19415649068">(941) 564-9068</a></li>
           <li><a href="mailto:alex@clearbooksfirm.com">alex@clearbooksfirm.com</a></li>
         </ul>
         <ul class="footer-social" aria-label="ClearBooks Firm on social media">
@@ -1043,7 +1038,7 @@ fbq('track','PageView');
     </div>
     <div class="footer-bottom">
       <span>© <span class="js-year">2026</span> ClearBooks Firm LLC</span>
-      <span class="footer-legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a></span>
+      <span class="footer-legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><button type="button" data-cookie-settings>Cookie settings</button></span>
       <span class="footer-tm">QuickBooks is a registered trademark of Intuit Inc. ClearBooks Firm LLC is an independent firm and is not owned or operated by Intuit.</span>
     </div>
   </div>
