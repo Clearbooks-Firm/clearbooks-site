@@ -4,6 +4,13 @@
   // Copyright year
   document.querySelectorAll('.js-year').forEach(function(e){ e.textContent = new Date().getFullYear(); });
 
+  // Contact form thank-you after a Netlify POST redirect
+  (function(){
+    var box = document.getElementById('contact-success');
+    if (!box) return;
+    if (new URLSearchParams(location.search).get('sent') === '1') box.hidden = false;
+  })();
+
   // Old homepage links (/#calculator, /#about, ...) now live on their own pages
   var p = location.pathname;
   if ((p === '/' || p === '/index.html') && location.hash){

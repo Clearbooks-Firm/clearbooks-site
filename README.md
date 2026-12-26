@@ -15,6 +15,8 @@
 | Who We Help | `site/who-we-help/index.html` |
 | Pricing (fit calculator) | `site/pricing/index.html` |
 | About | `site/about/index.html` |
+| Contact | `site/contact/index.html` |
+| For CPAs & Tax Advisors | `site/for-cpas/index.html` |
 
 These pages share `site/assets/site.css` and `site/assets/site.js`. Each one carries its own copy of the
 header (`<nav>`) and `<footer>`: when you change one, make the same change on every page.

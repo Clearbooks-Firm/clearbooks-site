@@ -16,6 +16,8 @@ const PAGES = [
   'industries/ecommerce/index.html',
   'pricing/index.html',
   'about/index.html',
+  'contact/index.html',
+  'for-cpas/index.html',
 ];
 const read = (p) => readFileSync(new URL(`../site/${p}`, import.meta.url), 'utf8');
 const nav = (html) => html.match(/<nav>[\s\S]*?\n<\/nav>/)?.[0];
