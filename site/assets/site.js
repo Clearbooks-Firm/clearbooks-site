@@ -21,16 +21,15 @@
     if (moved[location.hash]) location.replace(moved[location.hash]);
   }
 
-  // Services dropdown (desktop)
-  var dd = document.querySelector('.nav-dd');
-  if (dd){
+  // Header dropdowns (desktop)
+  document.querySelectorAll('.nav-dd').forEach(function(dd){
     var ddBtn = dd.querySelector('.nav-dd-btn'), ddMenu = dd.querySelector('.nav-dd-menu');
     function setDd(open){ ddMenu.hidden = !open; ddBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
     ddBtn.addEventListener('click', function(e){ e.stopPropagation(); setDd(ddMenu.hidden); });
     document.addEventListener('click', function(e){ if (!dd.contains(e.target)) setDd(false); });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !ddMenu.hidden){ setDd(false); ddBtn.focus(); } });
     dd.addEventListener('focusout', function(e){ if (!dd.contains(e.relatedTarget)) setDd(false); });
-  }
+  });
 })();
 
   // Phone menu: open, close, and close again after a link is tapped
@@ -83,6 +82,26 @@
     setInterval(toggle, 3200);
   })();
 
+  // Contact form (Netlify Forms). Sends in place, and says so plainly if the message did not go through.
+  (function(){
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+    if (new URLSearchParams(location.search).get('topic') === 'cpa') form.querySelector('[data-topic="cpa"]').selected = true;
+    var status = document.getElementById('contact-status'), btn = form.querySelector('button[type="submit"]');
+    function say(msg, bad){ status.textContent = msg; status.classList.toggle('is-bad', !!bad); status.hidden = false; }
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      btn.disabled = true;
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
+        .then(function(r){
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          form.reset();
+          say("Thank you. Your message was sent, and we'll reply by email.");
+        })
+        .catch(function(){ say("Your message didn't go through. Please try again, or call (941) 564-9068 or email alex@clearbooksfirm.com.", true); })
+        .then(function(){ btn.disabled = false; });
+    });
+  })();
   // Bookkeeping fit calculator.
   // Straightforward books: estimated monthly range from the unchanged pricing formula
   // (low end = formula; high end = formula with the top of the account range, plus about 25%, rounded up to $50).
@@ -154,7 +173,7 @@
 
       if (reasons.length){
         if (n.indexOf('reports') > -1) reasons.push('Custom reports');
-        el.label.textContent = 'Advanced Bookkeeping Support';
+        el.label.textContent = 'Advanced Bookkeeping & Partial CFO';
         el.total.className = 'calc-result-value is-text';
         el.total.textContent = 'Personalized proposal';
         el.sub.textContent = 'Priced by proposal, based on the scope of your business.';
