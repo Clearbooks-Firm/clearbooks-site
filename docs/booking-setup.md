@@ -57,8 +57,13 @@ Optional, only to change the defaults:
 3. Book a time with a personal email address. **This is a real booking.** Check that:
    - the visitor, Cristina, and Alex each get the invitation, and the Meet link opens
    - the time is no longer offered when you reload `/book/`
-   - `consultation-booking` appears under **Forms** in Netlify
 4. Delete the test event from Cristina's calendar.
+
+## 5. After merging
+
+Book one more test on clearbooksfirm.com, then open **Forms** in Netlify and check that `consultation-booking`
+has the entry. This can't be tested on the preview: the preview needs a Netlify login, which blocks the saved
+copy. The booking itself works either way. Delete the test event afterwards.
 
 ## Good to know
 
