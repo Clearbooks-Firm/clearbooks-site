@@ -229,7 +229,7 @@
       <div class="lang" role="group" aria-label="Language">
         <button type="button" id="lang-en">EN</button><button type="button" id="lang-es">ES</button>
       </div>
-      <a class="btn btn-primary btn-small" id="nav-book" target="_blank" rel="noopener"><span class="nb-long" data-i="navBook"></span><span class="nb-short" data-i="navBookS"></span></a>
+      <a class="btn btn-primary btn-small" id="nav-book" href="/book/" target="_blank" rel="noopener"><span class="nb-long" data-i="navBook"></span><span class="nb-short" data-i="navBookS"></span></a>
     </div>
   </div>
 </nav>
@@ -325,7 +325,9 @@
 <script>document.querySelectorAll('.js-year').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
 
 <script>
-var BOOK='https://koalendar.com/e/meet-with-cristina-duran';
+/* Opens in a new tab so the visitor keeps their results */
+function bookUrl(){return lang==='es'?'/book/?lang=es':'/book/'}
+var BOOK_PRINT='clearbooksfirm.com/book';
 
 var T={
 en:{navBook:"Free consultation",navBookS:"Consultation",eyebrow:"Free Books Health Check",h1:"How clean are your books?",
@@ -490,7 +492,7 @@ function mlabel(ym){var p=ym.split('-');return new Date(+p[0],p[1]-1,1).toLocale
 /* Same cutoffs as recFor(): under 60 = needs cleanup, 60-84 = needs attention, 85+ = good shape */
 function gradeOf(s){return s>=85?['good','gGood']:s>=60?['warn','gWarn']:['bad','gBad']}
 function ring(score,tone){var c=2*Math.PI*52;return '<div class="ring tone-'+tone+'"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="val" cx="60" cy="60" r="52" stroke-dasharray="'+(c*score/100).toFixed(1)+' '+c.toFixed(1)+'"/></svg><div class="num"><b>'+score+'</b><span class="small soft">'+esc(t('scoreOf'))+'</span></div></div>'}
-function ctaBlock(){return '<div class="cta"><h2>'+esc(t('ctaTitle'))+'</h2><p>'+esc(t('ctaBody'))+'</p><a class="btn btn-primary" href="'+BOOK+'" target="_blank" rel="noopener">'+esc(t('ctaBtn'))+'</a><span class="note">'+esc(t('ctaNote'))+'</span><span class="print-only">'+esc(BOOK)+'</span></div>'}
+function ctaBlock(){return '<div class="cta"><h2>'+esc(t('ctaTitle'))+'</h2><p>'+esc(t('ctaBody'))+'</p><a class="btn btn-primary" href="'+bookUrl()+'" target="_blank" rel="noopener">'+esc(t('ctaBtn'))+'</a><span class="note">'+esc(t('ctaNote'))+'</span><span class="print-only">'+esc(BOOK_PRINT)+'</span></div>'}
 
 var VIEWS=['v-home','v-upload','v-quiz','v-report'],STEP={'v-home':0,'v-upload':1,'v-quiz':1,'v-report':2};
 function show(v){view=v;VIEWS.forEach(function(id){$(id).hidden=id!==v});
@@ -500,7 +502,7 @@ function applyLang(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=t(e.dataset.i)});
   $('lang-en').setAttribute('aria-pressed',lang==='en');$('lang-es').setAttribute('aria-pressed',lang==='es');
-  $('nav-book').href=BOOK;
+  $('nav-book').href=bookUrl();
   if(view==='v-report')renderReport();
   if(view==='v-quiz')renderQ();
   showErr('up-err');
@@ -629,8 +631,8 @@ function recBlock(scn,cplxWhy,hoursBack){
   return h+'</div>'}
 function consultBlock(scn){
   return '<div class="card consult"><h2>'+esc(t('consH'))+'</h2><p class="soft">'+esc(t('consB1'))+'</p><p class="soft">'+esc(t('consB2'))+'</p><p class="cons-p">'+esc(t('consP_'+scn))+'</p>'+
-    '<div class="cons-cta"><a class="btn btn-primary" href="'+BOOK+'" target="_blank" rel="noopener">'+esc(t(scn==='C'?'quoteBtn':'consBtn'))+'</a><span class="note">'+esc(t('consLen'))+'</span></div>'+
-    '<p class="small soft">'+esc(t('consNote'))+'</p><span class="print-only">'+esc(BOOK)+'</span>'+
+    '<div class="cons-cta"><a class="btn btn-primary" href="'+bookUrl()+'" target="_blank" rel="noopener">'+esc(t(scn==='C'?'quoteBtn':'consBtn'))+'</a><span class="note">'+esc(t('consLen'))+'</span></div>'+
+    '<p class="small soft">'+esc(t('consNote'))+'</p><span class="print-only">'+esc(BOOK_PRINT)+'</span>'+
     '<div><h3 style="margin-bottom:10px">'+esc(t('nextTitle'))+'</h3><ol class="next3"><li><b>'+esc(t('n1h'))+'</b><span>'+esc(t('n1b'))+'</span></li><li><b>'+esc(t('n2h'))+'</b><span>'+esc(t('n2b'))+'</span></li><li><b>'+esc(t('n3h'))+'</b><span>'+esc(t('n3b'))+'</span></li></ol></div></div>'}
 function limitsBlock(kind){
   var items=kind==='quick'?['m_q']:['m_u','m_r','m_d','m_p','m_w','m_n'];
@@ -639,7 +641,7 @@ function limitsBlock(kind){
     '<details class="method"><summary>'+esc(t('methTitle'))+'</summary><ul>'+items.map(function(k){return '<li>'+esc(t(k))+'</li>'}).join('')+'</ul><p class="small soft">'+esc(t(data))+'</p></details></div>'}
 
 /* What an automated check can't see. Shown on every result, right before the consultation block. */
-function bridgeBlock(){return '<div class="card bridge"><span class="tag">'+esc(t('bridgeTag'))+'</span><p>'+esc(t('bridgeB'))+'</p><div><a class="btn btn-primary" href="'+BOOK+'" target="_blank" rel="noopener">'+esc(t('bridgeBtn'))+'</a></div></div>'}
+function bridgeBlock(){return '<div class="card bridge"><span class="tag">'+esc(t('bridgeTag'))+'</span><p>'+esc(t('bridgeB'))+'</p><div><a class="btn btn-primary" href="'+bookUrl()+'" target="_blank" rel="noopener">'+esc(t('bridgeBtn'))+'</a></div></div>'}
 
 /* Values are what ClearBooks receives; labels are translated. */
 var TYPES=[['','t0'],['Manufacturing','tMfg'],['Engineering','tEng'],['Construction / trades','t2'],['Wholesale / distribution','tDist'],['Retail / e-commerce','t4'],['Professional services','t5'],['Home services / landscaping','t1'],['Auto repair / service','t7'],['Restaurant / food','t3'],['Medical / dental practice','t8'],['Church / nonprofit','t9'],['Other','t6']];

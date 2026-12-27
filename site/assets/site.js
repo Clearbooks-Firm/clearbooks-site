@@ -120,7 +120,6 @@
       return base + extraAccounts + extraPlatforms;
     }
 
-    var BOOK = 'https://koalendar.com/e/meet-with-cristina-duran';
     var form = document.getElementById('calcForm');
     if (!form) return;
     var slider = document.getElementById('txnSlider');
@@ -211,14 +210,21 @@
     render();
   })();
 
-// Koalendar booking widget
-window.Koalendar = window.Koalendar || function(){(Koalendar.props = Koalendar.props || []).push(arguments)};
-Koalendar('widget', {
-    "url": "https://koalendar.com/e/meet-with-cristina-duran",
-    "text": "Free consultation",
-    "shape": "rounded-full",
-    "backgroundColor": "#2F5D50",
-    "textColor": "#F6FAF7",
-    "position": "bottom-right",
-    "icon": "calendar"
+// Floating "Free consultation" button on every page except the booking page itself
+(function(){
+  if (document.getElementById('booking')) return;
+  var a = document.createElement('a');
+  a.className = 'float-book'; a.href = '/book/';
+  a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Free consultation';
+  // Step aside while one of the page's own booking buttons is on screen, so the two never overlap
+  var own = document.querySelectorAll('main a[href="/book/"], .hero-ctas a');
+  if (own.length && 'IntersectionObserver' in window) a.classList.add('is-away');
+  document.body.appendChild(a);
+  if (!a.classList.contains('is-away')) return;
+  var onScreen = new Set();
+  var io = new IntersectionObserver(function(list){
+    list.forEach(function(e){ if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target); });
+    a.classList.toggle('is-away', onScreen.size > 0);
   });
+  own.forEach(function(l){ io.observe(l); });
+})();

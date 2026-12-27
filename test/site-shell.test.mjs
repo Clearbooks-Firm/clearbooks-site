@@ -2,7 +2,7 @@
 // These checks fail if a copy drifts or a page is missing the shared pieces.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 
 const PAGES = [
   'index.html',
@@ -18,6 +18,7 @@ const PAGES = [
   'industries/ecommerce/index.html',
   'for-cpas/index.html',
   'contact/index.html',
+  'book/index.html',
   'pricing/index.html',
   'about/index.html',
 ];
@@ -111,11 +112,29 @@ test('the sitemap lists every page', () => {
   assert.deepEqual(listed, [...PAGES, ...STANDALONE].sort());
 });
 
-test('Netlify can find both forms, with the fields each one sends', () => {
+test('Netlify can find every form, with the fields each one sends', () => {
   const hc = read('health-check/index.html');
   assert.match(hc, /<form name="health-check" method="POST" data-netlify="true"/);
   for (const f of ['name', 'email', 'phone', 'business', 'business_type', 'language', 'stage', 'score', 'grade', 'summary', 'cleanup_estimate_hours', 'page']) {
     assert.match(hc, new RegExp(`name="${f}"`), `health-check form: ${f}`);
   }
   assert.match(read('contact/index.html'), /name="contact" method="POST" data-netlify="true"/);
+  const bk = read('book/index.html'), fn = readFileSync(new URL('../netlify/functions/book.mjs', import.meta.url), 'utf8');
+  const form = bk.match(/<form name="consultation-booking" method="POST" data-netlify="true" hidden>[\s\S]*?<\/form>/)[0];
+  for (const [, f] of form.matchAll(/name="([a-z_]+)">/g)) assert.match(fn, new RegExp(`\\b${f}:`), `consultation-booking form: ${f}`);
+});
+
+test('the old scheduling service is gone from the whole repository', () => {
+  const old = new RegExp('koal' + 'endar|koa' + '-pop', 'i'), root = new URL('../', import.meta.url);
+  for (const f of readdirSync(root, { recursive: true })) {
+    if (/^(\.git|node_modules)(\/|$)/.test(f) || !/\.(html|css|m?js|md|toml|xml|txt)$/.test(f)) continue;
+    assert.doesNotMatch(readFileSync(new URL(f, root), 'utf8'), old, f);
+  }
+});
+
+test('the booking page has every English text in Spanish', () => {
+  const js = readFileSync(new URL('../site/assets/book.js', import.meta.url), 'utf8');
+  const T = Function(`return ${js.match(/var T = (\{[\s\S]*?\n  \});/)[1]}`)();
+  assert.deepEqual(Object.keys(T.en).sort(), Object.keys(T.es).sort());
+  for (const [, k] of read('book/index.html').matchAll(/data-t="([^"]+)"/g)) assert.ok(T.en[k], k);
 });

@@ -552,7 +552,7 @@
   }
 
   /* ---------- FOOTER ---------- */
-  footer{ padding: 56px 0 104px; border-top: 1px solid var(--line); } /* bottom space keeps the last row clear of the floating consultation widget */
+  footer{ padding: 56px 0 156px; border-top: 1px solid var(--line); } /* bottom space keeps the last row clear of the floating consultation button */
   .footer-grid{ display: grid; gap: 32px 28px; grid-template-columns: 1fr 1fr; }
   @media(min-width: 900px){ .footer-grid{ grid-template-columns: 1.5fr 1fr 1.25fr 1fr 1.15fr; gap: 32px; } }
   .footer-brand{ grid-column: 1 / -1; }
@@ -574,18 +574,14 @@
   .footer-tm{ flex-basis: 100%; font-size: 0.74rem; color: var(--ink-soft); }
   @media(max-width: 520px){ .footer-col a{ padding: 8px 0; } }
 
-  /* Koalendar floating widget spacing (confirmed via inspector: #koa-popover-widget-0) */
-  #koa-popover-widget-0,
-  [data-koa-embed] {
-    right: 20px !important;
-    left: auto !important;
-  }
-  @media (max-width: 480px) {
-    #koa-popover-widget-0,
-    [data-koa-embed] {
-      right: 16px !important;
-    }
-  }
+  /* Floating consultation button. Netlify's free-plan badge fills the bottom-right corner (64px tall), so it sits above that. */
+  .float-book{ position: fixed; right: 24px; bottom: 76px; z-index: 40; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; background: var(--emerald); color: #F6FAF7; font-weight: 600; text-decoration: none; box-shadow: 0 6px 18px rgba(22,36,31,0.25); }
+  .float-book{ transition: opacity .2s, visibility .2s; }
+  .float-book.is-away{ opacity: 0; visibility: hidden; }
+  .float-book:hover{ background: #26493F; }
+  .float-book svg{ width: 20px; height: 20px; }
+  @media(max-width: 520px){ .float-book{ right: 16px; padding: 12px 18px; font-size: 0.94rem; } }
+  @media print{ .float-book{ display: none; } }
   @media (prefers-reduced-motion: reduce){
     * { animation: none !important; transition: none !important; }
   }
@@ -703,3 +699,50 @@
   .c-legal{ margin-top: 12px; font-size: 0.86rem; color: var(--ink-soft); }
   .contact-card button[disabled]{ opacity: 0.6; }
   .nf{ padding-bottom: 90px; }
+
+  /* ---------- BOOKING PAGE ---------- */
+  #booking{ scroll-margin-top: 96px; }
+  .bk-card{ background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 28px; min-width: 0; }
+  @media(max-width: 520px){ .bk-card{ padding: 22px 18px; } }
+  .bk-card [hidden]{ display: none !important; }
+  .bk-card h2{ font-size: 1.5rem; margin-bottom: 18px; }
+  .bk-card h2:focus{ outline: none; }
+  .bk-top{ display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; border-bottom: 1px dashed var(--line); padding-bottom: 16px; margin-bottom: 24px; }
+  .bk-steps{ list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.86rem; color: var(--ink-soft); counter-reset: bk; }
+  .bk-steps li{ counter-increment: bk; }
+  .bk-steps li::before{ content: counter(bk); font-family: var(--mono); font-size: 0.74rem; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--line); border-radius: 50%; margin-right: 7px; }
+  .bk-steps [aria-current]{ color: var(--ink); font-weight: 600; }
+  .bk-steps [aria-current]::before{ background: var(--emerald); border-color: var(--emerald); color: #F6FAF7; }
+  .bk-lang{ display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .bk-lang button{ font: 600 0.8rem var(--sans); background: none; border: 0; padding: 8px 12px; color: var(--ink-soft); cursor: pointer; }
+  .bk-lang [aria-pressed="true"]{ background: var(--ink); color: var(--paper); }
+  .bk-lang button:focus-visible{ outline-offset: -3px; }
+  .bk-tz{ max-width: 380px; margin-bottom: 22px; }
+  .bk-label{ font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; }
+  .bk-days{ display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; margin-bottom: 24px; }
+  .bk-day, .bk-time{ font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+  .bk-day{ display: grid; justify-items: center; line-height: 1.25; padding: 9px 4px; }
+  .bk-dow, .bk-mon{ font-size: 0.76rem; color: var(--ink-soft); }
+  .bk-num{ font-family: var(--serif); font-weight: 600; font-size: 1.3rem; }
+  .bk-times{ display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+  .bk-time{ padding: 12px 6px; font-weight: 500; white-space: nowrap; }
+  .bk-day:hover, .bk-time:hover{ border-color: var(--emerald); }
+  .bk-day[aria-pressed="true"], .bk-time[aria-pressed="true"]{ background: var(--emerald); border-color: var(--emerald); color: #F6FAF7; }
+  .bk-day[aria-pressed="true"] span{ color: inherit; }
+  .bk-chosen{ display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; background: var(--emerald-soft); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 22px; font-weight: 600; }
+  .bk-link{ font: 600 0.9rem var(--sans); background: none; border: 0; padding: 4px 0; color: var(--emerald); text-decoration: underline; cursor: pointer; }
+  .bk-form{ display: grid; gap: 18px; }
+  @media(min-width: 620px){ .bk-form{ grid-template-columns: 1fr 1fr; } .bk-form .c-wide{ grid-column: 1 / -1; } }
+  .bk-form [aria-invalid]{ border-color: var(--brick); }
+  .bk-form button[disabled]{ opacity: 0.6; }
+  .bk-err, .bk-msg{ color: var(--brick); font-weight: 600; }
+  .bk-err{ font-size: 0.86rem; }
+  .bk-msg{ background: var(--brick-soft); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 18px; }
+  .bk-hp{ position: absolute; left: -9999px; }
+  .bk-facts{ border-top: 1px solid var(--line-soft); margin: 18px 0 22px; }
+  .bk-facts > div{ display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+  .bk-facts dt{ color: var(--ink-soft); }
+  .bk-facts dd{ font-weight: 600; overflow-wrap: anywhere; }
+  .bk-facts dd small{ display: block; font-weight: 400; color: var(--ink-soft); }
+  .bk-actions{ display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .bk-mock{ background: #F5ECD9; border: 1px solid var(--gold); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 18px; font-weight: 600; }
