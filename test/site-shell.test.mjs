@@ -10,13 +10,19 @@ const PAGES = [
   'services/cleanup-catch-up/index.html',
   'services/advanced-bookkeeping/index.html',
   'who-we-help/index.html',
+  'industries/manufacturing/index.html',
   'industries/engineering/index.html',
   'industries/construction/index.html',
   'industries/professional-services/index.html',
+  'industries/retail-distribution/index.html',
   'industries/ecommerce/index.html',
+  'for-cpas/index.html',
+  'contact/index.html',
   'pricing/index.html',
   'about/index.html',
 ];
+const STANDALONE = ['health-check/index.html', 'privacy/index.html', 'terms/index.html'];
+const decode = (t) => t.replace(/&amp;/g, '&').replace(/&#39;/g, "'");
 const read = (p) => readFileSync(new URL(`../site/${p}`, import.meta.url), 'utf8');
 const nav = (html) => html.match(/<nav>[\s\S]*?\n<\/nav>/)?.[0];
 const footer = (html) => html.match(/<footer>[\s\S]*?<\/footer>/)?.[0];
@@ -58,8 +64,8 @@ test('internal links point to pages that exist', () => {
 });
 
 test('no confidential client fees on any page', () => {
-  for (const p of PAGES) {
-    assert.doesNotMatch(read(p), /\$1,500|\$2,750|\$3,000|\$3,500/, `${p}: internal pricing figure published`);
+  for (const p of [...PAGES, ...STANDALONE, '404.html']) {
+    assert.doesNotMatch(read(p), /\$1,000|\$1,500|\$2,750|\$3,000|\$3,500/, `${p}: internal pricing figure published`);
   }
 });
 
@@ -74,4 +80,42 @@ test('in-page and cross-page anchors (#...) point to an id that exists', () => {
       assert.match(target, new RegExp(`id="${id}"`), `${p}: ${path}#${id} has no target`);
     }
   }
+});
+
+test('the 404 page uses the shared header and footer and stays out of search', () => {
+  const html = read('404.html');
+  assert.equal(nav(html), nav(read('index.html')));
+  assert.equal(footer(html), footer(read('index.html')));
+  assert.match(html, /name="robots" content="noindex"/);
+});
+
+test('every page has share tags, a title of 60 characters or less, and valid structured data', () => {
+  for (const p of [...PAGES, ...STANDALONE]) {
+    const html = read(p);
+    for (const tag of ['og:title', 'og:description', 'og:url']) assert.match(html, new RegExp(`property="${tag}" content="[^"]+"`), `${p}: ${tag}`);
+    assert.match(html, /rel="canonical"/, `${p}: canonical`);
+    assert.match(html, /property="og:image" content="https:\/\/clearbooksfirm\.com\/share\.png"/, `${p}: share image`);
+    assert.match(html, /name="twitter:card" content="summary_large_image"/, `${p}: twitter card`);
+    const title = decode(html.match(/<title>(.*?)<\/title>/)[1]);
+    assert.ok(title.length <= 60, `${p}: title is ${title.length} characters`);
+    const desc = decode(html.match(/name="description" content="([^"]*)"/)[1]);
+    assert.ok(desc.length >= 120 && desc.length <= 160, `${p}: description is ${desc.length} characters`);
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    if (/^(services|industries)\//.test(p)) assert.ok(blocks.some((b) => b['@type'] === 'Service'), `${p}: Service schema`);
+  }
+});
+
+test('the sitemap lists every page', () => {
+  const xml = read('sitemap.xml');
+  const listed = [...xml.matchAll(/<loc>https:\/\/clearbooksfirm\.com\/(.*?)<\/loc>/g)].map((m) => `${m[1]}index.html`).sort();
+  assert.deepEqual(listed, [...PAGES, ...STANDALONE].sort());
+});
+
+test('Netlify can find both forms, with the fields each one sends', () => {
+  const hc = read('health-check/index.html');
+  assert.match(hc, /<form name="health-check" method="POST" data-netlify="true"/);
+  for (const f of ['name', 'email', 'phone', 'business', 'business_type', 'language', 'stage', 'score', 'grade', 'summary', 'cleanup_estimate_hours', 'page']) {
+    assert.match(hc, new RegExp(`name="${f}"`), `health-check form: ${f}`);
+  }
+  assert.match(read('contact/index.html'), /name="contact" method="POST" data-netlify="true"/);
 });

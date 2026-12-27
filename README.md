@@ -11,8 +11,12 @@
 | Home | `site/index.html` |
 | Monthly Bookkeeping | `site/services/monthly-bookkeeping/index.html` |
 | Cleanup & Catch-Up | `site/services/cleanup-catch-up/index.html` |
-| Advanced Bookkeeping Support | `site/services/advanced-bookkeeping/index.html` |
+| Advanced Bookkeeping & Partial CFO | `site/services/advanced-bookkeeping/index.html` |
 | Who We Help | `site/who-we-help/index.html` |
+| Industries | `site/industries/<name>/index.html` (manufacturing, engineering, construction, retail-distribution, ecommerce, professional-services) |
+| For CPAs & Tax Advisors | `site/for-cpas/index.html` |
+| Contact | `site/contact/index.html` |
+| Page not found | `site/404.html` |
 | Pricing (fit calculator) | `site/pricing/index.html` |
 | About | `site/about/index.html` |
 
@@ -23,6 +27,22 @@ canonical link, or cookie consent. The Health Check, Privacy and Terms pages kee
 
 Old homepage links such as `/#calculator` or `/#about` are forwarded to the new pages by `site/assets/site.js`.
 When you add or remove a page, also update `site/sitemap.xml`.
+
+`site/share.png` (1200x630) is the image shown when a page is shared.
+
+### Adding testimonials and case studies
+
+Only publish real quotes and results that the client has approved.
+
+- **Testimonials:** each `<div class="testimonial-card">` sits inside `<div class="wrap testimonials">`. One quote is
+  centered. Add a second and the section turns into a grid, which works for 3 to 5 quotes.
+- **Case studies:** use `<div class="team-grid">` with two `<article class="cap">` blocks (heading, then short
+  paragraphs for the problem, the work, and the result).
+
+## Forms
+
+Netlify Forms saves two forms: `health-check` and `contact`. Health Check results are sent only when the
+visitor enters an email, checks the consent box, and submits the form on the results screen.
 
 ## QuickBooks connection
 
