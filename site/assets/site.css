@@ -552,7 +552,7 @@
   }
 
   /* ---------- FOOTER ---------- */
-  footer{ padding: 56px 0 104px; border-top: 1px solid var(--line); } /* bottom space keeps the last row clear of the floating consultation widget */
+  footer{ padding: 56px 0 156px; border-top: 1px solid var(--line); } /* bottom space keeps the last row clear of the floating consultation widget */
   .footer-grid{ display: grid; gap: 32px 28px; grid-template-columns: 1fr 1fr; }
   @media(min-width: 900px){ .footer-grid{ grid-template-columns: 1.5fr 1fr 1.25fr 1fr 1.15fr; gap: 32px; } }
   .footer-brand{ grid-column: 1 / -1; }
@@ -585,6 +585,14 @@
     [data-koa-embed] {
       right: 16px !important;
     }
+  }
+  /* Netlify's free-plan badge fills the bottom-right corner (64px tall). Keep the booking button,
+     and the X that closes the booking window (it has its own 16-24px margin), above it.
+     The layer is required: Koalendar's styles are !important inside a layer, and only an
+     earlier layer overrides those. */
+  @layer booking-widget {
+    #koa-popover-widget-0 button[id^="popover-btn"] { bottom: 76px !important; }
+    #koa-popover-widget-0 button.koa\:fixed:not([id^="popover-btn"]) { bottom: 56px !important; }
   }
   @media (prefers-reduced-motion: reduce){
     * { animation: none !important; transition: none !important; }
