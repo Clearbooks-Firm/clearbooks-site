@@ -1,7 +1,7 @@
 # ClearBooks Firm website
 
 - `site/` is the public website (homepage, images, `/health-check`).
-- `netlify/functions/` is the server code for the QuickBooks connection.
+- `netlify/functions/` is the server code for the QuickBooks connection and the consultation scheduler.
 - `test/` holds automated checks. Run them with `node --test test/*.mjs`.
 
 ## Site pages
@@ -16,6 +16,7 @@
 | Industries | `site/industries/<name>/index.html` (manufacturing, engineering, construction, retail-distribution, ecommerce, professional-services) |
 | For CPAs & Tax Advisors | `site/for-cpas/index.html` |
 | Contact | `site/contact/index.html` |
+| Book a consultation | `site/book/index.html` |
 | Page not found | `site/404.html` |
 | Pricing (fit calculator) | `site/pricing/index.html` |
 | About | `site/about/index.html` |
@@ -41,8 +42,20 @@ Only publish real quotes and results that the client has approved.
 
 ## Forms
 
-Netlify Forms saves two forms: `health-check` and `contact`. Health Check results are sent only when the
+Netlify Forms saves three forms: `health-check`, `contact`, and `consultation-booking`. Health Check results are sent only when the
 visitor enters an email, checks the consent box, and submits the form on the results screen.
+
+## Consultation scheduler
+
+`/book/` shows open times from Alex's Google Calendar and books them. Setup steps are in
+[docs/booking-setup.md](docs/booking-setup.md).
+
+- `GET /api/availability` reads busy times and returns open 30-minute times.
+- `POST /api/book` checks the time again, creates the event with a Google Meet link, and has Google email the
+  invitation to the visitor, Alex, and Cristina. It also saves a copy to the `consultation-booking` form.
+
+To try it on this computer, run `node scripts/dev.mjs` and open http://localhost:8766/book/. Without the
+`GOOGLE_*` variables it uses a pretend calendar, and nothing is booked or emailed.
 
 ## QuickBooks connection
 
