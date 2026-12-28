@@ -32,6 +32,14 @@ When you add or remove a page, also update `site/sitemap.xml`.
 
 `site/share.png` (1200x630) is the image shown when a page is shared.
 
+### Counting leads (Google Analytics)
+
+`site/consent.js` loads Google Analytics and the Meta Pixel, only after a visitor clicks Allow. Put the measurement
+ID (`G-...`) in `GA` at the top of that file; empty means off. Five actions are counted with `cbTrack('name')`, by name
+only: `consultation_booked`, `contact_message_sent`, `health_check_finished`, `phone_tap`, `email_tap`. Google Analytics
+runs only on clearbooksfirm.com. Previews show a "Test mode" note instead, so testing never adds to the numbers.
+Keep the Privacy Policy in step with any change here.
+
 ### Adding testimonials and case studies
 
 Only publish real quotes and results that the client has approved.

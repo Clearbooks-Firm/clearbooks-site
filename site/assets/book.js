@@ -187,7 +187,7 @@
           booked = d; booked.email = email;
           if (icsUrl) URL.revokeObjectURL(icsUrl);
           icsUrl = URL.createObjectURL(new Blob([d.ics], { type: 'text/calendar;charset=utf-8' })); $('bk-ics').href = icsUrl;
-          form.reset(); return show('done');
+          form.reset(); if (window.cbTrack) cbTrack('consultation_booked'); return show('done');
         }
         if (d.error === 'taken'){ message = 'taken'; day = key(start); start = null; return load(function(){ show('time'); }); }
         if (d.error === 'invalid' && d.fields && d.fields.length){ errors = d.fields; return bad(); }
