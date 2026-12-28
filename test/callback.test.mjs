@@ -35,6 +35,7 @@ test('happy path: reads once, disconnects, hands data to the page safely', async
   const calls = []; mockFetch(calls);
   const r = await callback(req('code=C&realmId=123&state=abc'));
   assert.equal(r.status, 200);
+  assert.equal(r.headers.get('referrer-policy'), 'no-referrer', 'the address with the code and company ID must not reach the next page');
   const html = await r.text();
   assert.ok(html.includes('"company":"Sandbox Co"'));
   assert.ok(!html.includes('</script><b>'), 'transaction text must not be able to break out of the script');

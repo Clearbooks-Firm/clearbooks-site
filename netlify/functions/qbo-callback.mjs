@@ -88,6 +88,8 @@ location.replace('/health-check/?qbo=1#report')</script>`;
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-store',
+      // This page's address holds the sign-in code and company ID, so never pass it to the next page (or its trackers)
+      'Referrer-Policy': 'no-referrer',
       'Set-Cookie': 'qbo_state=; Path=/api/qbo; HttpOnly; Secure; SameSite=Lax; Max-Age=0',
     },
   });

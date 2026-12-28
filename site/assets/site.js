@@ -96,6 +96,7 @@
         .then(function(r){
           if (!r.ok) throw new Error('HTTP ' + r.status);
           form.reset();
+          if (window.cbTrack) cbTrack('contact_message_sent');
           say("Thank you. Your message was sent, and we'll reply by email.");
         })
         .catch(function(){ say("Your message didn't go through. Please try again, or call (941) 564-9068 or email alex@clearbooksfirm.com.", true); })
