@@ -10,7 +10,7 @@
   // 'granted' is the older choice, given when only Meta was used: those visitors are asked again.
   var ALLOWED = 'granted2', META_ONLY = 'granted';
   var PIXEL = '1336311145128041';
-  var GA = ''; // Google Analytics measurement ID, G-XXXXXXXXXX. Empty = Google Analytics stays off.
+  var GA = 'G-4Z47ZCP706'; // Google Analytics measurement ID. Empty = Google Analytics stays off.
   var LIVE = location.hostname === 'clearbooksfirm.com';
   var EVENTS = {
     consultation_booked: 'Consultation booked',

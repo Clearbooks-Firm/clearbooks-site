@@ -92,7 +92,7 @@ test('changing an earlier Allow to Decline clears the Google cookies and reloads
 });
 
 test('each counted action is wired to its success point, and the policy names Google Analytics', () => {
-  assert.match(code, /var GA = '(G-[A-Z0-9]+)?';/);
+  assert.match(code, /var GA = 'G-4Z47ZCP706';/);
   assert.match(read('assets/site.js'), /if \(!r\.ok\) throw[\s\S]{0,120}cbTrack\('contact_message_sent'\)/);
   assert.match(read('assets/book.js'), /r\.s === 200 && d\.ok[\s\S]{0,400}cbTrack\('consultation_booked'\)/);
   assert.match(read('health-check/index.html'), /cbTrack\('health_check_finished'\)/);
