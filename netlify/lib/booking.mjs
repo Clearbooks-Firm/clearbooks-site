@@ -107,7 +107,7 @@ export function inviteText(v) {
     ['Language', v.language === 'es' ? 'Spanish' : 'English'], ['Notes', v.notes]].filter(([, t]) => t);
   const es = v.language === 'es';
   return [
-    es ? 'Consulta gratuita de 30 minutos con Cristina Duran, ClearBooks Firm.' : 'Free 30-minute consultation with Cristina Duran, ClearBooks Firm.',
+    es ? 'Consulta gratuita de 30 minutos con Alex Duran, ClearBooks Firm.' : 'Free 30-minute consultation with Alex Duran, ClearBooks Firm.',
     rows.map(([k, t]) => `${k}: ${withoutLinks(t)}`).join('\n'),
     es ? 'Para cambiar o cancelar, responda a esta invitación, escriba a alex@clearbooksfirm.com o llame al (941) 564-9068.'
       : 'To reschedule or cancel, reply to this invitation, email alex@clearbooksfirm.com, or call (941) 564-9068.',

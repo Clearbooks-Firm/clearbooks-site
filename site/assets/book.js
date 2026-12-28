@@ -6,7 +6,7 @@
 
   var T = {
     en: {
-      eyebrow: 'Free consultation', h1: 'Book a free consultation with Cristina',
+      eyebrow: 'Free consultation', h1: 'Book a free consultation with Alex Duran',
       lede: 'Pick a time for a 30-minute video call. No pressure and no obligation, in English or Spanish.',
       s1: 'Pick a time', s2: 'Your details', s3: 'Confirmed',
       pick: 'Choose a day and time', tz: 'Time zone', tzCommon: 'Common', tzAll: 'All time zones', loading: 'Loading open times…',
@@ -16,7 +16,7 @@
       notesHint: 'Please don\'t include bank details, tax IDs, or passwords.',
       submit: 'Confirm my consultation', sending: 'Booking…', legal: 'We use your details to schedule and prepare for this call. Google Calendar will email your invitation. See our', privacy: 'Privacy Policy',
       done: 'You\'re booked', sent: 'Google Calendar is sending an invitation to {e}. If you don\'t see it, check your spam folder.',
-      when: 'When', where: 'Where', length: '30 minutes, with Cristina Duran', join: 'Join with Google Meet', meetLater: 'Google Meet. The link is in your invitation.', ics: 'Download calendar file (.ics)',
+      when: 'When', where: 'Where', length: '30 minutes, with Alex Duran', join: 'Join with Google Meet', meetLater: 'Google Meet. The link is in your invitation.', ics: 'Download calendar file (.ics)',
       resch: 'Need to reschedule or cancel? Reply to the invitation, email', or: 'or call', another: 'Back to the homepage',
       mock: 'Test mode: this is a pretend calendar. Nothing was booked or emailed.',
       failT: 'Online booking isn\'t available right now', failB: 'Please call us or send a message, and we\'ll set up a time with you.', call: 'Call (941) 564-9068', msg: 'Send a message', retry: 'Try again',
@@ -31,7 +31,7 @@
       e_name: 'Enter your full name.', e_email: 'Enter a valid email address.', e_phone: 'Enter a valid phone number or leave this blank.', e_company: 'Please shorten this.', e_notes: 'Please shorten this to 1,500 characters.', e_revenue: 'Choose one of the options.'
     },
     es: {
-      eyebrow: 'Consulta gratuita', h1: 'Agende una consulta gratuita con Cristina',
+      eyebrow: 'Consulta gratuita', h1: 'Agende una consulta gratuita con Alex Duran',
       lede: 'Elija un horario para una videollamada de 30 minutos. Sin presión y sin compromiso, en inglés o español.',
       s1: 'Elija un horario', s2: 'Sus datos', s3: 'Confirmada',
       pick: 'Elija un día y una hora', tz: 'Zona horaria', tzCommon: 'Comunes', tzAll: 'Todas las zonas horarias', loading: 'Cargando horarios disponibles…',
@@ -41,7 +41,7 @@
       notesHint: 'No incluya datos bancarios, números de impuestos ni contraseñas.',
       submit: 'Confirmar mi consulta', sending: 'Agendando…', legal: 'Usamos sus datos para agendar y preparar esta llamada. Google Calendar le enviará la invitación por correo. Vea nuestra', privacy: 'Política de privacidad (en inglés)',
       done: 'Su consulta está agendada', sent: 'Google Calendar está enviando una invitación a {e}. Si no la ve, revise su carpeta de spam.',
-      when: 'Cuándo', where: 'Dónde', length: '30 minutos, con Cristina Duran', join: 'Entrar con Google Meet', meetLater: 'Google Meet. El enlace está en su invitación.', ics: 'Descargar archivo de calendario (.ics)',
+      when: 'Cuándo', where: 'Dónde', length: '30 minutos, con Alex Duran', join: 'Entrar con Google Meet', meetLater: 'Google Meet. El enlace está en su invitación.', ics: 'Descargar archivo de calendario (.ics)',
       resch: '¿Necesita cambiar o cancelar? Responda a la invitación, escriba a', or: 'o llame al', another: 'Volver al inicio (en inglés)',
       mock: 'Modo de prueba: este es un calendario ficticio. No se agendó ni se envió nada.',
       failT: 'La reserva en línea no está disponible en este momento', failB: 'Llámenos o envíenos un mensaje y acordaremos un horario con usted.', call: 'Llamar al (941) 564-9068', msg: 'Enviar un mensaje', retry: 'Intentar de nuevo',

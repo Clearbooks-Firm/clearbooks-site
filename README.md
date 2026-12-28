@@ -47,12 +47,12 @@ visitor enters an email, checks the consent box, and submits the form on the res
 
 ## Consultation scheduler
 
-`/book/` shows open times from Cristina's Google Calendar and books them. Setup steps are in
+`/book/` shows open times from Alex's Google Calendar and books them. Setup steps are in
 [docs/booking-setup.md](docs/booking-setup.md).
 
 - `GET /api/availability` reads busy times and returns open 30-minute times.
 - `POST /api/book` checks the time again, creates the event with a Google Meet link, and has Google email the
-  invitation to the visitor, Cristina, and Alex. It also saves a copy to the `consultation-booking` form.
+  invitation to the visitor, Alex, and Cristina. It also saves a copy to the `consultation-booking` form.
 
 To try it on this computer, run `node scripts/dev.mjs` and open http://localhost:8766/book/. Without the
 `GOOGLE_*` variables it uses a pretend calendar, and nothing is booked or emailed.
