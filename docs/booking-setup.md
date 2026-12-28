@@ -58,6 +58,7 @@ Optional, only to change the defaults:
 2. Open `/book/` on the preview. Compare the open times with Alex's calendar.
 3. Book a time with a personal email address. **This is a real booking.** Check that:
    - the visitor, Alex, and Cristina each get the invitation, and the Meet link opens
+   - the invitation shows the time in the time zone you picked
    - the time is no longer offered when you reload `/book/`
 4. Delete the test event from Alex's calendar.
 
@@ -69,6 +70,7 @@ copy. The booking itself works either way. Delete the test event afterwards.
 
 ## Good to know
 
+- In Google Calendar, check **Settings > Time zone** for Alex. It should be Eastern Time, not UTC.
 - Alex's calendar decides what's open. Alex should add holidays and time off as events marked **Busy**.
 - Cristina is invited to every call, but Cristina's calendar isn't checked for conflicts.
 - If a guest declines, the event stays on the calendar. Delete it to open the time again.

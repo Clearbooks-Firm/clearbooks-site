@@ -3,7 +3,7 @@ import { inviteText, withoutLinks } from './booking.mjs';
 
 const API = 'https://www.googleapis.com/calendar/v3';
 // The first person hosts the call: it's their calendar, so their invitation is already accepted.
-const TEAM = ['alex@clearbooksfirm.com', 'cristinejoy@clearbooksfirm.com'];
+const TEAM = ['alex@clearbooksfirm.com', 'cristina@clearbooksfirm.com'];
 const NEEDED = ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GOOGLE_REFRESH_TOKEN', 'GOOGLE_CALENDAR_ID'];
 
 let cached = null; // access token, reused until shortly before it expires
@@ -79,8 +79,9 @@ const google = () => {
             id: eid,
             summary: `ClearBooks consultation: ${withoutLinks(v.name)}`,
             description: inviteText(v),
-            start: { dateTime: new Date(v.start).toISOString() },
-            end: { dateTime: new Date(end).toISOString() },
+            // Without a time zone, Google uses the calendar's own, and the invitation email can show the wrong local time
+            start: { dateTime: new Date(v.start).toISOString(), timeZone: v.timezone },
+            end: { dateTime: new Date(end).toISOString(), timeZone: v.timezone },
             attendees,
             guestsCanInviteOthers: false,
             reminders: { useDefault: false, overrides: [{ method: 'email', minutes: 1440 }, { method: 'popup', minutes: 15 }] },
