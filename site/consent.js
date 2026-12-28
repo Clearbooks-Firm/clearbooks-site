@@ -62,13 +62,19 @@
     if (!GA || !LIVE || window.gtag) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
-    gtag('js', new Date());
-    gtag('config', GA, {
+    // These must come first and use "set". Google starts the tag by itself and then ignores
+    // anything passed with "config", so settings placed there have no effect.
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'
+    });
+    gtag('set', {
       page_location: cleanUrl(location.href),
       page_referrer: cleanUrl(document.referrer),
       allow_google_signals: false,
       allow_ad_personalization_signals: false
     });
+    gtag('js', new Date());
+    gtag('config', GA);
     var sc = document.createElement('script');
     sc.async = true;
     sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
