@@ -408,7 +408,8 @@
     border: 1px solid var(--line); border-radius: 20px; padding: 6px 13px;
   }
 
-  .client-row{ display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: center; }
+  /* The max-width splits the six logos into two rows of three on wide screens */
+  .client-row{ display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: center; max-width: 640px; margin: 0 auto; }
   .client-logo-link{ display: inline-flex; align-items: center; opacity: 0.85; transition: opacity 0.15s ease; }
   .client-logo-link:hover{ opacity: 1; }
   .client-logo-link img{ height: 46px; width: auto; display: block; }
