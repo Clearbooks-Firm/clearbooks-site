@@ -65,12 +65,14 @@ test('visitors who allowed only Meta before are asked again before Google loads'
 test('page addresses are stripped before they reach Google', () => {
   const p = page({ choice: 'granted2', url: 'https://clearbooksfirm.com/health-check/?qbo=1&email=a@b.co&utm_source=fb#report',
     referrer: 'https://clearbooksfirm.com/api/qbo/callback?code=SECRET&realmId=123' });
-  const cfg = p.sent().find((a) => a[0] === 'config');
-  assert.equal(cfg[1], TEST_ID);
-  assert.equal(cfg[2].page_location, 'https://clearbooksfirm.com/health-check/?utm_source=fb');
-  assert.equal(cfg[2].page_referrer, 'https://clearbooksfirm.com/api/qbo/callback');
-  assert.equal(cfg[2].allow_google_signals, false);
-  assert.equal(cfg[2].allow_ad_personalization_signals, false);
+  // Google ignores settings passed with "config", so they must be "set" before anything else
+  const [consent, set, js, config, ...rest] = p.sent();
+  assert.deepEqual(consent, ['consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' }]);
+  assert.deepEqual(set, ['set', { page_location: 'https://clearbooksfirm.com/health-check/?utm_source=fb',
+    page_referrer: 'https://clearbooksfirm.com/api/qbo/callback', allow_google_signals: false, allow_ad_personalization_signals: false }]);
+  assert.equal(js[0], 'js');
+  assert.deepEqual(config, ['config', TEST_ID]);
+  assert.equal(rest.length, 0);
 });
 
 test('previews show a test note and never load Google Analytics; no ID means off', () => {
