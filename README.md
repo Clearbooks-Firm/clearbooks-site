@@ -12,6 +12,7 @@
 | Monthly Bookkeeping | `site/services/monthly-bookkeeping/index.html` |
 | Cleanup & Catch-Up | `site/services/cleanup-catch-up/index.html` |
 | Advanced Bookkeeping & Partial CFO | `site/services/advanced-bookkeeping/index.html` |
+| Accounts Receivable Management | `site/services/accounts-receivable/index.html` |
 | Who We Help | `site/who-we-help/index.html` |
 | Industries | `site/industries/<name>/index.html` (manufacturing, engineering, construction, retail-distribution, ecommerce, professional-services) |
 | For CPAs & Tax Advisors | `site/for-cpas/index.html` |

@@ -9,6 +9,7 @@ const PAGES = [
   'services/monthly-bookkeeping/index.html',
   'services/cleanup-catch-up/index.html',
   'services/advanced-bookkeeping/index.html',
+  'services/accounts-receivable/index.html',
   'who-we-help/index.html',
   'industries/manufacturing/index.html',
   'industries/engineering/index.html',
@@ -137,4 +138,41 @@ test('the booking page has every English text in Spanish', () => {
   const T = Function(`return ${js.match(/var T = (\{[\s\S]*?\n  \});/)[1]}`)();
   assert.deepEqual(Object.keys(T.en).sort(), Object.keys(T.es).sort());
   for (const [, k] of read('book/index.html').matchAll(/data-t="([^"]+)"/g)) assert.ok(T.en[k], k);
+});
+
+test('the questions Google reads match the questions on the page', () => {
+  const text = (h) => decode(h.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+  for (const p of PAGES) {
+    const html = read(p);
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    const faq = blocks.find((b) => b['@type'] === 'FAQPage');
+    const shown = [...html.matchAll(/<summary>(.*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)].map((m) => [text(m[1]), text(m[2])]);
+    if (/^(services|industries)\//.test(p) || p === 'index.html') assert.ok(faq, `${p}: FAQPage schema`);
+    if (faq) assert.deepEqual(faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]), shown, `${p}: FAQ differs`);
+    if (!p.startsWith('industries/')) continue;
+    assert.ok(shown.length >= 4, `${p}: at least 4 questions`);
+    assert.ok(blocks.some((b) => b['@type'] === 'BreadcrumbList'), `${p}: BreadcrumbList schema`);
+    for (const id of ['in-depth', 'monthly-close', 'reports', 'faq']) assert.match(html, new RegExp(`id="${id}"`), `${p}: #${id}`);
+    for (const l of ['/book/', '/health-check/', '/services/']) assert.ok(html.match(/<main[\s\S]*<\/main>/)[0].includes(`href="${l}`), `${p}: link to ${l}`);
+  }
+});
+
+test('receivables pages use careful wording', () => {
+  const words = new RegExp('coll' + 'ections|coll' + 'ector|debt', 'i');
+  for (const p of PAGES) assert.doesNotMatch(read(p), words, p);
+  assert.doesNotMatch(read('services/accounts-receivable/index.html'), /Creek|Chameleon|Dreamshyre|JSN|FC Way/);
+});
+
+test('the Health Check start page has real text without JavaScript, matching the script', () => {
+  const html = read('health-check/index.html');
+  const a = html.indexOf('var T={'), e = html.indexOf('\n', html.lastIndexOf('\nObject.assign(T.') + 1);
+  const en = Function(`${html.slice(a, e)};return T.en`)();
+  const start = html.match(/id="v-home">[\s\S]*?<\/section>/)[0];
+  const shown = [...start.matchAll(/data-i="([A-Za-z0-9]+)"[^>]*>([^<]*)</g)];
+  assert.ok(shown.length > 10);
+  for (const [, k, v] of shown) assert.equal(decode(v), en[k], k);
+});
+
+test('the homepage keeps its Google Search Console tag', () => {
+  assert.match(read('index.html'), /<meta name="google-site-verification" content="-Q7Bay5kNnL0NL4ENfGSwJUOwSvM18hKJwsB9l5y5QA">/);
 });
