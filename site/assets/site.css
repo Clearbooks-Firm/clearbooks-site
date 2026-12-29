@@ -678,6 +678,8 @@
   .cap p{ color: var(--ink-soft); font-size: 0.94rem; }
   .cap p + p, .cap p + .btn, .cap p + .page-link{ margin-top: 10px; }
   .cap p + .page-link{ display: inline-block; }
+  @media(min-width: 1000px){ .team-people{ grid-template-columns: repeat(3, 1fr); } }
+  .team-people .page-link{ overflow-wrap: anywhere; }
   .cap .team-role{ font-family: var(--mono); font-size: 0.76rem; }
   /* Testimonials: one quote is centered; two or more become a grid. */
   .testimonials:has(.testimonial-card + .testimonial-card){ display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
