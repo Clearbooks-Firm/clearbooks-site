@@ -569,12 +569,14 @@
   .footer-col a:hover{ color: var(--ink); text-decoration: underline; }
   .footer-col a.footer-book{ color: var(--emerald); font-weight: 600; }
   .footer-social{ display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 4px; }
+  .footer-col .footer-social a{ font-weight: 600; color: var(--ink); }
   .footer-bottom{ display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line-soft); font-size: 0.8rem; color: var(--ink-soft); }
   .footer-bottom a{ color: var(--ink-soft); text-decoration: none; }
   .footer-bottom a:hover{ color: var(--ink); text-decoration: underline; }
   .footer-legal{ display: flex; flex-wrap: wrap; gap: 4px 16px; }
   .footer-tm{ flex-basis: 100%; font-size: 0.74rem; color: var(--ink-soft); }
   @media(max-width: 520px){ .footer-col a{ padding: 8px 0; } }
+  @media(max-width: 360px){ .footer-col a[href^="mailto:"]{ font-size: 0.8rem; } }
 
   /* Floating consultation button. Netlify's free-plan badge fills the bottom-right corner (64px tall), so it sits above that. */
   .float-book{ position: fixed; right: 24px; bottom: 76px; z-index: 40; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; background: var(--emerald); color: #F6FAF7; font-weight: 600; text-decoration: none; box-shadow: 0 6px 18px rgba(22,36,31,0.25); }
