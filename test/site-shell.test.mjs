@@ -162,10 +162,10 @@ test('the footer and contact page list both owners\' emails', () => {
 });
 
 test('1099 wording says we prepare records and the CPA files', () => {
-  for (const p of ['services/cleanup-catch-up/index.html', 'services/monthly-bookkeeping/index.html', 'for-cpas/index.html']) {
+  for (const p of ['index.html', 'services/advanced-bookkeeping/index.html', 'services/cleanup-catch-up/index.html', 'services/monthly-bookkeeping/index.html', 'for-cpas/index.html']) {
     const html = read(p);
     assert.match(html, /flag missing W-9s/, p);
-    assert.match(html, /(CPA files the forms|you e-file)/, p);
+    assert.match(html, /(CPA files the forms|CPA e-files|CPA can review and e-file|you e-file)/, p);
     assert.doesNotMatch(html, /\bwe (can )?(e-?)?file (your |the )?(1099|forms)/i, p);
   }
 });
