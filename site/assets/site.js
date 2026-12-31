@@ -173,7 +173,7 @@
 
       if (reasons.length){
         if (n.indexOf('reports') > -1) reasons.push('Custom reports');
-        el.label.textContent = 'Advanced Bookkeeping & Partial CFO';
+        el.label.textContent = 'Outsourced Bookkeeping & Fractional CFO';
         el.total.className = 'calc-result-value is-text';
         el.total.textContent = 'Personalized proposal';
         el.sub.textContent = 'Priced by proposal, based on the scope of your business.';
