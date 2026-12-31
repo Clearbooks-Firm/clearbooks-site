@@ -598,7 +598,7 @@
   .crumbs a:hover{ text-decoration: underline; }
   .detail-grid{ display: grid; gap: 22px; grid-template-columns: 1fr; align-items: start; }
   @media(min-width: 900px){ .detail-grid{ grid-template-columns: 1.3fr 1fr; gap: 28px; } }
-  .detail-grid .svc-card h2{ font-family: var(--sans); font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+  .detail-grid .svc-card h2, .detail-grid .svc-card h3{ font-family: var(--sans); font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
   .svc-card .svc-actions{ display: grid; gap: 10px; }
   .page-link{ color: var(--emerald); font-weight: 600; text-decoration: none; }
   .page-link:hover{ text-decoration: underline; }
