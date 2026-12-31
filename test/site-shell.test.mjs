@@ -152,6 +152,15 @@ test('every page carries the same business details, and the footer names the hea
   }
 });
 
+test('the footer and contact page list both owners\' emails', () => {
+  for (const p of PAGES) {
+    const foot = read(p).match(/<footer>[\s\S]*<\/footer>/)[0];
+    for (const who of ['alex', 'cristina']) assert.ok(foot.includes(`href="mailto:${who}@clearbooksfirm.com"`), `${p}: ${who}`);
+  }
+  const card = read('contact/index.html').match(/<h2>Call or email<\/h2>[\s\S]*?<\/div>/)[0];
+  assert.match(card, /mailto:alex@/); assert.match(card, /mailto:cristina@/);
+});
+
 test('the sitemap lists every page', () => {
   const xml = read('sitemap.xml');
   const listed = [...xml.matchAll(/<loc>https:\/\/clearbooksfirm\.com\/(.*?)<\/loc>/g)].map((m) => `${m[1]}index.html`).sort();
