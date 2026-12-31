@@ -11,7 +11,7 @@
 | Home | `site/index.html` |
 | Monthly Bookkeeping | `site/services/monthly-bookkeeping/index.html` |
 | Cleanup & Catch-Up | `site/services/cleanup-catch-up/index.html` |
-| Advanced Bookkeeping & Partial CFO | `site/services/advanced-bookkeeping/index.html` |
+| Outsourced Bookkeeping & Fractional CFO | `site/services/advanced-bookkeeping/index.html` |
 | Accounts Receivable Management | `site/services/accounts-receivable/index.html` |
 | Who We Help | `site/who-we-help/index.html` |
 | Industries | `site/industries/<name>/index.html` (manufacturing, engineering, construction, retail-distribution, ecommerce, professional-services) |
@@ -20,6 +20,7 @@
 | Book a consultation | `site/book/index.html` |
 | Page not found | `site/404.html` |
 | Pricing (fit calculator) | `site/pricing/index.html` |
+| Case study | `site/case-studies/cash-flow-ap-turnaround/index.html` |
 | About | `site/about/index.html` |
 
 These pages share `site/assets/site.css` and `site/assets/site.js`. Each one carries its own copy of the
@@ -56,12 +57,12 @@ visitor enters an email, checks the consent box, and submits the form on the res
 
 ## Consultation scheduler
 
-`/book/` shows open times from Alex's Google Calendar and books them. Setup steps are in
+`/book/` shows open times from Cristina's Google Calendar and books them. Setup steps are in
 [docs/booking-setup.md](docs/booking-setup.md).
 
 - `GET /api/availability` reads busy times and returns open 30-minute times.
 - `POST /api/book` checks the time again, creates the event with a Google Meet link, and has Google email the
-  invitation to the visitor, Alex, and Cristina. It also saves a copy to the `consultation-booking` form.
+  invitation to the visitor, Cristina, and Alex. It also saves a copy to the `consultation-booking` form.
 
 To try it on this computer, run `node scripts/dev.mjs` and open http://localhost:8766/book/. Without the
 `GOOGLE_*` variables it uses a pretend calendar, and nothing is booked or emailed.

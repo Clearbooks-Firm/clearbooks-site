@@ -22,8 +22,11 @@ const PAGES = [
   'book/index.html',
   'pricing/index.html',
   'about/index.html',
+  'case-studies/cash-flow-ap-turnaround/index.html',
 ];
 const STANDALONE = ['health-check/index.html', 'privacy/index.html', 'terms/index.html'];
+// The owner supplied this page's exact title and description, which run past the usual limits.
+const CASE_STUDY = 'case-studies/cash-flow-ap-turnaround/index.html';
 const decode = (t) => t.replace(/&amp;/g, '&').replace(/&#39;/g, "'");
 const read = (p) => readFileSync(new URL(`../site/${p}`, import.meta.url), 'utf8');
 const nav = (html) => html.match(/<nav>[\s\S]*?\n<\/nav>/)?.[0];
@@ -99,11 +102,53 @@ test('every page has share tags, a title of 60 characters or less, and valid str
     assert.match(html, /property="og:image" content="https:\/\/clearbooksfirm\.com\/share\.png"/, `${p}: share image`);
     assert.match(html, /name="twitter:card" content="summary_large_image"/, `${p}: twitter card`);
     const title = decode(html.match(/<title>(.*?)<\/title>/)[1]);
-    assert.ok(title.length <= 60, `${p}: title is ${title.length} characters`);
+    assert.ok(title.length <= (p === CASE_STUDY ? 75 : 60), `${p}: title is ${title.length} characters`);
     const desc = decode(html.match(/name="description" content="([^"]*)"/)[1]);
-    assert.ok(desc.length >= 120 && desc.length <= 160, `${p}: description is ${desc.length} characters`);
+    assert.ok(desc.length >= 120 && desc.length <= (p === CASE_STUDY ? 170 : 160), `${p}: description is ${desc.length} characters`);
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     if (/^(services|industries)\//.test(p)) assert.ok(blocks.some((b) => b['@type'] === 'Service'), `${p}: Service schema`);
+  }
+});
+
+test('the service is called "Fractional CFO" everywhere, never by its old names', () => {
+  const root = new URL('../site/', import.meta.url);
+  for (const f of readdirSync(root, { recursive: true })) {
+    if (!/\.(html|js)$/.test(f)) continue;
+    assert.doesNotMatch(readFileSync(new URL(f, root), 'utf8'), /partial[ -]cfo|cfo parcial|advanced (bookkeeping|support)|advanced (&amp;|&) /i, f);
+  }
+  assert.match(nav(read('index.html')), /Outsourced Bookkeeping &amp; Fractional CFO/);
+  assert.match(footer(read('index.html')), /Outsourced Bookkeeping &amp; Fractional CFO/);
+});
+
+test('industry pages share one structure, target $2M+ companies, and their FAQ data matches the page', () => {
+  const plain = (t) => decode(t.replace(/<[^>]+>/g, ''));
+  const outline = (html) => [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
+  const base = outline(read('industries/manufacturing/index.html'));
+  for (const p of PAGES.filter((f) => f.startsWith('industries/'))) {
+    const html = read(p);
+    assert.deepEqual(outline(html), base, `${p}: sections`);
+    assert.match(html, /name="description" content="[^"]*\$2M\+/, `${p}: $2M+`);
+    assert.equal((html.match(/class="process-num"/g) || []).length, 4, `${p}: monthly close steps`);
+    const seen = [...html.matchAll(/<summary>(.*?)<\/summary>\s*<p>(.*?)<\/p>/g)].map((m) => [plain(m[1]), plain(m[2])]);
+    const data = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((b) => b['@type'] === 'FAQPage');
+    assert.equal(seen.length, 5, `${p}: questions`);
+    assert.deepEqual(data.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]), seen, `${p}: FAQ data`);
+    assert.doesNotMatch(html, /consultation with (Cristina|Alex)/, `${p}: consultation host`);
+  }
+});
+
+test('every page carries the same business details, and the footer names the headquarters', () => {
+  const details = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).filter((b) => b['@type'] === 'AccountingService');
+  const [home] = details(read('index.html'));
+  assert.equal(home.address.addressLocality, 'Port Charlotte');
+  assert.equal(home.areaServed, 'US');
+  assert.deepEqual(home.knowsLanguage, ['English', 'Spanish']);
+  assert.equal(home.founder.name, 'Cristina Duran');
+  assert.doesNotMatch(JSON.stringify(home), /CPA/, 'no CPA claim without saying it is Venezuelan');
+  for (const p of [...PAGES, ...STANDALONE, '404.html']) {
+    const html = read(p);
+    assert.deepEqual(details(html.slice(0, html.indexOf('</head>'))), [home], `${p}: business details`);
+    assert.match(html.match(/<footer>[\s\S]*?<\/footer>/)[0], /Port Charlotte, Florida/, `${p}: footer location`);
   }
 });
 
@@ -159,7 +204,9 @@ test('the questions Google reads match the questions on the page', () => {
 
 test('receivables pages use careful wording', () => {
   const words = new RegExp('coll' + 'ections|coll' + 'ector|debt', 'i');
-  for (const p of PAGES) assert.doesNotMatch(read(p), words, p);
+  // Exact case study wording supplied by the owner: the client quote, one result line, and the page description.
+  const supplied = ['Having Cristina take over collections and cash management', '100% relieved of daily collections &amp; vendor calls', 'accelerate overdue AR collections, and relieve'];
+  for (const p of PAGES) assert.doesNotMatch(supplied.reduce((h, t) => h.replaceAll(t, ''), read(p)), words, p);
   assert.doesNotMatch(read('services/accounts-receivable/index.html'), /Creek|Chameleon|Dreamshyre|JSN|FC Way/);
 });
 
@@ -175,4 +222,13 @@ test('the Health Check start page has real text without JavaScript, matching the
 
 test('the homepage keeps its Google Search Console tag', () => {
   assert.match(read('index.html'), /<meta name="google-site-verification" content="-Q7Bay5kNnL0NL4ENfGSwJUOwSvM18hKJwsB9l5y5QA">/);
+});
+
+test('the booking page HTML carries no calendar status, error or test wording', () => {
+  const html = read('book/index.html'), js = read('assets/book.js');
+  const steps = [...html.matchAll(/<template data-view="(\w+)">[\s\S]*?<\/template>/g)];
+  assert.deepEqual(steps.map((m) => m[1]), ['time', 'details', 'done', 'fail']);
+  const page = html.replace(/<template[\s\S]*?<\/template>/g, '');
+  assert.doesNotMatch(page, /data-t="(failT|failB|done|meetLater|loading|none|mock)"/);
+  for (const text of [html, js]) assert.doesNotMatch(text, /no open times|test mode|pretend calendar|no hay horarios|modo de prueba|calendario ficticio/i);
 });

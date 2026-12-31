@@ -5,3 +5,9 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# Only one case study so far, so the section address goes straight to it.
+[[redirects]]
+  from = "/case-studies/"
+  to = "/case-studies/cash-flow-ap-turnaround/"
+  status = 302

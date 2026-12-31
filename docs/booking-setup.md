@@ -1,11 +1,13 @@
 # Booking setup: Google Calendar and Netlify
 
-Do this before merging the scheduler. It takes one sign-in as Alex. Until it's finished, `/book/` shows
+It takes one sign-in as Cristina. Until it's finished, `/book/` shows
 "Online booking isn't available right now" with the phone number and the contact page.
 
-## 1. Google Cloud (signed in as alex@clearbooksfirm.com)
+## 1. Google Cloud (signed in as a clearbooksfirm.com account)
 
-`alex@` must be its own Google Workspace account with a calendar, not an alias of another address.
+This was done once already. To change whose calendar is used, start at section 2 with the same Client ID and secret.
+
+`cristina@clearbooksfirm.com` must be its own Google Workspace account with a calendar, not an alias of another address.
 
 1. Open https://console.cloud.google.com and create a project named `ClearBooks Booking`. Check that the
    organization is clearbooksfirm.com.
@@ -17,14 +19,14 @@ Do this before merging the scheduler. It takes one sign-in as Alex. Until it's f
    `https://developers.google.com/oauthplayground`
 5. Copy the **Client ID** and **Client secret** somewhere safe. Google may show the secret only once.
 
-## 2. Connect Alex's calendar
+## 2. Connect Cristina's calendar
 
 1. Open https://developers.google.com/oauthplayground
 2. Select the gear (top right), check **Use your own OAuth credentials**, and enter the Client ID and secret.
 3. In **Step 1**, paste both of these into "Input your own scopes", separated by a space, then select
    **Authorize APIs**:
    `https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.freebusy`
-4. Sign in as **Alex** (`alex@clearbooksfirm.com`) and select **Allow**. The account that signs in becomes the event organizer.
+4. Sign in as **Cristina** (`cristina@clearbooksfirm.com`) and select **Allow**. The account that signs in becomes the event organizer.
 5. In **Step 2**, select **Exchange authorization code for tokens** and copy the **Refresh token**.
 
 ## 3. Netlify variables
@@ -37,7 +39,7 @@ all deploy contexts, so the preview can be tested:
 | `GOOGLE_CLIENT_ID` | From step 1 | No |
 | `GOOGLE_CLIENT_SECRET` | From step 1 | Yes |
 | `GOOGLE_REFRESH_TOKEN` | From step 2 | Yes |
-| `GOOGLE_CALENDAR_ID` | `alex@clearbooksfirm.com` | No |
+| `GOOGLE_CALENDAR_ID` | `cristina@clearbooksfirm.com` | No |
 
 Leave `GOOGLE_CALENDAR_ID` unmarked. The same address is in the code as an invitee, and Netlify can stop a
 deploy when it finds a value marked secret in the files.
@@ -55,12 +57,12 @@ Optional, only to change the defaults:
 ## 4. Test on the preview
 
 1. In Netlify, open **Deploys**, choose the pull request's preview, and redeploy it so it picks up the variables.
-2. Open `/book/` on the preview. Compare the open times with Alex's calendar.
+2. Open `/book/` on the preview. Compare the open times with Cristina's calendar.
 3. Book a time with a personal email address. **This is a real booking.** Check that:
-   - the visitor, Alex, and Cristina each get the invitation, and the Meet link opens
+   - the visitor, Cristina, and Alex each get the invitation, and the Meet link opens
    - the invitation shows the time in the time zone you picked
    - the time is no longer offered when you reload `/book/`
-4. Delete the test event from Alex's calendar.
+4. Delete the test event from Cristina's calendar.
 
 ## 5. After merging
 
@@ -70,9 +72,9 @@ copy. The booking itself works either way. Delete the test event afterwards.
 
 ## Good to know
 
-- In Google Calendar, check **Settings > Time zone** for Alex. It should be Eastern Time, not UTC.
-- Alex's calendar decides what's open. Alex should add holidays and time off as events marked **Busy**.
-- Cristina is invited to every call, but Cristina's calendar isn't checked for conflicts.
+- In Google Calendar, check **Settings > Time zone** for Cristina. It should be Eastern Time, not UTC.
+- Cristina's calendar decides what's open. Cristina should add holidays and time off as events marked **Busy**.
+- Alex is invited to every call, but Alex's calendar isn't checked for conflicts.
 - If a guest declines, the event stays on the calendar. Delete it to open the time again.
 - If booking stops working, check the function log in Netlify. `invalid_grant` means the Google connection
   ended: repeat section 2 and replace `GOOGLE_REFRESH_TOKEN`.
