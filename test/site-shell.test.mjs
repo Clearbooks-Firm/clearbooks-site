@@ -134,6 +134,21 @@ test('industry pages share one structure, target $2M+ companies, and their FAQ d
   }
 });
 
+test('every page carries the same business details, and the footer names the headquarters', () => {
+  const details = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).filter((b) => b['@type'] === 'AccountingService');
+  const [home] = details(read('index.html'));
+  assert.equal(home.address.addressLocality, 'Port Charlotte');
+  assert.equal(home.areaServed, 'US');
+  assert.deepEqual(home.knowsLanguage, ['English', 'Spanish']);
+  assert.equal(home.founder.name, 'Cristina Duran');
+  assert.doesNotMatch(JSON.stringify(home), /CPA/, 'no CPA claim without saying it is Venezuelan');
+  for (const p of [...PAGES, ...STANDALONE, '404.html']) {
+    const html = read(p);
+    assert.deepEqual(details(html.slice(0, html.indexOf('</head>'))), [home], `${p}: business details`);
+    assert.match(html.match(/<footer>[\s\S]*?<\/footer>/)[0], /Port Charlotte, Florida/, `${p}: footer location`);
+  }
+});
+
 test('the sitemap lists every page', () => {
   const xml = read('sitemap.xml');
   const listed = [...xml.matchAll(/<loc>https:\/\/clearbooksfirm\.com\/(.*?)<\/loc>/g)].map((m) => `${m[1]}index.html`).sort();
