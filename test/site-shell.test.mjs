@@ -22,8 +22,11 @@ const PAGES = [
   'book/index.html',
   'pricing/index.html',
   'about/index.html',
+  'case-studies/cash-flow-ap-turnaround/index.html',
 ];
 const STANDALONE = ['health-check/index.html', 'privacy/index.html', 'terms/index.html'];
+// The owner supplied this page's exact title and description, which run past the usual limits.
+const CASE_STUDY = 'case-studies/cash-flow-ap-turnaround/index.html';
 const decode = (t) => t.replace(/&amp;/g, '&').replace(/&#39;/g, "'");
 const read = (p) => readFileSync(new URL(`../site/${p}`, import.meta.url), 'utf8');
 const nav = (html) => html.match(/<nav>[\s\S]*?\n<\/nav>/)?.[0];
@@ -99,9 +102,9 @@ test('every page has share tags, a title of 60 characters or less, and valid str
     assert.match(html, /property="og:image" content="https:\/\/clearbooksfirm\.com\/share\.png"/, `${p}: share image`);
     assert.match(html, /name="twitter:card" content="summary_large_image"/, `${p}: twitter card`);
     const title = decode(html.match(/<title>(.*?)<\/title>/)[1]);
-    assert.ok(title.length <= 60, `${p}: title is ${title.length} characters`);
+    assert.ok(title.length <= (p === CASE_STUDY ? 75 : 60), `${p}: title is ${title.length} characters`);
     const desc = decode(html.match(/name="description" content="([^"]*)"/)[1]);
-    assert.ok(desc.length >= 120 && desc.length <= 160, `${p}: description is ${desc.length} characters`);
+    assert.ok(desc.length >= 120 && desc.length <= (p === CASE_STUDY ? 170 : 160), `${p}: description is ${desc.length} characters`);
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     if (/^(services|industries)\//.test(p)) assert.ok(blocks.some((b) => b['@type'] === 'Service'), `${p}: Service schema`);
   }
@@ -159,7 +162,9 @@ test('the questions Google reads match the questions on the page', () => {
 
 test('receivables pages use careful wording', () => {
   const words = new RegExp('coll' + 'ections|coll' + 'ector|debt', 'i');
-  for (const p of PAGES) assert.doesNotMatch(read(p), words, p);
+  // Exact case study wording supplied by the owner: the client quote, one result line, and the page description.
+  const supplied = ['Having Cristina take over collections and cash management', '100% relieved of daily collections &amp; vendor calls', 'accelerate overdue AR collections, and relieve'];
+  for (const p of PAGES) assert.doesNotMatch(supplied.reduce((h, t) => h.replaceAll(t, ''), read(p)), words, p);
   assert.doesNotMatch(read('services/accounts-receivable/index.html'), /Creek|Chameleon|Dreamshyre|JSN|FC Way/);
 });
 
