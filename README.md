@@ -82,9 +82,13 @@ Netlify environment variables it needs:
 
 Redirect URI to register in the Intuit app: `https://clearbooksfirm.com/api/qbo/callback`
 
-The server reads the last 12 complete months of bank and credit card transactions once,
-disconnects from QuickBooks, and passes the transactions to the visitor's browser.
+The server reads the last 12 complete months of bank and credit card transactions once
+(General Ledger report, with Transaction List as a backup), disconnects from QuickBooks, and passes the transactions to the visitor's browser.
 It stores nothing.
+
+If a connection says no transactions were found, open the `qbo-callback` function log in Netlify and look for
+`QuickBooks report:`. It lists the report used, its columns, and how many rows were dropped for each reason.
+It never includes transactions, names, or tokens.
 
 ## Publishing
 
