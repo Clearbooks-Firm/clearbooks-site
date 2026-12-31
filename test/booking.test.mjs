@@ -110,10 +110,10 @@ test('books: creates the event with a Meet link, invites everyone, and saves a c
   assert.equal(r.status, 200); assert.equal(d.start, start); assert.equal(d.meetUrl, 'https://meet.google.com/abc-defg-hij'); assert.match(d.ics, /BEGIN:VEVENT/);
   const { url, body } = inserts()[0];
   assert.equal(url.searchParams.get('sendUpdates'), 'all'); assert.equal(url.searchParams.get('conferenceDataVersion'), '1');
-  assert.deepEqual(body.attendees.map((a) => a.email), ['test@example.com', 'alex@clearbooksfirm.com', 'cristina@clearbooksfirm.com']);
+  assert.deepEqual(body.attendees.map((a) => a.email), ['test@example.com', 'cristina@clearbooksfirm.com', 'alex@clearbooksfirm.com']);
   assert.deepEqual([body.start, body.end], [{ dateTime: start, timeZone: 'America/Denver' }, { dateTime: iso(at(start) + 1_800_000), timeZone: 'America/Denver' }]);
-  assert.deepEqual(body.attendees.filter((a) => a.responseStatus === 'accepted').map((a) => a.email), ['alex@clearbooksfirm.com']);
-  assert.match(body.description, /with Alex Duran, ClearBooks Firm/);
+  assert.deepEqual(body.attendees.filter((a) => a.responseStatus === 'accepted').map((a) => a.email), ['cristina@clearbooksfirm.com']);
+  assert.match(body.description, /with Cristina Duran, ClearBooks Firm/);
   const form = new URLSearchParams(calls.find((c) => c.url.host === 'clearbooksfirm.com').body);
   assert.equal(form.get('form-name'), 'consultation-booking'); assert.equal(form.get('start_utc'), start);
   assert.ok(!(await (await availability(new Request(HOST + '/api/availability'))).json()).slots.includes(start));

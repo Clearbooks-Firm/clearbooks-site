@@ -218,3 +218,12 @@ test('the Health Check start page has real text without JavaScript, matching the
 test('the homepage keeps its Google Search Console tag', () => {
   assert.match(read('index.html'), /<meta name="google-site-verification" content="-Q7Bay5kNnL0NL4ENfGSwJUOwSvM18hKJwsB9l5y5QA">/);
 });
+
+test('the booking page HTML carries no calendar status, error or test wording', () => {
+  const html = read('book/index.html'), js = read('assets/book.js');
+  const steps = [...html.matchAll(/<template data-view="(\w+)">[\s\S]*?<\/template>/g)];
+  assert.deepEqual(steps.map((m) => m[1]), ['time', 'details', 'done', 'fail']);
+  const page = html.replace(/<template[\s\S]*?<\/template>/g, '');
+  assert.doesNotMatch(page, /data-t="(failT|failB|done|meetLater|loading|none|mock)"/);
+  for (const text of [html, js]) assert.doesNotMatch(text, /no open times|test mode|pretend calendar|no hay horarios|modo de prueba|calendario ficticio/i);
+});

@@ -3,7 +3,7 @@ import { inviteText, withoutLinks } from './booking.mjs';
 
 const API = 'https://www.googleapis.com/calendar/v3';
 // The first person hosts the call: it's their calendar, so their invitation is already accepted.
-const TEAM = ['alex@clearbooksfirm.com', 'cristina@clearbooksfirm.com'];
+const TEAM = ['cristina@clearbooksfirm.com', 'alex@clearbooksfirm.com'];
 const NEEDED = ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GOOGLE_REFRESH_TOKEN', 'GOOGLE_CALENDAR_ID'];
 
 let cached = null; // access token, reused until shortly before it expires

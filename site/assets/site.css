@@ -749,4 +749,3 @@
   .bk-facts dd{ font-weight: 600; overflow-wrap: anywhere; }
   .bk-facts dd small{ display: block; font-weight: 400; color: var(--ink-soft); }
   .bk-actions{ display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-  .bk-mock{ background: #F5ECD9; border: 1px solid var(--gold); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 18px; font-weight: 600; }
