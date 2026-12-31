@@ -161,6 +161,15 @@ test('the footer and contact page list both owners\' emails', () => {
   assert.match(card, /mailto:alex@/); assert.match(card, /mailto:cristina@/);
 });
 
+test('1099 wording says we prepare records and the CPA files', () => {
+  for (const p of ['services/cleanup-catch-up/index.html', 'services/monthly-bookkeeping/index.html', 'for-cpas/index.html']) {
+    const html = read(p);
+    assert.match(html, /flag missing W-9s/, p);
+    assert.match(html, /(CPA files the forms|you e-file)/, p);
+    assert.doesNotMatch(html, /\bwe (can )?(e-?)?file (your |the )?(1099|forms)/i, p);
+  }
+});
+
 test('the sitemap lists every page', () => {
   const xml = read('sitemap.xml');
   const listed = [...xml.matchAll(/<loc>https:\/\/clearbooksfirm\.com\/(.*?)<\/loc>/g)].map((m) => `${m[1]}index.html`).sort();
