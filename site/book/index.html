@@ -108,25 +108,29 @@
   <section style="padding-top:24px">
     <div class="wrap contact-grid">
       <div class="bk-card" id="booking">
-        <noscript><p>Booking online needs JavaScript. Please call <a class="page-link" href="tel:+19415649068">(941) 564-9068</a> or <a class="page-link" href="/contact/">send a message</a>.</p></noscript>
+        <noscript><p>To set up your consultation, call <a class="page-link" href="tel:+19415649068">(941) 564-9068</a> or <a class="page-link" href="/contact/">send a message</a>.</p></noscript>
         <div class="bk-top">
           <ol class="bk-steps" id="bk-steps"><li data-t="s1">Pick a time</li><li data-t="s2">Your details</li><li data-t="s3">Confirmed</li></ol>
           <div class="bk-lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="es" lang="es" aria-label="Español">ES</button></div>
         </div>
 
-        <div id="bk-loading" role="status" hidden><p data-t="loading"></p></div>
+        <p id="bk-loading" role="status"></p>
 
-        <div id="bk-time" hidden>
+        <!-- Each step is a template: it is not part of the page until book.js adds it, and only one is added at a time. -->
+
+        <template data-view="time">
+        <div id="bk-time">
           <p class="bk-msg" id="bk-msg-time" role="alert" hidden></p>
           <h2 tabindex="-1" data-t="pick"></h2>
           <div class="c-field bk-tz"><label for="bk-tz" data-t="tz"></label><select id="bk-tz"></select></div>
-          <p id="bk-none" data-t="none" hidden></p>
           <div class="bk-days" id="bk-days"></div>
           <p class="bk-label" id="bk-times-h" aria-live="polite"></p>
           <div class="bk-times" id="bk-times" role="group" aria-labelledby="bk-times-h"></div>
         </div>
+        </template>
 
-        <div id="bk-details" hidden>
+        <template data-view="details">
+        <div id="bk-details">
           <h2 tabindex="-1" data-t="details"></h2>
           <div class="bk-chosen"><span id="bk-chosen"></span><button type="button" class="bk-link" id="bk-change" data-t="change"></button></div>
           <form class="bk-form" id="bk-form" novalidate>
@@ -144,9 +148,10 @@
               <p class="c-legal"><span data-t="legal"></span> <a href="/privacy/" target="_blank" rel="noopener" data-t="privacy"></a>.</p></div>
           </form>
         </div>
+        </template>
 
-        <div id="bk-done" hidden>
-          <p class="bk-mock" id="bk-mock" data-t="mock" hidden></p>
+        <template data-view="done">
+        <div id="bk-done">
           <h2 tabindex="-1" data-t="done"></h2>
           <p id="bk-sent"></p>
           <dl class="bk-facts">
@@ -156,13 +161,16 @@
           <div class="bk-actions"><a class="btn btn-primary" id="bk-ics" download="clearbooks-consultation.ics" data-t="ics"></a><a class="btn btn-ghost" href="/" data-t="another"></a></div>
           <p><span data-t="resch"></span> <a class="page-link" href="mailto:alex@clearbooksfirm.com">alex@clearbooksfirm.com</a>, <span data-t="or"></span> <a class="page-link" href="tel:+19415649068">(941) 564-9068</a>.</p>
         </div>
+        </template>
 
-        <div id="bk-fail" hidden>
+        <template data-view="fail">
+        <div id="bk-fail" data-nosnippet>
           <h2 tabindex="-1" data-t="failT"></h2>
           <p style="margin-bottom:18px" data-t="failB"></p>
           <div class="bk-actions"><a class="btn btn-primary" href="tel:+19415649068" data-t="call"></a><a class="btn btn-ghost" href="/contact/" data-t="msg"></a></div>
           <button type="button" class="bk-link" id="bk-retry" data-t="retry"></button>
         </div>
+        </template>
       </div>
       <div class="contact-side">
         <div class="cap"><h2 data-t="c1h">What we'll cover</h2><p data-t="c1p">Where your bookkeeping stands today, what reports you need, and which service fits.</p></div>
