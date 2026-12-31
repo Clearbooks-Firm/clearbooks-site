@@ -651,7 +651,9 @@
   .ind-card .ind-more{ margin-top: auto; padding-top: 14px; font-size: 0.92rem; }
 
   /* ---------- COMPLEX-BOOKS UPGRADE ---------- */
-  .nav-links{ gap: 22px; }
+  .nav-links{ gap: 15px; }
+  .logo{ flex: none; }
+  @media(min-width: 1160px){ .nav-links a:not(.btn), .nav-dd-btn{ font-size: 0.88rem; } }
   .nav-phone{ display: inline-flex; align-items: center; justify-content: center; gap: 7px; color: var(--ink); text-decoration: none; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
   .nav-phone:hover{ color: var(--emerald); }
   .nav-phone svg{ width: 18px; height: 18px; color: var(--emerald); flex: none; }
@@ -749,3 +751,43 @@
   .bk-facts dd{ font-weight: 600; overflow-wrap: anywhere; }
   .bk-facts dd small{ display: block; font-weight: 400; color: var(--ink-soft); }
   .bk-actions{ display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+
+  /* ---------- CASE STUDY AND CLIENT IMPACT ---------- */
+  .impact-stats{ display: grid; grid-template-columns: 1fr; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+  .impact-stats > div{ padding: 22px 24px; min-width: 0; }
+  .impact-stats > div + div{ border-top: 1px solid var(--line-soft); }
+  .impact-stats dt{ font-family: var(--serif); font-weight: 600; font-size: 1.5rem; line-height: 1.2; color: var(--emerald); margin-bottom: 6px; }
+  .impact-stats dd{ color: var(--ink-soft); font-size: 0.96rem; }
+  @media(min-width: 760px){
+    .impact-stats{ grid-template-columns: repeat(3, 1fr); }
+    .impact-stats > div + div{ border-top: 0; border-left: 1px solid var(--line-soft); }
+  }
+  .impact-quote{ background: var(--emerald-soft); border: 1px solid var(--line); border-radius: 8px; padding: 30px 32px; margin: 22px 0 26px; }
+  .impact-quote blockquote{ font-family: var(--serif); font-weight: 500; font-size: clamp(1.12rem, 1.9vw, 1.38rem); line-height: 1.5; max-width: 64ch; }
+  .impact-quote blockquote::before{ content: "\201C"; }
+  .impact-quote blockquote::after{ content: "\201D"; }
+  .impact-quote figcaption{ font-family: var(--mono); font-size: 0.85rem; color: var(--ink-soft); margin-top: 16px; }
+  @media(max-width: 520px){ .impact-quote{ padding: 22px 20px; } }
+  .page-hero.cs-hero h1{ max-width: 26ch; font-size: clamp(1.9rem, 3.7vw, 2.8rem); text-wrap: balance; }
+  .cs-badge{ display: inline-block; font-family: var(--mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.06em; color: var(--emerald); background: var(--emerald-soft); border: 1px solid var(--line); border-radius: 20px; padding: 6px 14px; margin-bottom: 18px; }
+  .cs-strip{ padding: 0; }
+  .cs-story{ display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media(min-width: 860px){ .cs-story{ grid-template-columns: 0.8fr 1.2fr; gap: 48px; } }
+  .cs-copy p{ color: var(--ink-soft); font-size: 1.06rem; max-width: 60ch; }
+  .cs-copy p + p{ margin-top: 16px; }
+  .cs-table{ width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); text-align: left; margin-bottom: 30px; }
+  .cs-table th, .cs-table td{ padding: 16px 20px; border-bottom: 1px solid var(--line-soft); vertical-align: top; font-size: 0.96rem; }
+  .cs-table thead th{ font-family: var(--mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); background: var(--paper-alt); }
+  .cs-table td{ color: var(--ink-soft); }
+  .cs-table td:last-child{ color: var(--emerald); font-weight: 600; }
+  @media(max-width: 640px){
+    .cs-table thead{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .cs-table tr, .cs-table tbody th, .cs-table td{ display: block; }
+    .cs-table tr{ padding: 16px 18px; border-bottom: 1px solid var(--line); }
+    .cs-table tbody th, .cs-table td{ padding: 0; border: 0; }
+    .cs-table td{ display: grid; grid-template-columns: 64px 1fr; gap: 8px; margin-top: 8px; }
+    .cs-table td::before{ content: attr(data-label); font-family: var(--mono); font-size: 0.76rem; font-weight: 400; color: var(--ink-soft); padding-top: 2px; }
+  }
+  .cs-cta h2{ max-width: 24ch; }
+  .cs-cta .btn-ghost{ color: #F7FAF6; border-color: rgba(255,255,255,0.35); padding: 16px 28px; font-size: 1rem; }
+  .cs-cta .btn-ghost:hover{ border-color: #F7FAF6; }

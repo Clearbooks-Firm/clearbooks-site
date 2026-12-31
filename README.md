@@ -20,6 +20,7 @@
 | Book a consultation | `site/book/index.html` |
 | Page not found | `site/404.html` |
 | Pricing (fit calculator) | `site/pricing/index.html` |
+| Case study | `site/case-studies/cash-flow-ap-turnaround/index.html` |
 | About | `site/about/index.html` |
 
 These pages share `site/assets/site.css` and `site/assets/site.js`. Each one carries its own copy of the
