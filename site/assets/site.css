@@ -322,6 +322,7 @@
   .svc-bridge{ margin-top: 28px; padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-alt); font-size: 0.96rem; color: var(--ink-soft); }
   .svc-bridge strong{ color: var(--ink); font-weight: 600; }
   .svc-bridge a{ color: var(--emerald); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  @media(max-width: 520px){ .svc-bridge a{ white-space: normal; } }
   .svc-bridge a:hover{ text-decoration: underline; }
   @media(max-width: 520px){ .svc-card{ padding: 22px 18px 20px; } }
 

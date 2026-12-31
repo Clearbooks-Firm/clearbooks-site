@@ -107,6 +107,16 @@ test('every page has share tags, a title of 60 characters or less, and valid str
   }
 });
 
+test('the service is called "Fractional CFO" everywhere, never by its old names', () => {
+  const root = new URL('../site/', import.meta.url);
+  for (const f of readdirSync(root, { recursive: true })) {
+    if (!/\.(html|js)$/.test(f)) continue;
+    assert.doesNotMatch(readFileSync(new URL(f, root), 'utf8'), /partial[ -]cfo|cfo parcial|advanced (bookkeeping|support)|advanced (&amp;|&) /i, f);
+  }
+  assert.match(nav(read('index.html')), /Outsourced Bookkeeping &amp; Fractional CFO/);
+  assert.match(footer(read('index.html')), /Outsourced Bookkeeping &amp; Fractional CFO/);
+});
+
 test('the sitemap lists every page', () => {
   const xml = read('sitemap.xml');
   const listed = [...xml.matchAll(/<loc>https:\/\/clearbooksfirm\.com\/(.*?)<\/loc>/g)].map((m) => `${m[1]}index.html`).sort();
