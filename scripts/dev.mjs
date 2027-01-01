@@ -6,6 +6,7 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import availability from '../netlify/functions/availability.mjs';
 import book from '../netlify/functions/book.mjs';
+import reportStatus from '../netlify/functions/report-email-status.mjs';
 
 const SITE = fileURLToPath(new URL('../site', import.meta.url));
 const PORT = process.env.PORT || 8766;
@@ -13,7 +14,8 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 
 createServer(async (rq, rs) => {
   const url = new URL(rq.url, `http://localhost:${PORT}`);
-  const api = { 'GET /api/availability': availability, 'POST /api/book': book }[`${rq.method} ${url.pathname}`];
+  const api = { 'GET /api/availability': availability, 'POST /api/book': book,
+    'POST /api/report-email': book, 'GET /api/report-email/status': reportStatus }[`${rq.method} ${url.pathname}`];
   if (api) {
     const chunks = []; for await (const c of rq) chunks.push(c);
     const r = await api(new Request(url, { method: rq.method, headers: rq.headers, body: rq.method === 'POST' ? Buffer.concat(chunks) : undefined }));

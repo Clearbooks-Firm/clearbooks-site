@@ -98,5 +98,6 @@ test('each counted action is wired to its success point, and the policy names Go
   assert.match(read('assets/site.js'), /if \(!r\.ok\) throw[\s\S]{0,120}cbTrack\('contact_message_sent'\)/);
   assert.match(read('assets/book.js'), /r\.s === 200 && d\.ok[\s\S]{0,400}cbTrack\('consultation_booked'\)/);
   assert.match(read('health-check/index.html'), /cbTrack\('health_check_finished'\)/);
+  assert.match(read('health-check/index.html'), /d\.ok\)throw[\s\S]{0,120}trackReport\(/);
   assert.match(read('privacy/index.html'), /Site measurement \(Google Analytics\)/);
 });

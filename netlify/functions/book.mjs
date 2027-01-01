@@ -2,6 +2,7 @@
 // lets Google email the invitation. A copy of the details is saved in Netlify Forms.
 import { settings, openSlots, isFree, validate, icsFile, json } from '../lib/booking.mjs';
 import { connect } from '../lib/google-calendar.mjs';
+import { reportEmail } from '../lib/report-email.mjs';
 
 const MAX_UPCOMING = 2; // per email address
 
@@ -22,6 +23,7 @@ async function saveCopy(req, v, meetUrl, eventId) {
 }
 
 export default async (req) => {
+  if (new URL(req.url).pathname === '/api/report-email') return reportEmail(req);
   const origin = req.headers.get('origin');
   if (origin && origin !== new URL(req.url).origin) return json({ error: 'forbidden' }, 403);
   if (!(req.headers.get('content-type') || '').startsWith('application/json')) return json({ error: 'invalid', fields: [] }, 415);
@@ -70,4 +72,6 @@ export default async (req) => {
   }
 };
 
-export const config = { path: '/api/book', method: 'POST', rateLimit: { windowLimit: 5, windowSize: 60, aggregateBy: ['ip', 'domain'] } };
+// The Health Check report email shares this function because Netlify's free plan allows two rate-limit rules
+// per project, and availability.mjs has the other. Five requests a minute covers both addresses together.
+export const config = { path: ['/api/book', '/api/report-email'], method: 'POST', rateLimit: { windowLimit: 5, windowSize: 60, aggregateBy: ['ip', 'domain'] } };

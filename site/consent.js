@@ -1,8 +1,9 @@
 // Cookie consent for the Meta Pixel and Google Analytics.
 // Both load only after the visitor clicks Allow. The choice is saved in this browser, and any
 // element with data-cookie-settings reopens the banner.
-// - Meta Pixel: page views, plus one "Lead" event when a Health Check is finished.
-// - Google Analytics: page views, plus the five actions in EVENTS, sent by name only through
+// - Meta Pixel: page views, one "Lead" event when a Health Check is finished, and one
+//   "health_check_report_emailed" event when a visitor emails themselves the report.
+// - Google Analytics: page views, plus the six actions in EVENTS, sent by name only through
 //   window.cbTrack(). Never names, emails, messages, answers, scores or anything from the books.
 //   It runs only on clearbooksfirm.com. Anywhere else a small "Test mode" note shows instead.
 (function () {
@@ -16,6 +17,7 @@
     consultation_booked: 'Consultation booked',
     contact_message_sent: 'Contact message sent',
     health_check_finished: 'Health Check finished',
+    health_check_report_emailed: 'Health Check report emailed',
     phone_tap: 'Phone number tapped',
     email_tap: 'Email address tapped'
   };
